@@ -1,0 +1,11 @@
+# Eclipse e Java
+bin/
+target/
+.metadata/
+.recommenders/
+*.class
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db

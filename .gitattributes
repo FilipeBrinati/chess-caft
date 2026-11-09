@@ -1,0 +1,4 @@
+# Scripts sempre com fim de linha Unix (rodam no Git Bash também no Windows)
+*.sh   text eol=lf
+# Patches não podem ter o fim de linha alterado
+*.patch -text
