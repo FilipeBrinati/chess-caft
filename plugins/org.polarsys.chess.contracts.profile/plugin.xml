@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+
+<!--
+   
+    Copyright (c) 2013, 2015 Intecs SpA 
+    All rights reserved. This program and the accompanying materials
+    are made available under the terms of the Eclipse Public License v2.0
+    which accompanies this distribution, and is available at
+    http://www.eclipse.org/legal/epl-v20.html
+   
+    Contributors:
+    Nicholas Pacini nicholas.pacini@intecs.it 
+    Stefano Puri stefano.puri@intecs.it
+    Laura Baracchi  laura.baracchi@intecs.it  
+    Initial API and implementation and/or initial documentation
+ -->
+
+<plugin>
+
+    <extension point="org.eclipse.emf.ecore.uri_mapping">
+      <mapping
+            source="pathmap://CHESSContract/"
+            target="platform:/plugin/org.polarsys.chess.contracts.profile/model/"/>
+   </extension>
+
+ <extension point="org.eclipse.papyrus.uml.extensionpoints.UMLProfile">
+      <profile
+            description="UML, MARTE and SysML profile for Contract Modelling"
+            name="CHESSContract"
+            path="pathmap://CHESSContract/CHESSContract.profile.uml"
+            provider="Intecs">
+      </profile>
+   </extension>
+    
+   <!--extension point="org.eclipse.emf.ecore.generated_package">
+      <package
+            uri="http:///chesscontracts.ecore"
+            class="org.polarsys.chess.contracts.profile.chesscontract.CHESSContractPackage"
+            genModel="model/CHESSContract.profile.genmodel"/>
+   </extension-->
+   
+      <extension point="org.eclipse.uml2.uml.generated_package">
+      <profile
+         location="pathmap://CHESSContract/CHESSContract.profile.uml#_Hmdm0NDVEeG5E52m3d5H1g"
+      	 uri="http:///CHESSContract.ecore">		
+      </profile>
+   </extension>
+   
+ 
+   
+   
+   
+   
+   
+   
+   
+   
+   
+  
+   <!--extension
+      name="UML Subset for Information Modeling"
+      point="org.eclipse.papyrus.infra.properties.contexts">
+   <context appliedByDefault="true" contextModel="properties/chesscontract.ctx" isCustomizable="true" />
+</extension-->
+   
+
+
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESSContract.profile -->
+      <package
+            uri="http:///CHESSContract.ecore"
+            class="org.polarsys.chess.contracts.profile.chesscontract.CHESSContractPackage"
+            genModel="model/CHESSContract.profile.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESSContract.profile -->
+      <package
+            uri="http:///CHESSContract/DataTypes.ecore"
+            class="org.polarsys.chess.contracts.profile.chesscontract.DataTypes.DataTypesPackage"
+            genModel="model/CHESSContract.profile.genmodel"/>
+   </extension>
+    <extension
+         point="org.eclipse.papyrus.infra.types.core.elementTypeSetConfiguration">
+      <elementTypeSet
+            clientContextID="org.eclipse.papyrus.sysml.architecture.SysML16"
+            path="palettes/CHESSContract.elementtypesconfigurations">
+      </elementTypeSet>
+   </extension>
+    <extension
+         point="org.eclipse.papyrus.infra.types.core.elementTypeSetConfiguration">
+      <elementTypeSet
+            clientContextID="org.eclipse.papyrus.sysml.architecture.SysML16"
+            path="palettes/CHESSContractui.elementtypesconfigurations">
+      </elementTypeSet>
+   </extension>
+    <extension
+          point="org.eclipse.papyrus.infra.architecture.models">
+       <model
+             path="palettes/customSysml16.architecture">
+       </model>
+    </extension>
+</plugin>

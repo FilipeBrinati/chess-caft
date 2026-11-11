@@ -1,4 +1,0 @@
-[submodule "upstream"]
-	path = upstream
-	url = https://gitlab.eclipse.org/eclipse/chess/chess.git
-	branch = devel

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<elementtypesconfigurations:ElementTypeSetConfiguration xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:applystereotypeadvice="http://www.eclipse.org/papyrus/uml/types/applystereotypeadvice/1.1" xmlns:elementtypesconfigurations="http://www.eclipse.org/papyrus/infra/elementtypesconfigurations/1.2" xmlns:stereotypematcher="http://www.eclipse.org/papyrus/uml/types/stereotypematcher/1.1" xmi:id="org.polarsys.chess.contracts.profile.cHESSContract.elementTypes" identifier="org.polarsys.chess.contracts.profile.cHESSContract.elementTypes" name="CHESSContract" metamodelNsURI="http://www.eclipse.org/uml2/5.0.0/UML">
+  <elementTypeConfigurations xmi:type="elementtypesconfigurations:SpecializationTypeConfiguration" xmi:id="org.polarsys.chess.contracts.profile.cHESSContract.ComponentInstance_InstanceSpecification" identifier="org.polarsys.chess.contracts.profile.cHESSContract.ComponentInstance_InstanceSpecification" name="ComponentInstance InstanceSpecification" hint="UML::InstanceSpecification" kind="org.eclipse.gmf.runtime.emf.type.core.IHintedType">
+    <iconEntry xmi:type="elementtypesconfigurations:IconEntry" xmi:id="_4N8ucMFQEey59JGeIcStQQ" iconPath="/icons/full/obj16/InstanceSpecification.gif" bundleId="org.eclipse.uml2.uml.edit"/>
+    <matcherConfiguration xmi:type="stereotypematcher:StereotypeApplicationMatcherConfiguration" xmi:id="_4N8uccFQEey59JGeIcStQQ">
+      <stereotypesQualifiedNames>CHESSContract::ComponentInstance</stereotypesQualifiedNames>
+    </matcherConfiguration>
+    <specializedTypes xmi:type="elementtypesconfigurations:MetamodelTypeConfiguration" href="platform:/plugin/org.eclipse.papyrus.uml.service.types/model/uml.elementtypesconfigurations#org.eclipse.papyrus.uml.InstanceSpecification"/>
+  </elementTypeConfigurations>
+  <elementTypeConfigurations xmi:type="elementtypesconfigurations:SpecializationTypeConfiguration" xmi:id="org.polarsys.chess.contracts.profile.cHESSContract.ComponentInstance_Property" identifier="org.polarsys.chess.contracts.profile.cHESSContract.ComponentInstance_Property" name="ComponentInstance Property" hint="UML::Property" kind="org.eclipse.gmf.runtime.emf.type.core.IHintedType">
+    <iconEntry xmi:type="elementtypesconfigurations:IconEntry" xmi:id="_4N9VgcFQEey59JGeIcStQQ" iconPath="/icons/full/obj16/Property.gif" bundleId="org.eclipse.uml2.uml.edit"/>
+    <matcherConfiguration xmi:type="stereotypematcher:StereotypeApplicationMatcherConfiguration" xmi:id="_4N-joMFQEey59JGeIcStQQ">
+      <stereotypesQualifiedNames>CHESSContract::ComponentInstance</stereotypesQualifiedNames>
+    </matcherConfiguration>
+    <specializedTypes xmi:type="elementtypesconfigurations:MetamodelTypeConfiguration" href="platform:/plugin/org.eclipse.papyrus.uml.service.types/model/uml.elementtypesconfigurations#org.eclipse.papyrus.uml.Property"/>
+  </elementTypeConfigurations>
+  <elementTypeConfigurations xmi:type="elementtypesconfigurations:SpecializationTypeConfiguration" xmi:id="org.polarsys.chess.contracts.profile.cHESSContract.Contract" identifier="org.polarsys.chess.contracts.profile.cHESSContract.Contract" name="Contract" hint="UML::Class" kind="org.eclipse.gmf.runtime.emf.type.core.IHintedType">
+    <iconEntry xmi:type="elementtypesconfigurations:IconEntry" xmi:id="_4N_xwMFQEey59JGeIcStQQ" iconPath="/icons/full/obj16/Class.gif" bundleId="org.eclipse.uml2.uml.edit"/>
+    <matcherConfiguration xmi:type="stereotypematcher:StereotypeApplicationMatcherConfiguration" xmi:id="_4OAY0MFQEey59JGeIcStQQ">
+      <stereotypesQualifiedNames>CHESSContract::Contract</stereotypesQualifiedNames>
+    </matcherConfiguration>
+    <specializedTypes xmi:type="elementtypesconfigurations:MetamodelTypeConfiguration" href="platform:/plugin/org.eclipse.papyrus.uml.service.types/model/uml.elementtypesconfigurations#org.eclipse.papyrus.uml.Class"/>
+  </elementTypeConfigurations>
+  <elementTypeConfigurations xmi:type="elementtypesconfigurations:SpecializationTypeConfiguration" xmi:id="org.polarsys.chess.contracts.profile.cHESSContract.ContractProperty" identifier="org.polarsys.chess.contracts.profile.cHESSContract.ContractProperty" name="ContractProperty" hint="UML::Property" kind="org.eclipse.gmf.runtime.emf.type.core.IHintedType">
+    <iconEntry xmi:type="elementtypesconfigurations:IconEntry" xmi:id="_4OA_4MFQEey59JGeIcStQQ" iconPath="/icons/full/obj16/Property.gif" bundleId="org.eclipse.uml2.uml.edit"/>
+    <matcherConfiguration xmi:type="stereotypematcher:StereotypeApplicationMatcherConfiguration" xmi:id="_4OA_4cFQEey59JGeIcStQQ">
+      <stereotypesQualifiedNames>CHESSContract::ContractProperty</stereotypesQualifiedNames>
+    </matcherConfiguration>
+    <specializedTypes xmi:type="elementtypesconfigurations:MetamodelTypeConfiguration" href="platform:/plugin/org.eclipse.papyrus.uml.service.types/model/uml.elementtypesconfigurations#org.eclipse.papyrus.uml.Property"/>
+  </elementTypeConfigurations>
+  <elementTypeConfigurations xmi:type="elementtypesconfigurations:SpecializationTypeConfiguration" xmi:id="org.polarsys.chess.contracts.profile.cHESSContract.ContractRefinement" identifier="org.polarsys.chess.contracts.profile.cHESSContract.ContractRefinement" name="ContractRefinement" hint="UML::DataType" kind="org.eclipse.gmf.runtime.emf.type.core.IHintedType">
+    <iconEntry xmi:type="elementtypesconfigurations:IconEntry" xmi:id="_4OBm8MFQEey59JGeIcStQQ" iconPath="/icons/full/obj16/DataType.gif" bundleId="org.eclipse.uml2.uml.edit"/>
+    <matcherConfiguration xmi:type="stereotypematcher:StereotypeApplicationMatcherConfiguration" xmi:id="_4OBm8cFQEey59JGeIcStQQ">
+      <stereotypesQualifiedNames>CHESSContract::ContractRefinement</stereotypesQualifiedNames>
+    </matcherConfiguration>
+    <specializedTypes xmi:type="elementtypesconfigurations:MetamodelTypeConfiguration" href="platform:/plugin/org.eclipse.papyrus.uml.service.types/model/uml.elementtypesconfigurations#org.eclipse.papyrus.uml.DataType"/>
+  </elementTypeConfigurations>
+  <elementTypeConfigurations xmi:type="elementtypesconfigurations:SpecializationTypeConfiguration" xmi:id="org.polarsys.chess.contracts.profile.cHESSContract.ContractRefinementAnalysisContext_NamedElement" identifier="org.polarsys.chess.contracts.profile.cHESSContract.ContractRefinementAnalysisContext_NamedElement" name="ContractRefinementAnalysisContext NamedElement" hint="UML::NamedElement" kind="org.eclipse.gmf.runtime.emf.type.core.IHintedType">
+    <iconEntry xmi:type="elementtypesconfigurations:IconEntry" xmi:id="_4OBm88FQEey59JGeIcStQQ" iconPath="/icons/full/obj16/NamedElement.gif" bundleId="org.eclipse.uml2.uml.edit"/>
+    <matcherConfiguration xmi:type="stereotypematcher:StereotypeApplicationMatcherConfiguration" xmi:id="_4OCOAMFQEey59JGeIcStQQ">
+      <stereotypesQualifiedNames>CHESSContract::ContractRefinementAnalysisContext</stereotypesQualifiedNames>
+    </matcherConfiguration>
+    <specializedTypes xmi:type="elementtypesconfigurations:MetamodelTypeConfiguration" href="platform:/plugin/org.eclipse.papyrus.uml.service.types/model/uml.elementtypesconfigurations#org.eclipse.papyrus.uml.NamedElement"/>
+  </elementTypeConfigurations>
+  <elementTypeConfigurations xmi:type="elementtypesconfigurations:SpecializationTypeConfiguration" xmi:id="org.polarsys.chess.contracts.profile.cHESSContract.ContractRefinementAnalysisContext_Package" identifier="org.polarsys.chess.contracts.profile.cHESSContract.ContractRefinementAnalysisContext_Package" name="ContractRefinementAnalysisContext Package" hint="UML::Package" kind="org.eclipse.gmf.runtime.emf.type.core.IHintedType">
+    <iconEntry xmi:type="elementtypesconfigurations:IconEntry" xmi:id="_4OCOAsFQEey59JGeIcStQQ" iconPath="/icons/full/obj16/Package.gif" bundleId="org.eclipse.uml2.uml.edit"/>
+    <matcherConfiguration xmi:type="stereotypematcher:StereotypeApplicationMatcherConfiguration" xmi:id="_4OCOA8FQEey59JGeIcStQQ">
+      <stereotypesQualifiedNames>CHESSContract::ContractRefinementAnalysisContext</stereotypesQualifiedNames>
+    </matcherConfiguration>
+    <specializedTypes xmi:type="elementtypesconfigurations:MetamodelTypeConfiguration" href="platform:/plugin/org.eclipse.papyrus.uml.service.types/model/uml.elementtypesconfigurations#org.eclipse.papyrus.uml.Package"/>
+  </elementTypeConfigurations>
+  <elementTypeConfigurations xmi:type="elementtypesconfigurations:SpecializationTypeConfiguration" xmi:id="org.polarsys.chess.contracts.profile.cHESSContract.ContractRefinementAnalysisContext_StructuredClassifier" identifier="org.polarsys.chess.contracts.profile.cHESSContract.ContractRefinementAnalysisContext_StructuredClassifier" name="ContractRefinementAnalysisContext StructuredClassifier" hint="UML::StructuredClassifier" kind="org.eclipse.gmf.runtime.emf.type.core.IHintedType">
+    <iconEntry xmi:type="elementtypesconfigurations:IconEntry" xmi:id="_4OCOBcFQEey59JGeIcStQQ" iconPath="/icons/full/obj16/StructuredClassifier.gif" bundleId="org.eclipse.uml2.uml.edit"/>
+    <matcherConfiguration xmi:type="stereotypematcher:StereotypeApplicationMatcherConfiguration" xmi:id="_4OC1EMFQEey59JGeIcStQQ">
+      <stereotypesQualifiedNames>CHESSContract::ContractRefinementAnalysisContext</stereotypesQualifiedNames>
+    </matcherConfiguration>
+    <specializedTypes xmi:type="elementtypesconfigurations:MetamodelTypeConfiguration" href="platform:/plugin/org.eclipse.papyrus.uml.service.types/model/uml.elementtypesconfigurations#org.eclipse.papyrus.uml.StructuredClassifier"/>
+  </elementTypeConfigurations>
+  <elementTypeConfigurations xmi:type="elementtypesconfigurations:SpecializationTypeConfiguration" xmi:id="org.polarsys.chess.contracts.profile.cHESSContract.DelegationConstraint" identifier="org.polarsys.chess.contracts.profile.cHESSContract.DelegationConstraint" name="DelegationConstraint" hint="UML::Constraint" kind="org.eclipse.gmf.runtime.emf.type.core.IHintedType">
+    <iconEntry xmi:type="elementtypesconfigurations:IconEntry" xmi:id="_4OC1EsFQEey59JGeIcStQQ" iconPath="/icons/full/obj16/Constraint.gif" bundleId="org.eclipse.uml2.uml.edit"/>
+    <matcherConfiguration xmi:type="stereotypematcher:StereotypeApplicationMatcherConfiguration" xmi:id="_4OC1E8FQEey59JGeIcStQQ">
+      <stereotypesQualifiedNames>CHESSContract::DelegationConstraint</stereotypesQualifiedNames>
+    </matcherConfiguration>
+    <specializedTypes xmi:type="elementtypesconfigurations:MetamodelTypeConfiguration" href="platform:/plugin/org.eclipse.papyrus.uml.service.types/model/uml.elementtypesconfigurations#org.eclipse.papyrus.uml.Constraint"/>
+  </elementTypeConfigurations>
+  <elementTypeConfigurations xmi:type="elementtypesconfigurations:SpecializationTypeConfiguration" xmi:id="org.polarsys.chess.contracts.profile.cHESSContract.FormalProperty" identifier="org.polarsys.chess.contracts.profile.cHESSContract.FormalProperty" name="FormalProperty" hint="UML::Constraint" kind="org.eclipse.gmf.runtime.emf.type.core.IHintedType">
+    <iconEntry xmi:type="elementtypesconfigurations:IconEntry" xmi:id="_4ODcIMFQEey59JGeIcStQQ" iconPath="/icons/full/obj16/Constraint.gif" bundleId="org.eclipse.uml2.uml.edit"/>
+    <matcherConfiguration xmi:type="stereotypematcher:StereotypeApplicationMatcherConfiguration" xmi:id="_4ODcIcFQEey59JGeIcStQQ">
+      <stereotypesQualifiedNames>CHESSContract::FormalProperty</stereotypesQualifiedNames>
+    </matcherConfiguration>
+    <specializedTypes xmi:type="elementtypesconfigurations:MetamodelTypeConfiguration" href="platform:/plugin/org.eclipse.papyrus.uml.service.types/model/uml.elementtypesconfigurations#org.eclipse.papyrus.uml.Constraint"/>
+  </elementTypeConfigurations>
+  <elementTypeConfigurations xmi:type="elementtypesconfigurations:SpecializationTypeConfiguration" xmi:id="org.polarsys.chess.contracts.profile.cHESSContract.Formalize" identifier="org.polarsys.chess.contracts.profile.cHESSContract.Formalize" name="Formalize" hint="UML::Abstraction" kind="org.eclipse.gmf.runtime.emf.type.core.IHintedType">
+    <iconEntry xmi:type="elementtypesconfigurations:IconEntry" xmi:id="_4ODcI8FQEey59JGeIcStQQ" iconPath="/icons/full/obj16/Abstraction.gif" bundleId="org.eclipse.uml2.uml.edit"/>
+    <matcherConfiguration xmi:type="stereotypematcher:StereotypeApplicationMatcherConfiguration" xmi:id="_4ODcJMFQEey59JGeIcStQQ">
+      <stereotypesQualifiedNames>CHESSContract::Formalize</stereotypesQualifiedNames>
+    </matcherConfiguration>
+    <specializedTypes xmi:type="elementtypesconfigurations:MetamodelTypeConfiguration" href="platform:/plugin/org.eclipse.papyrus.uml.service.types/model/uml.elementtypesconfigurations#org.eclipse.papyrus.uml.Abstraction"/>
+  </elementTypeConfigurations>
+  <elementTypeConfigurations xmi:type="elementtypesconfigurations:SpecializationTypeConfiguration" xmi:id="org.polarsys.chess.contracts.profile.cHESSContract.SRAComponent" identifier="org.polarsys.chess.contracts.profile.cHESSContract.SRAComponent" name="SRAComponent" hint="UML::Class" kind="org.eclipse.gmf.runtime.emf.type.core.IHintedType">
+    <iconEntry xmi:type="elementtypesconfigurations:IconEntry" xmi:id="_4OEDMcFQEey59JGeIcStQQ" iconPath="/icons/full/obj16/Class.gif" bundleId="org.eclipse.uml2.uml.edit"/>
+    <matcherConfiguration xmi:type="stereotypematcher:StereotypeApplicationMatcherConfiguration" xmi:id="_4OEDMsFQEey59JGeIcStQQ">
+      <stereotypesQualifiedNames>CHESSContract::SRAComponent</stereotypesQualifiedNames>
+    </matcherConfiguration>
+    <specializedTypes xmi:type="elementtypesconfigurations:MetamodelTypeConfiguration" href="platform:/plugin/org.eclipse.papyrus.uml.service.types/model/uml.elementtypesconfigurations#org.eclipse.papyrus.uml.Class"/>
+  </elementTypeConfigurations>
+  <elementTypeConfigurations xmi:type="elementtypesconfigurations:SpecializationTypeConfiguration" xmi:id="org.polarsys.chess.contracts.profile.cHESSContract.SubSystem" identifier="org.polarsys.chess.contracts.profile.cHESSContract.SubSystem" name="SubSystem" hint="UML::Class" kind="org.eclipse.gmf.runtime.emf.type.core.IHintedType">
+    <iconEntry xmi:type="elementtypesconfigurations:IconEntry" xmi:id="_4OEDNMFQEey59JGeIcStQQ" iconPath="/icons/full/obj16/Class.gif" bundleId="org.eclipse.uml2.uml.edit"/>
+    <matcherConfiguration xmi:type="stereotypematcher:StereotypeApplicationMatcherConfiguration" xmi:id="_4OEqQMFQEey59JGeIcStQQ">
+      <stereotypesQualifiedNames>CHESSContract::SubSystem</stereotypesQualifiedNames>
+    </matcherConfiguration>
+    <specializedTypes xmi:type="elementtypesconfigurations:MetamodelTypeConfiguration" href="platform:/plugin/org.eclipse.papyrus.uml.service.types/model/uml.elementtypesconfigurations#org.eclipse.papyrus.uml.Class"/>
+  </elementTypeConfigurations>
+  <elementTypeConfigurations xmi:type="elementtypesconfigurations:SpecializationTypeConfiguration" xmi:id="org.polarsys.chess.contracts.profile.cHESSContract.System" identifier="org.polarsys.chess.contracts.profile.cHESSContract.System" name="System" hint="UML::Class" kind="org.eclipse.gmf.runtime.emf.type.core.IHintedType">
+    <iconEntry xmi:type="elementtypesconfigurations:IconEntry" xmi:id="_4OEqQsFQEey59JGeIcStQQ" iconPath="/icons/full/obj16/Class.gif" bundleId="org.eclipse.uml2.uml.edit"/>
+    <matcherConfiguration xmi:type="stereotypematcher:StereotypeApplicationMatcherConfiguration" xmi:id="_4OEqQ8FQEey59JGeIcStQQ">
+      <stereotypesQualifiedNames>CHESSContract::System</stereotypesQualifiedNames>
+    </matcherConfiguration>
+    <specializedTypes xmi:type="elementtypesconfigurations:MetamodelTypeConfiguration" href="platform:/plugin/org.eclipse.papyrus.uml.service.types/model/uml.elementtypesconfigurations#org.eclipse.papyrus.uml.Class"/>
+  </elementTypeConfigurations>
+  <adviceBindingsConfigurations xmi:type="applystereotypeadvice:ApplyStereotypeAdviceConfiguration" xmi:id="_4OEqRMFQEey59JGeIcStQQ" description="Apply Stereotype ComponentInstance" identifier="org.polarsys.chess.contracts.profile.cHESSContract.componentInstance" target="org.polarsys.chess.contracts.profile.cHESSContract.ComponentInstance_Property">
+    <stereotypesToApply xmi:type="applystereotypeadvice:StereotypeToApply" xmi:id="_4OFRUMFQEey59JGeIcStQQ" stereotypeQualifiedName="CHESSContract::ComponentInstance" updateName="true">
+      <requiredProfiles>CHESSContract</requiredProfiles>
+    </stereotypesToApply>
+  </adviceBindingsConfigurations>
+  <adviceBindingsConfigurations xmi:type="applystereotypeadvice:ApplyStereotypeAdviceConfiguration" xmi:id="_4OFRUcFQEey59JGeIcStQQ" description="Apply Stereotype ComponentInstance" identifier="org.polarsys.chess.contracts.profile.cHESSContract.componentInstance" target="org.polarsys.chess.contracts.profile.cHESSContract.ComponentInstance_InstanceSpecification">
+    <stereotypesToApply xmi:type="applystereotypeadvice:StereotypeToApply" xmi:id="_4OFRUsFQEey59JGeIcStQQ" stereotypeQualifiedName="CHESSContract::ComponentInstance" updateName="true">
+      <requiredProfiles>CHESSContract</requiredProfiles>
+    </stereotypesToApply>
+  </adviceBindingsConfigurations>
+  <adviceBindingsConfigurations xmi:type="applystereotypeadvice:ApplyStereotypeAdviceConfiguration" xmi:id="_4OFRU8FQEey59JGeIcStQQ" description="Apply Stereotype Contract" identifier="org.polarsys.chess.contracts.profile.cHESSContract.contract" target="org.polarsys.chess.contracts.profile.cHESSContract.Contract">
+    <stereotypesToApply xmi:type="applystereotypeadvice:StereotypeToApply" xmi:id="_4OF4YMFQEey59JGeIcStQQ" stereotypeQualifiedName="CHESSContract::Contract" updateName="true">
+      <requiredProfiles>CHESSContract</requiredProfiles>
+    </stereotypesToApply>
+  </adviceBindingsConfigurations>
+  <adviceBindingsConfigurations xmi:type="applystereotypeadvice:ApplyStereotypeAdviceConfiguration" xmi:id="_4OF4YcFQEey59JGeIcStQQ" description="Apply Stereotype ContractProperty" identifier="org.polarsys.chess.contracts.profile.cHESSContract.contractProperty" target="org.polarsys.chess.contracts.profile.cHESSContract.ContractProperty">
+    <stereotypesToApply xmi:type="applystereotypeadvice:StereotypeToApply" xmi:id="_4OF4YsFQEey59JGeIcStQQ" stereotypeQualifiedName="CHESSContract::ContractProperty" updateName="true">
+      <requiredProfiles>CHESSContract</requiredProfiles>
+    </stereotypesToApply>
+  </adviceBindingsConfigurations>
+  <adviceBindingsConfigurations xmi:type="applystereotypeadvice:ApplyStereotypeAdviceConfiguration" xmi:id="_4OF4Y8FQEey59JGeIcStQQ" description="Apply Stereotype ContractRefinement" identifier="org.polarsys.chess.contracts.profile.cHESSContract.contractRefinement" target="org.polarsys.chess.contracts.profile.cHESSContract.ContractRefinement">
+    <stereotypesToApply xmi:type="applystereotypeadvice:StereotypeToApply" xmi:id="_4OF4ZMFQEey59JGeIcStQQ" stereotypeQualifiedName="CHESSContract::ContractRefinement" updateName="true">
+      <requiredProfiles>CHESSContract</requiredProfiles>
+    </stereotypesToApply>
+  </adviceBindingsConfigurations>
+  <adviceBindingsConfigurations xmi:type="applystereotypeadvice:ApplyStereotypeAdviceConfiguration" xmi:id="_4OGfcMFQEey59JGeIcStQQ" description="Apply Stereotype ContractRefinementAnalysisContext" identifier="org.polarsys.chess.contracts.profile.cHESSContract.contractRefinementAnalysisContext" target="org.polarsys.chess.contracts.profile.cHESSContract.ContractRefinementAnalysisContext_NamedElement">
+    <stereotypesToApply xmi:type="applystereotypeadvice:StereotypeToApply" xmi:id="_4OGfccFQEey59JGeIcStQQ" stereotypeQualifiedName="CHESSContract::ContractRefinementAnalysisContext" updateName="true">
+      <requiredProfiles>CHESSContract</requiredProfiles>
+    </stereotypesToApply>
+  </adviceBindingsConfigurations>
+  <adviceBindingsConfigurations xmi:type="applystereotypeadvice:ApplyStereotypeAdviceConfiguration" xmi:id="_4OGfcsFQEey59JGeIcStQQ" description="Apply Stereotype ContractRefinementAnalysisContext" identifier="org.polarsys.chess.contracts.profile.cHESSContract.contractRefinementAnalysisContext" target="org.polarsys.chess.contracts.profile.cHESSContract.ContractRefinementAnalysisContext_StructuredClassifier">
+    <stereotypesToApply xmi:type="applystereotypeadvice:StereotypeToApply" xmi:id="_4OGfc8FQEey59JGeIcStQQ" stereotypeQualifiedName="CHESSContract::ContractRefinementAnalysisContext" updateName="true">
+      <requiredProfiles>CHESSContract</requiredProfiles>
+    </stereotypesToApply>
+  </adviceBindingsConfigurations>
+  <adviceBindingsConfigurations xmi:type="applystereotypeadvice:ApplyStereotypeAdviceConfiguration" xmi:id="_4OGfdMFQEey59JGeIcStQQ" description="Apply Stereotype ContractRefinementAnalysisContext" identifier="org.polarsys.chess.contracts.profile.cHESSContract.contractRefinementAnalysisContext" target="org.polarsys.chess.contracts.profile.cHESSContract.ContractRefinementAnalysisContext_Package">
+    <stereotypesToApply xmi:type="applystereotypeadvice:StereotypeToApply" xmi:id="_4OHGgMFQEey59JGeIcStQQ" stereotypeQualifiedName="CHESSContract::ContractRefinementAnalysisContext" updateName="true">
+      <requiredProfiles>CHESSContract</requiredProfiles>
+    </stereotypesToApply>
+  </adviceBindingsConfigurations>
+  <adviceBindingsConfigurations xmi:type="applystereotypeadvice:ApplyStereotypeAdviceConfiguration" xmi:id="_4OHGgcFQEey59JGeIcStQQ" description="Apply Stereotype DelegationConstraint" identifier="org.polarsys.chess.contracts.profile.cHESSContract.delegationConstraint" target="org.polarsys.chess.contracts.profile.cHESSContract.DelegationConstraint">
+    <stereotypesToApply xmi:type="applystereotypeadvice:StereotypeToApply" xmi:id="_4OHGgsFQEey59JGeIcStQQ" stereotypeQualifiedName="CHESSContract::DelegationConstraint" updateName="true">
+      <requiredProfiles>CHESSContract</requiredProfiles>
+    </stereotypesToApply>
+  </adviceBindingsConfigurations>
+  <adviceBindingsConfigurations xmi:type="applystereotypeadvice:ApplyStereotypeAdviceConfiguration" xmi:id="_4OHGg8FQEey59JGeIcStQQ" description="Apply Stereotype FormalProperty" identifier="org.polarsys.chess.contracts.profile.cHESSContract.formalProperty" target="org.polarsys.chess.contracts.profile.cHESSContract.FormalProperty">
+    <stereotypesToApply xmi:type="applystereotypeadvice:StereotypeToApply" xmi:id="_4OHtkMFQEey59JGeIcStQQ" stereotypeQualifiedName="CHESSContract::FormalProperty" updateName="true">
+      <requiredProfiles>CHESSContract</requiredProfiles>
+    </stereotypesToApply>
+  </adviceBindingsConfigurations>
+  <adviceBindingsConfigurations xmi:type="applystereotypeadvice:ApplyStereotypeAdviceConfiguration" xmi:id="_4OHtkcFQEey59JGeIcStQQ" description="Apply Stereotype Formalize" identifier="org.polarsys.chess.contracts.profile.cHESSContract.formalize" target="org.polarsys.chess.contracts.profile.cHESSContract.Formalize">
+    <stereotypesToApply xmi:type="applystereotypeadvice:StereotypeToApply" xmi:id="_4OHtksFQEey59JGeIcStQQ" stereotypeQualifiedName="CHESSContract::Formalize" updateName="true">
+      <requiredProfiles>CHESSContract</requiredProfiles>
+    </stereotypesToApply>
+  </adviceBindingsConfigurations>
+  <adviceBindingsConfigurations xmi:type="applystereotypeadvice:ApplyStereotypeAdviceConfiguration" xmi:id="_4OI7sMFQEey59JGeIcStQQ" description="Apply Stereotype SRAComponent" identifier="org.polarsys.chess.contracts.profile.cHESSContract.sRAComponent" target="org.polarsys.chess.contracts.profile.cHESSContract.SRAComponent">
+    <stereotypesToApply xmi:type="applystereotypeadvice:StereotypeToApply" xmi:id="_4OJiwMFQEey59JGeIcStQQ" stereotypeQualifiedName="CHESSContract::SRAComponent" updateName="true">
+      <requiredProfiles>CHESSContract</requiredProfiles>
+    </stereotypesToApply>
+  </adviceBindingsConfigurations>
+  <adviceBindingsConfigurations xmi:type="applystereotypeadvice:ApplyStereotypeAdviceConfiguration" xmi:id="_4OJiwcFQEey59JGeIcStQQ" description="Apply Stereotype SubSystem" identifier="org.polarsys.chess.contracts.profile.cHESSContract.subSystem" target="org.polarsys.chess.contracts.profile.cHESSContract.SubSystem">
+    <stereotypesToApply xmi:type="applystereotypeadvice:StereotypeToApply" xmi:id="_4OJiwsFQEey59JGeIcStQQ" stereotypeQualifiedName="CHESSContract::SubSystem" updateName="true">
+      <requiredProfiles>CHESSContract</requiredProfiles>
+    </stereotypesToApply>
+  </adviceBindingsConfigurations>
+  <adviceBindingsConfigurations xmi:type="applystereotypeadvice:ApplyStereotypeAdviceConfiguration" xmi:id="_4OJiw8FQEey59JGeIcStQQ" description="Apply Stereotype System" identifier="org.polarsys.chess.contracts.profile.cHESSContract.system" target="org.polarsys.chess.contracts.profile.cHESSContract.System">
+    <stereotypesToApply xmi:type="applystereotypeadvice:StereotypeToApply" xmi:id="_4OKJ0MFQEey59JGeIcStQQ" stereotypeQualifiedName="CHESSContract::System" updateName="true">
+      <requiredProfiles>CHESSContract</requiredProfiles>
+    </stereotypesToApply>
+  </adviceBindingsConfigurations>
+</elementtypesconfigurations:ElementTypeSetConfiguration>

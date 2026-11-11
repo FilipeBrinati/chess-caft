@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+<plugin
+>
+   <extension
+         point="org.eclipse.emf.ecore.uri_mapping">
+      <mapping
+            source="pathmap://CHESSML_PROFILE/"
+            target="platform:/plugin/org.polarsys.chess.chessmlprofile/model/"/>
+   </extension>
+
+   
+   <!--extension point="org.eclipse.emf.ecore.generated_package">
+      <package
+            uri="http:///CHESS/Predictability/DeploymentConfiguration/HwDataTypes.ecore"
+            class="it.unipd.chess.chessmlprofile.Predictability.DeploymentConfiguration.HwDataTypes.HwDataTypesPackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension-->
+
+	
+   <extension
+         point="org.eclipse.papyrus.uml.extensionpoints.UMLProfile">
+      <profile
+            description="UML, MARTE and SysML profile for CHESS (v0.2)"
+            iconpath="icons/CHESSicon.gif"
+            name="CHESS"
+            path="pathmap://CHESSML_PROFILE/CHESS.profile.uml"
+            provider="CHESS EDT">
+      </profile>
+   </extension>
+   
+   
+   <extension
+         point="org.eclipse.uml2.uml.generated_package">
+      <profile
+            location="pathmap://CHESSML_PROFILE/CHESS.profile.uml#_EA6IcDcwEd-mWLzcI61s7Q"
+            uri="http://CHESS">
+      </profile>
+   </extension>
+
+ <extension
+         point="org.eclipse.uml2.uml.generated_package">
+      <profile
+            location="pathmap://CHESSML_PROFILE/CHESS.profile.uml#_FttqgMJDEd-0jpzjleFnug"
+            uri="http://CHESS/Core/Views">
+      </profile>
+   </extension>
+   <extension
+         point="org.eclipse.uml2.uml.generated_package">
+      <profile
+            location="pathmap://CHESSML_PROFILE/CHESS.profile.uml#_iErvYKnlEeyLSfdLzsFShA"
+            uri="http://CHESS/AsyncCommunication">
+      </profile>
+   </extension>
+   
+      <extension point="org.eclipse.emf.ecore.generated_package">
+      <package
+            uri="http://CHESS"
+            class="org.polarsys.chess.chessmlprofile.chessmlprofilePackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http://CHESS/Core"
+            class="org.polarsys.chess.chessmlprofile.Core.CorePackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http://CHESS/Core/Views"
+            class="org.polarsys.chess.chessmlprofile.Core.CHESSViews.CHESSViewsPackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http://CHESS/Dependability/FailurePropagation"
+            class="org.polarsys.chess.chessmlprofile.Dependability.FailurePropagation.FailurePropagationPackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http:///CHESS/Dependability/FailurePropagation/FailurePropagationDataTypes.ecore"
+            class="org.polarsys.chess.chessmlprofile.Dependability.FailurePropagation.FailurePropagationDataTypes.FailurePropagationDataTypesPackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http://CHESS/Dependability/DependableComponent"
+            class="org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.DependableComponentPackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+   <extension
+         point="org.eclipse.uml2.uml.generated_package">
+      <profile
+            location="pathmap://CHESSML_PROFILE/CHESS.profile.uml#_5g4wEDQ3EeC0ueejuetpgA"
+            uri="http://CHESS/Dependability/ThreatsPropagation">
+      </profile>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http://CHESS/Dependability/ThreatsPropagation"
+            class="org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http:///CHESS/Dependability/StateBased/StateBasedDataTypes.ecore"
+            class="org.polarsys.chess.chessmlprofile.Dependability.StateBased.StateBasedDataTypes.StateBasedDataTypesPackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http://CHESS/Dependability/StateBased/StateBasedComponents"
+            class="org.polarsys.chess.chessmlprofile.Dependability.StateBased.StateBasedComponents.StateBasedComponentsPackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http://CHESS/Dependability/StateBased/FaultTolerance"
+            class="org.polarsys.chess.chessmlprofile.Dependability.StateBased.FaultTolerance.FaultTolerancePackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http://CHESS/Dependability/StateBased/MaintenanceMonitoring"
+            class="org.polarsys.chess.chessmlprofile.Dependability.StateBased.MaintenanceMonitoring.MaintenanceMonitoringPackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http://CHESS/Dependability/StateBased/StateBasedAnalysis"
+            class="org.polarsys.chess.chessmlprofile.Dependability.StateBased.StateBasedAnalysis.StateBasedAnalysisPackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http://CHESS.Dependability/MitigationMeans"
+            class="org.polarsys.chess.chessmlprofile.Dependability.MitigationMeans.MitigationMeansPackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http:///CHESS/ParameterizedArchitecture.ecore"
+            class="org.polarsys.chess.chessmlprofile.ParameterizedArchitecture.ParameterizedArchitecturePackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http://CHESS/Predictability/DeploymentConfiguration/HardwareBaseline"
+            class="org.polarsys.chess.chessmlprofile.Predictability.DeploymentConfiguration.HardwareBaseline.HardwareBaselinePackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http://CHESS/Predictability/RTComponentModel"
+            class="org.polarsys.chess.chessmlprofile.Predictability.RTComponentModel.RTComponentModelPackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http://CHESS/Predictability/ARINCComponentModel"
+            class="org.polarsys.chess.chessmlprofile.Predictability.ARINCComponentModel.ARINCComponentModelPackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http://CHESS/ComponentModel"
+            class="org.polarsys.chess.chessmlprofile.ComponentModel.ComponentModelPackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http://CHESS/SystemModel/STS"
+            class="org.polarsys.chess.chessmlprofile.SystemModel.STS.STSPackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http://CHESS/Safety"
+            class="org.polarsys.chess.chessmlprofile.Safety.SafetyPackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http://CHESS/AsyncCommunication"
+            class="org.polarsys.chess.chessmlprofile.AsyncCommunication.AsyncCommunication.AsyncCommunicationPackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http://CHESS/StateMachines"
+            class="org.polarsys.chess.chessmlprofile.StateMachines.StateMachinesPackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+   <extension
+         point="org.eclipse.uml2.uml.generated_package">
+      <profile
+            location="pathmap://CHESSML_PROFILE/CHESS.profile.uml#_gfWT0KnmEeyLSfdLzsFShA"
+            uri="http://CHESS/StateMachines">
+      </profile>
+   </extension>
+     <extension
+         point="org.eclipse.papyrus.infra.types.core.elementTypeSetConfiguration">
+      <elementTypeSet
+            clientContextID="org.eclipse.papyrus.sysml.architecture.SysML16"
+            path="palettes/CHESS.elementtypesconfigurations">
+      </elementTypeSet>
+   </extension>
+   <extension
+         point="org.eclipse.papyrus.infra.types.core.elementTypeSetConfiguration">
+      <elementTypeSet
+            clientContextID="org.eclipse.papyrus.sysml.architecture.SysML16"
+            path="palettes/CHESSdi.elementtypesconfigurations">
+      </elementTypeSet>
+   </extension>
+   <extension
+         point="org.eclipse.uml2.uml.generated_package">
+      <profile
+            location="pathmap://CHESSML_PROFILE/CHESS.profile.uml#_uNKOgDQ2EeC0ueejuetpgA"
+            uri="http://CHESS/Dependability/DependableComponent">
+      </profile>
+   </extension>
+   <extension
+         point="org.eclipse.uml2.uml.generated_package">
+      <profile
+            location="pathmap://CHESSML_PROFILE/CHESS.profile.uml#_MhabcMyBEeikFNSMhHHwbQ"
+            uri="http:///CHESS/ParameterizedArchitecture.ecore">
+      </profile>
+   </extension>
+
+</plugin>
