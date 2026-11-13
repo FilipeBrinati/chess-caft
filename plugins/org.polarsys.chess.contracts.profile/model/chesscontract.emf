@@ -1,0 +1,164 @@
+@"http://www.eclipse.org/uml2/2.0.0/UML"(originalName="CHESSContract")
+@namespace(uri="http:///CHESSContract.ecore", prefix="CHESSContract")
+package chesscontract;
+
+import "platform:/resource/org.eclipse.papyrus.marte.static.profile/resources/MARTE.ecore";
+import "platform:/plugin/org.eclipse.uml2.uml/model/UML.ecore";
+import "platform:/resource/org.eclipse.papyrus.sysml16/resources/profile/SysML.profile.ecore";
+import "platform:/plugin/org.eclipse.uml2.types/model/Types.ecore";
+
+@GenModel(documentation="allows to specify information for a component instance:
+-the weak contracts which hold")
+class ComponentInstance {
+	!ordered ref uml.Property[1] base_Property;
+	!ordered ref ContractProperty[*] WeakGuarantees;
+	!ordered ref uml.InstanceSpecification[1] base_InstanceSpecification;
+}
+
+@GenModel(documentation="used to instantiate a contract in a given class/component.
+Can extend a slot to represent contract instantiation for an InstanceSpecification")
+class ContractProperty {
+	!ordered ref ContractRefinement[*] RefinedBy;
+	!ordered attr DataTypes.ContractTypes[1] ContractType;
+	!ordered attr DataTypes.ContractStatus[1] status;
+	!ordered ref uml.Property base_Property;
+}
+
+@GenModel(documentation="to specify contract refinement for a given contract instance. 
+Instance and instanceSpec attribute are mutually exclusive")
+class ContractRefinement {
+	!ordered ref uml.DataType[1] base_DataType;
+	!ordered ref uml.Property Instance;
+	!ordered ref ContractProperty[1] Contract;
+	!ordered ref uml.InstanceSpecification instanceSpec;
+	!ordered attr types.String[1] UpperIndexOfInstance;
+	!ordered attr types.String[1] LowerIndexOfInstance;
+}
+
+@GenModel(documentation="a property to be used as assumption or guarantee of a given contract")
+class FormalProperty {
+	!ordered ref uml.Constraint[1] base_Constraint;
+	!ordered ref sysml.requirements.Requirement[*] Formalize;
+	!ordered attr DataTypes.Concerns[1] concern;
+}
+
+@GenModel(documentation="I am not able to generate the static definition of the profile having this stereotype extending the MARTE GaANalysisContext, I obtaind some errors in the genmodel related to the MARTE URI... for the moment, as temporary solution, I define it as extension of Class.")
+class ContractRefinementAnalysisContext extends MARTE.MARTE_AnalysisModel.GQAM.GaAnalysisContext {
+	!ordered attr types.Boolean[1] checkAllWeakContracts = "false";
+}
+
+class System extends sysml.blocks.Block {
+}
+
+class Contract extends sysml.constraintblocks.ConstraintBlock {
+	!ordered ref FormalProperty[1] Assume;
+	!ordered ref FormalProperty[1] Guarantee;
+	!ordered ref sysml.requirements.Requirement[*] Formalize;
+	!ordered attr DataTypes.Languages[1] Language;
+	!ordered attr types.String contextStatement;
+	!ordered attr types.String[*] artefactStatement;
+}
+
+class Formalize {
+	!ordered ref uml.Abstraction[1] base_Abstraction;
+}
+
+class SubSystem extends sysml.blocks.Block {
+}
+
+class CHESSRequirement {
+	!ordered attr types.String[1] Author;
+	!ordered attr DataTypes.ReqStatuses[1] Status;
+	!ordered attr DataTypes.ReqTypes[1] Type;
+	!ordered attr DataTypes.ReqPriorities[1] Priority;
+
+	@"http://www.eclipse.org/uml2/2.0.0/UML"(originalName="Performance ")
+	!ordered attr types.String[1] Performance;
+	!ordered attr types.String[1] Tolerance;
+	!ordered attr types.String[1] Severity;
+	!ordered attr DataTypes.ReqMaturities[1] Maturity;
+	!ordered attr DataTypes.ReqRisks[1] Risk;
+}
+
+class DelegationConstraint {
+	!ordered ref uml.Constraint[1] base_Constraint;
+}
+
+class SRAComponent {
+	!ordered ref uml.Class[1] base_Class;
+}
+
+@namespace(uri="http:///CHESSContract/DataTypes.ecore", prefix="CHESSContract.DataTypes")
+package DataTypes {
+	datatype OthelloConstraint : java.lang.String;
+
+	datatype Continuous : java.lang.String;
+
+	enum ReqStatuses {
+		Initial = 0;
+		Derived = 1;
+		Final = 2;
+	}
+
+	enum ReqTypes {
+
+		@"http://www.eclipse.org/uml2/2.0.0/UML"(originalName="Functional ")
+		Functional = 0;
+		Mission = 1;
+		Interface = 2;
+		Environmental = 3;
+		Physical = 4;
+		Operational = 5;
+		HumanFactor = 6;
+		LogisticsSupport = 7;
+		Configuration = 8;
+		Design = 9;
+		Verification = 10;
+		ProductAssurance = 11;
+	}
+
+	enum ReqPriorities {
+		High = 0;
+		Medium = 1;
+		Low = 2;
+	}
+
+	enum ReqMaturities {
+		TBC = 0;
+		TBD = 1;
+		InAnalysis = 2;
+		Analyzed = 3;
+	}
+
+	enum ReqRisks {
+		High = 0;
+		Medium = 1;
+		Low = 2;
+	}
+
+	enum Languages {
+		OCRA = 0;
+		FPTC = 1;
+		Other = 2;
+	}
+
+	enum ContractStatus {
+		notValidated = 0;
+		validated = 1;
+		needsRuntimeSupport = 2;
+	}
+
+	enum Concerns {
+		unspecified = 0;
+		safety = 1;
+		security = 2;
+		performance = 3;
+	}
+
+	enum ContractTypes {
+		Strong = 0;
+		Weak = 1;
+	}
+
+}
+
