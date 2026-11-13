@@ -83,6 +83,15 @@ package Core {
 			!ordered ref uml.Package[1] base_Package;
 		}
 
+		// CAFT [fase 1]: visão de realização de um hazard (CAFTRealizationView do artigo).
+		// Pacote estereotipado, criado dentro da visão de dependabilidade do modelo.
+		class CAFTRealizationView extends DependabilityAnalysisView {
+			!ordered ref Dependability.DependableComponent.FailureMode[1] hazard;    // CAFT [fase 1]
+			!ordered ref uml.Property[*] exposedInstances;                          // CAFT [fase 1]
+			// CAFT [fase 2] (depende de CAFT.Tree.Event):
+			// !ordered ref CAFT.Tree.Event[*] exposedEvents;
+		}
+
 		class SystemView {
 			!ordered ref uml.Package[1] base_Package;
 		}
@@ -286,6 +295,8 @@ See also FLABehavior and SimpleStochasticBehavior.")
 			!ordered ref uml.InstanceSpecification[1] base_InstanceSpecification;
 			!ordered ref uml.Property[1] base_Property;
 			!ordered ref uml.Connector[1] base_Connector;
+			// CAFT [fase 2] (depende de CAFT.Components.CAFTComponent):
+			// !ordered ref CAFT.Components.CAFTComponent[*] caftModels;
 		}
 
 		class Propagation {
@@ -330,6 +341,9 @@ See also FLABehavior and SimpleStochasticBehavior.")
 
 			@"http://www.eclipse.org/uml2/2.0.0/UML"(originalName="likelihood ")
 			!ordered attr types.String likelihood;
+			!ordered attr types.String riskParameters;                              // CAFT [fase 1]: Hazard - parâmetros de risco
+			// CAFT [fase 2] (depende de CAFT.Levels.AssuranceLevel):
+			// !ordered val CAFT.Levels.AssuranceLevel safetyAssuranceLevel;
 		}
 
 	}
@@ -351,7 +365,12 @@ See also FLABehavior and SimpleStochasticBehavior.")
 			!ordered ref uml.State[1] base_State;
 		}
 
+		// CAFT [fase 2] (depende de CAFT.Tree.DependabilityThreat): trocar a linha abaixo por
+		// class ErrorState extends ThreatState, CAFT.Tree.DependabilityThreat {
 		class ErrorState extends ThreatState {
+			!ordered attr types.Boolean latent;                                     // CAFT [fase 1]
+			!ordered attr types.Boolean detected;                                   // CAFT [fase 1]
+			!ordered attr types.Boolean byzantine;                                  // CAFT [fase 1]
 		}
 
 		class StuckAt {
@@ -389,13 +408,29 @@ See also FLABehavior and SimpleStochasticBehavior.")
 		class NormalOutput extends DepEvent {
 		}
 
+		// CAFT [fase 2] (depende de CAFT.Tree.DependabilityThreat): trocar a linha abaixo por
+		// class Failure extends CAFT.Tree.DependabilityThreat {
 		class Failure {
 			!ordered ref uml.Transition[1] base_Transition;
 			!ordered attr types.String[+] mode;
 			!ordered attr types.Real delay;
 			!ordered attr types.Real weight;
+			!ordered attr types.String failureCause;                                // CAFT [fase 1]
+			!ordered attr types.String failureClass;                                // CAFT [fase 1]
+			!ordered attr types.Real failureRate;                                   // CAFT [fase 1]
+			!ordered attr types.Real diagnosticCoverage;                            // CAFT [fase 1]
+			!ordered attr types.Real mttf;                                          // CAFT [fase 1]
+			!ordered attr types.Real mttr;                                          // CAFT [fase 1]
+			readonly volatile transient derived !ordered attr types.Real mtbf;      // CAFT [fase 1]: derivado; implementar getMtbf() = mttf + mttr (@generated NOT)
+			// CAFT [fase 2] (depende de CAFT.Tree.FailureOrigin e CAFT.Tree.ProbDistribution):
+			// !ordered attr CAFT.Tree.FailureOrigin origin;
+			// !ordered ref CAFT.Tree.ProbDistribution failureDistribution;
+			// !ordered ref CAFT.Tree.ProbDistribution repairDistribution;
 		}
 
+		// CAFT [fase 2] (depende de CAFT.Tree.DependabilityThreat): trocar a linha abaixo por
+		// class InternalFault extends CAFT.Tree.DependabilityThreat {
+		// (os atributos de causa comum, isCCE e ccEvents, vêm do Event por esse supertipo)
 		class InternalFault {
 			!ordered attr types.Real occurrence;
 			!ordered ref uml.Transition[1] base_Transition;
@@ -437,6 +472,8 @@ See also FLABehavior and SimpleStochasticBehavior.")
 			!ordered attr types.Real weight;
 		}
 
+		// CAFT [fase 2] (depende de CAFT.Tree.DependabilityThreat): trocar a linha abaixo por
+		// class Attack extends InternalPropagation, CAFT.Tree.DependabilityThreat {
 		class Attack extends InternalPropagation {
 			!ordered attr DependableComponent.AttackType[1] kind;
 			!ordered attr types.String[1] severity;
@@ -444,17 +481,35 @@ See also FLABehavior and SimpleStochasticBehavior.")
 			!ordered ref Vulnerability[1] vulnerability;
 			!ordered attr DependableComponent.ThreatType[1] thread;
 			!ordered ref uml.Message[1] base_Message;
+			!ordered attr types.String capecId;                                     // CAFT [fase 1]: identificador CAPEC
+			!ordered ref Attack[*] attackSteps;                                     // CAFT [fase 1]
+			!ordered ref Vulnerability[*] relatedVulnerabilities;                   // CAFT [fase 1]
+			!ordered ref AttackScenario[*] realizes;                                // CAFT [fase 1]: cenários de ameaça realizados
+			// CAFT [fase 2] (depende de CAFT.Security.Weakness e das enumerações de viabilidade):
+			// !ordered ref CAFT.Security.Weakness[*] relatedWeaknesses;
+			// !ordered attr CAFT.Security.FeasibilityMethod feasibilityMethod;
+			// !ordered attr CAFT.Security.FeasibilityRating feasibilityRating;
 		}
 
 		class Vulnerability extends InternalFault {
 			!ordered attr DependableComponent.VulnerabilityType[1] kind;
 			!ordered ref uml.Port[1] base_Port;
+			!ordered attr types.String cveId;                                       // CAFT [fase 1]: identificador CVE
+			// CAFT [fase 2] (depende de CAFT.Security.Weakness):
+			// !ordered ref CAFT.Security.Weakness[*] weaknessEnumeration;
 		}
 
 		class AttackScenario {
 			!ordered attr types.Real[1] frequency;
 			!ordered attr types.Real[1] probSuccess;
 			!ordered ref uml.Interaction[1] base_Interaction;
+			!ordered attr types.Integer riskValue;                                  // CAFT [fase 1]: TARA
+			// CAFT [fase 2] (depende das enumerações de CAFT.Security):
+			// !ordered attr CAFT.Security.Stride threatCategory;
+			// !ordered attr CAFT.Security.CybersecurityProperty violatedProperty;
+			// !ordered attr CAFT.Security.ImpactCategory impactCategory;
+			// !ordered attr CAFT.Security.ImpactRating impactRating;
+			// !ordered attr CAFT.Security.FeasibilityRating feasibilityRating;
 		}
 
 		class ErrorModel {

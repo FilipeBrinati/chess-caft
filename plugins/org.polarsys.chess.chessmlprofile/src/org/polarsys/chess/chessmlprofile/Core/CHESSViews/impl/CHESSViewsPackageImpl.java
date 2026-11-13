@@ -36,6 +36,7 @@ import org.polarsys.chess.chessmlprofile.AsyncCommunication.AsyncCommunication.i
 import org.polarsys.chess.chessmlprofile.ComponentModel.ComponentModelPackage;
 import org.polarsys.chess.chessmlprofile.ComponentModel.impl.ComponentModelPackageImpl;
 import org.polarsys.chess.chessmlprofile.Core.CHESSViews.AnalysisView;
+import org.polarsys.chess.chessmlprofile.Core.CHESSViews.CAFTRealizationView;
 import org.polarsys.chess.chessmlprofile.Core.CHESSViews.CHESSViewsFactory;
 import org.polarsys.chess.chessmlprofile.Core.CHESSViews.CHESSViewsPackage;
 import org.polarsys.chess.chessmlprofile.Core.CHESSViews.ComponentView;
@@ -147,6 +148,13 @@ public class CHESSViewsPackageImpl extends EPackageImpl implements CHESSViewsPac
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	private EClass caftRealizationViewEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	private EClass systemViewEClass = null;
 
 	/**
@@ -213,14 +221,14 @@ public class CHESSViewsPackageImpl extends EPackageImpl implements CHESSViewsPac
 		// Initialize simple dependencies
 		EcorePackage.eINSTANCE.eClass();
 		MARTEPackage.eINSTANCE.eClass();
+		MARTE_PrimitivesTypesPackage.eINSTANCE.eClass();
 		MeasurementUnitsPackage.eINSTANCE.eClass();
 		GRM_BasicTypesPackage.eINSTANCE.eClass();
-		MARTE_DataTypesPackage.eINSTANCE.eClass();
 		BasicNFP_TypesPackage.eINSTANCE.eClass();
+		MARTE_DataTypesPackage.eINSTANCE.eClass();
 		TimeTypesLibraryPackage.eINSTANCE.eClass();
 		TimeLibraryPackage.eINSTANCE.eClass();
 		RS_LibraryPackage.eINSTANCE.eClass();
-		MARTE_PrimitivesTypesPackage.eINSTANCE.eClass();
 		StandardPackage.eINSTANCE.eClass();
 		SysMLPackage.eINSTANCE.eClass();
 		TypesPackage.eINSTANCE.eClass();
@@ -488,6 +496,36 @@ public class CHESSViewsPackageImpl extends EPackageImpl implements CHESSViewsPac
 	 * @generated
 	 */
 	@Override
+	public EClass getCAFTRealizationView() {
+		return caftRealizationViewEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EReference getCAFTRealizationView_Hazard() {
+		return (EReference)caftRealizationViewEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EReference getCAFTRealizationView_ExposedInstances() {
+		return (EReference)caftRealizationViewEClass.getEStructuralFeatures().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public EClass getSystemView() {
 		return systemViewEClass;
 	}
@@ -614,6 +652,10 @@ public class CHESSViewsPackageImpl extends EPackageImpl implements CHESSViewsPac
 		dependabilityAnalysisViewEClass = createEClass(DEPENDABILITY_ANALYSIS_VIEW);
 		createEReference(dependabilityAnalysisViewEClass, DEPENDABILITY_ANALYSIS_VIEW__BASE_PACKAGE);
 
+		caftRealizationViewEClass = createEClass(CAFT_REALIZATION_VIEW);
+		createEReference(caftRealizationViewEClass, CAFT_REALIZATION_VIEW__HAZARD);
+		createEReference(caftRealizationViewEClass, CAFT_REALIZATION_VIEW__EXPOSED_INSTANCES);
+
 		systemViewEClass = createEClass(SYSTEM_VIEW);
 		createEReference(systemViewEClass, SYSTEM_VIEW__BASE_PACKAGE);
 
@@ -651,12 +693,14 @@ public class CHESSViewsPackageImpl extends EPackageImpl implements CHESSViewsPac
 
 		// Obtain other dependent packages
 		UMLPackage theUMLPackage = (UMLPackage)EPackage.Registry.INSTANCE.getEPackage(UMLPackage.eNS_URI);
+		DependableComponentPackage theDependableComponentPackage = (DependableComponentPackage)EPackage.Registry.INSTANCE.getEPackage(DependableComponentPackage.eNS_URI);
 
 		// Create type parameters
 
 		// Set bounds for type parameters
 
 		// Add supertypes to classes
+		caftRealizationViewEClass.getESuperTypes().add(this.getDependabilityAnalysisView());
 
 		// Initialize classes, features, and operations; add parameters
 		initEClass(extraFunctionalViewEClass, ExtraFunctionalView.class, "ExtraFunctionalView", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
@@ -681,6 +725,10 @@ public class CHESSViewsPackageImpl extends EPackageImpl implements CHESSViewsPac
 
 		initEClass(dependabilityAnalysisViewEClass, DependabilityAnalysisView.class, "DependabilityAnalysisView", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getDependabilityAnalysisView_Base_Package(), theUMLPackage.getPackage(), null, "base_Package", null, 1, 1, DependabilityAnalysisView.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+
+		initEClass(caftRealizationViewEClass, CAFTRealizationView.class, "CAFTRealizationView", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEReference(getCAFTRealizationView_Hazard(), theDependableComponentPackage.getFailureMode(), null, "hazard", null, 1, 1, CAFTRealizationView.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEReference(getCAFTRealizationView_ExposedInstances(), theUMLPackage.getProperty(), null, "exposedInstances", null, 0, -1, CAFTRealizationView.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		initEClass(systemViewEClass, SystemView.class, "SystemView", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getSystemView_Base_Package(), theUMLPackage.getPackage(), null, "base_Package", null, 1, 1, SystemView.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);

@@ -27,6 +27,7 @@ import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.Failu
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.impl.FailureModeImpl#getExposure <em>Exposure</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.impl.FailureModeImpl#getControllability <em>Controllability</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.impl.FailureModeImpl#getLikelihood <em>Likelihood</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.impl.FailureModeImpl#getRiskParameters <em>Risk Parameters</em>}</li>
  * </ul>
  *
  * @generated
@@ -141,6 +142,26 @@ public class FailureModeImpl extends MinimalEObjectImpl.Container implements Fai
 	 * @ordered
 	 */
 	protected String likelihood = LIKELIHOOD_EDEFAULT;
+
+	/**
+	 * The default value of the '{@link #getRiskParameters() <em>Risk Parameters</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getRiskParameters()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final String RISK_PARAMETERS_EDEFAULT = null;
+
+	/**
+	 * The cached value of the '{@link #getRiskParameters() <em>Risk Parameters</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getRiskParameters()
+	 * @generated
+	 * @ordered
+	 */
+	protected String riskParameters = RISK_PARAMETERS_EDEFAULT;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -322,6 +343,29 @@ public class FailureModeImpl extends MinimalEObjectImpl.Container implements Fai
 	 * @generated
 	 */
 	@Override
+	public String getRiskParameters() {
+		return riskParameters;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setRiskParameters(String newRiskParameters) {
+		String oldRiskParameters = riskParameters;
+		riskParameters = newRiskParameters;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, DependableComponentPackage.FAILURE_MODE__RISK_PARAMETERS, oldRiskParameters, riskParameters));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 			case DependableComponentPackage.FAILURE_MODE__BASE_CLASS:
@@ -337,6 +381,8 @@ public class FailureModeImpl extends MinimalEObjectImpl.Container implements Fai
 				return getControllability();
 			case DependableComponentPackage.FAILURE_MODE__LIKELIHOOD:
 				return getLikelihood();
+			case DependableComponentPackage.FAILURE_MODE__RISK_PARAMETERS:
+				return getRiskParameters();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -366,6 +412,9 @@ public class FailureModeImpl extends MinimalEObjectImpl.Container implements Fai
 				return;
 			case DependableComponentPackage.FAILURE_MODE__LIKELIHOOD:
 				setLikelihood((String)newValue);
+				return;
+			case DependableComponentPackage.FAILURE_MODE__RISK_PARAMETERS:
+				setRiskParameters((String)newValue);
 				return;
 		}
 		super.eSet(featureID, newValue);
@@ -397,6 +446,9 @@ public class FailureModeImpl extends MinimalEObjectImpl.Container implements Fai
 			case DependableComponentPackage.FAILURE_MODE__LIKELIHOOD:
 				setLikelihood(LIKELIHOOD_EDEFAULT);
 				return;
+			case DependableComponentPackage.FAILURE_MODE__RISK_PARAMETERS:
+				setRiskParameters(RISK_PARAMETERS_EDEFAULT);
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -421,6 +473,8 @@ public class FailureModeImpl extends MinimalEObjectImpl.Container implements Fai
 				return CONTROLLABILITY_EDEFAULT == null ? controllability != null : !CONTROLLABILITY_EDEFAULT.equals(controllability);
 			case DependableComponentPackage.FAILURE_MODE__LIKELIHOOD:
 				return LIKELIHOOD_EDEFAULT == null ? likelihood != null : !LIKELIHOOD_EDEFAULT.equals(likelihood);
+			case DependableComponentPackage.FAILURE_MODE__RISK_PARAMETERS:
+				return RISK_PARAMETERS_EDEFAULT == null ? riskParameters != null : !RISK_PARAMETERS_EDEFAULT.equals(riskParameters);
 		}
 		return super.eIsSet(featureID);
 	}
@@ -445,6 +499,8 @@ public class FailureModeImpl extends MinimalEObjectImpl.Container implements Fai
 		result.append(controllability);
 		result.append(", likelihood: ");
 		result.append(likelihood);
+		result.append(", riskParameters: ");
+		result.append(riskParameters);
 		result.append(')');
 		return result.toString();
 	}

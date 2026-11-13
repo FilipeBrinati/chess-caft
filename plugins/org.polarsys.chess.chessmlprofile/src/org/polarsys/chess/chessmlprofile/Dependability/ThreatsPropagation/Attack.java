@@ -2,6 +2,7 @@
  */
 package org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation;
 
+import org.eclipse.emf.common.util.EList;
 import org.eclipse.uml2.uml.Message;
 import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.AttackType;
 import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.ThreatType;
@@ -21,6 +22,10 @@ import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.Threa
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getVulnerability <em>Vulnerability</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getThread <em>Thread</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getBase_Message <em>Base Message</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getCapecId <em>Capec Id</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getAttackSteps <em>Attack Steps</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getRelatedVulnerabilities <em>Related Vulnerabilities</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getRealizes <em>Realizes</em>}</li>
  * </ul>
  *
  * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage#getAttack()
@@ -189,5 +194,79 @@ public interface Attack extends InternalPropagation {
 	 * @generated
 	 */
 	void setBase_Message(Message value);
+
+	/**
+	 * Returns the value of the '<em><b>Capec Id</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <p>
+	 * If the meaning of the '<em>Capec Id</em>' attribute isn't clear,
+	 * there really should be more of a description here...
+	 * </p>
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Capec Id</em>' attribute.
+	 * @see #setCapecId(String)
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage#getAttack_CapecId()
+	 * @model dataType="org.eclipse.uml2.types.String" ordered="false"
+	 * @generated
+	 */
+	String getCapecId();
+
+	/**
+	 * Sets the value of the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getCapecId <em>Capec Id</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Capec Id</em>' attribute.
+	 * @see #getCapecId()
+	 * @generated
+	 */
+	void setCapecId(String value);
+
+	/**
+	 * Returns the value of the '<em><b>Attack Steps</b></em>' reference list.
+	 * The list contents are of type {@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack}.
+	 * <!-- begin-user-doc -->
+	 * <p>
+	 * If the meaning of the '<em>Attack Steps</em>' reference list isn't clear,
+	 * there really should be more of a description here...
+	 * </p>
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Attack Steps</em>' reference list.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage#getAttack_AttackSteps()
+	 * @model ordered="false"
+	 * @generated
+	 */
+	EList<Attack> getAttackSteps();
+
+	/**
+	 * Returns the value of the '<em><b>Related Vulnerabilities</b></em>' reference list.
+	 * The list contents are of type {@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Vulnerability}.
+	 * <!-- begin-user-doc -->
+	 * <p>
+	 * If the meaning of the '<em>Related Vulnerabilities</em>' reference list isn't clear,
+	 * there really should be more of a description here...
+	 * </p>
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Related Vulnerabilities</em>' reference list.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage#getAttack_RelatedVulnerabilities()
+	 * @model ordered="false"
+	 * @generated
+	 */
+	EList<Vulnerability> getRelatedVulnerabilities();
+
+	/**
+	 * Returns the value of the '<em><b>Realizes</b></em>' reference list.
+	 * The list contents are of type {@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario}.
+	 * <!-- begin-user-doc -->
+	 * <p>
+	 * If the meaning of the '<em>Realizes</em>' reference list isn't clear,
+	 * there really should be more of a description here...
+	 * </p>
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Realizes</em>' reference list.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage#getAttack_Realizes()
+	 * @model ordered="false"
+	 * @generated
+	 */
+	EList<AttackScenario> getRealizes();
 
 } // Attack

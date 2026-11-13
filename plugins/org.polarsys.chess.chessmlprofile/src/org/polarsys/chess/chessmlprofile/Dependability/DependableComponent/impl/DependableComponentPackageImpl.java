@@ -247,14 +247,14 @@ public class DependableComponentPackageImpl extends EPackageImpl implements Depe
 		// Initialize simple dependencies
 		EcorePackage.eINSTANCE.eClass();
 		MARTEPackage.eINSTANCE.eClass();
+		MARTE_PrimitivesTypesPackage.eINSTANCE.eClass();
 		MeasurementUnitsPackage.eINSTANCE.eClass();
 		GRM_BasicTypesPackage.eINSTANCE.eClass();
-		MARTE_DataTypesPackage.eINSTANCE.eClass();
 		BasicNFP_TypesPackage.eINSTANCE.eClass();
+		MARTE_DataTypesPackage.eINSTANCE.eClass();
 		TimeTypesLibraryPackage.eINSTANCE.eClass();
 		TimeLibraryPackage.eINSTANCE.eClass();
 		RS_LibraryPackage.eINSTANCE.eClass();
-		MARTE_PrimitivesTypesPackage.eINSTANCE.eClass();
 		StandardPackage.eINSTANCE.eClass();
 		SysMLPackage.eINSTANCE.eClass();
 		TypesPackage.eINSTANCE.eClass();
@@ -752,6 +752,16 @@ public class DependableComponentPackageImpl extends EPackageImpl implements Depe
 	 * @generated
 	 */
 	@Override
+	public EAttribute getFailureMode_RiskParameters() {
+		return (EAttribute)failureModeEClass.getEStructuralFeatures().get(6);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public EEnum getAttackType() {
 		return attackTypeEEnum;
 	}
@@ -859,6 +869,7 @@ public class DependableComponentPackageImpl extends EPackageImpl implements Depe
 		createEAttribute(failureModeEClass, FAILURE_MODE__EXPOSURE);
 		createEAttribute(failureModeEClass, FAILURE_MODE__CONTROLLABILITY);
 		createEAttribute(failureModeEClass, FAILURE_MODE__LIKELIHOOD);
+		createEAttribute(failureModeEClass, FAILURE_MODE__RISK_PARAMETERS);
 
 		// Create enums
 		attackTypeEEnum = createEEnum(ATTACK_TYPE);
@@ -950,6 +961,7 @@ public class DependableComponentPackageImpl extends EPackageImpl implements Depe
 		initEAttribute(getFailureMode_Exposure(), theTypesPackage.getString(), "exposure", null, 0, 1, FailureMode.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEAttribute(getFailureMode_Controllability(), theTypesPackage.getString(), "controllability", null, 0, 1, FailureMode.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEAttribute(getFailureMode_Likelihood(), theTypesPackage.getString(), "likelihood", null, 0, 1, FailureMode.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getFailureMode_RiskParameters(), theTypesPackage.getString(), "riskParameters", null, 0, 1, FailureMode.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		// Initialize enums and add enum literals
 		initEEnum(attackTypeEEnum, AttackType.class, "AttackType");

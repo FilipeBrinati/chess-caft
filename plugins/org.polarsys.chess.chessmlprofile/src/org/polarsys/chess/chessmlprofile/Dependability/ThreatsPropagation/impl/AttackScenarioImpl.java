@@ -26,6 +26,7 @@ import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Threat
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackScenarioImpl#getFrequency <em>Frequency</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackScenarioImpl#getProbSuccess <em>Prob Success</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackScenarioImpl#getBase_Interaction <em>Base Interaction</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackScenarioImpl#getRiskValue <em>Risk Value</em>}</li>
  * </ul>
  *
  * @generated
@@ -80,6 +81,26 @@ public class AttackScenarioImpl extends MinimalEObjectImpl.Container implements 
 	 * @ordered
 	 */
 	protected Interaction base_Interaction;
+
+	/**
+	 * The default value of the '{@link #getRiskValue() <em>Risk Value</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getRiskValue()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final int RISK_VALUE_EDEFAULT = 0;
+
+	/**
+	 * The cached value of the '{@link #getRiskValue() <em>Risk Value</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getRiskValue()
+	 * @generated
+	 * @ordered
+	 */
+	protected int riskValue = RISK_VALUE_EDEFAULT;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -192,6 +213,29 @@ public class AttackScenarioImpl extends MinimalEObjectImpl.Container implements 
 	 * @generated
 	 */
 	@Override
+	public int getRiskValue() {
+		return riskValue;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setRiskValue(int newRiskValue) {
+		int oldRiskValue = riskValue;
+		riskValue = newRiskValue;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, ThreatsPropagationPackage.ATTACK_SCENARIO__RISK_VALUE, oldRiskValue, riskValue));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 			case ThreatsPropagationPackage.ATTACK_SCENARIO__FREQUENCY:
@@ -201,6 +245,8 @@ public class AttackScenarioImpl extends MinimalEObjectImpl.Container implements 
 			case ThreatsPropagationPackage.ATTACK_SCENARIO__BASE_INTERACTION:
 				if (resolve) return getBase_Interaction();
 				return basicGetBase_Interaction();
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__RISK_VALUE:
+				return getRiskValue();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -221,6 +267,9 @@ public class AttackScenarioImpl extends MinimalEObjectImpl.Container implements 
 				return;
 			case ThreatsPropagationPackage.ATTACK_SCENARIO__BASE_INTERACTION:
 				setBase_Interaction((Interaction)newValue);
+				return;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__RISK_VALUE:
+				setRiskValue((Integer)newValue);
 				return;
 		}
 		super.eSet(featureID, newValue);
@@ -243,6 +292,9 @@ public class AttackScenarioImpl extends MinimalEObjectImpl.Container implements 
 			case ThreatsPropagationPackage.ATTACK_SCENARIO__BASE_INTERACTION:
 				setBase_Interaction((Interaction)null);
 				return;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__RISK_VALUE:
+				setRiskValue(RISK_VALUE_EDEFAULT);
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -261,6 +313,8 @@ public class AttackScenarioImpl extends MinimalEObjectImpl.Container implements 
 				return probSuccess != PROB_SUCCESS_EDEFAULT;
 			case ThreatsPropagationPackage.ATTACK_SCENARIO__BASE_INTERACTION:
 				return base_Interaction != null;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__RISK_VALUE:
+				return riskValue != RISK_VALUE_EDEFAULT;
 		}
 		return super.eIsSet(featureID);
 	}
@@ -279,6 +333,8 @@ public class AttackScenarioImpl extends MinimalEObjectImpl.Container implements 
 		result.append(frequency);
 		result.append(", probSuccess: ");
 		result.append(probSuccess);
+		result.append(", riskValue: ");
+		result.append(riskValue);
 		result.append(')');
 		return result.toString();
 	}

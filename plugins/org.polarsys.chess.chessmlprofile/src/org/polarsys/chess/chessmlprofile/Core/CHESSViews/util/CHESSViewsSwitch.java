@@ -108,6 +108,13 @@ public class CHESSViewsSwitch<T> extends Switch<T> {
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
+			case CHESSViewsPackage.CAFT_REALIZATION_VIEW: {
+				CAFTRealizationView caftRealizationView = (CAFTRealizationView)theEObject;
+				T result = caseCAFTRealizationView(caftRealizationView);
+				if (result == null) result = caseDependabilityAnalysisView(caftRealizationView);
+				if (result == null) result = defaultCase(theEObject);
+				return result;
+			}
 			case CHESSViewsPackage.SYSTEM_VIEW: {
 				SystemView systemView = (SystemView)theEObject;
 				T result = caseSystemView(systemView);
@@ -232,6 +239,21 @@ public class CHESSViewsSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseDependabilityAnalysisView(DependabilityAnalysisView object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>CAFT Realization View</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>CAFT Realization View</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseCAFTRealizationView(CAFTRealizationView object) {
 		return null;
 	}
 

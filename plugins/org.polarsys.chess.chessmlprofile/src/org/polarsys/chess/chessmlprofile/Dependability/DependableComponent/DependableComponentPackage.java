@@ -505,13 +505,22 @@ public interface DependableComponentPackage extends EPackage {
 	int FAILURE_MODE__LIKELIHOOD = 5;
 
 	/**
+	 * The feature id for the '<em><b>Risk Parameters</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FAILURE_MODE__RISK_PARAMETERS = 6;
+
+	/**
 	 * The number of structural features of the '<em>Failure Mode</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE_MODE_FEATURE_COUNT = 6;
+	int FAILURE_MODE_FEATURE_COUNT = 7;
 
 	/**
 	 * The number of operations of the '<em>Failure Mode</em>' class.
@@ -987,6 +996,17 @@ public interface DependableComponentPackage extends EPackage {
 	EAttribute getFailureMode_Likelihood();
 
 	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.FailureMode#getRiskParameters <em>Risk Parameters</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Risk Parameters</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.FailureMode#getRiskParameters()
+	 * @see #getFailureMode()
+	 * @generated
+	 */
+	EAttribute getFailureMode_RiskParameters();
+
+	/**
 	 * Returns the meta object for enum '{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.AttackType <em>Attack Type</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1372,6 +1392,14 @@ public interface DependableComponentPackage extends EPackage {
 		 * @generated
 		 */
 		EAttribute FAILURE_MODE__LIKELIHOOD = eINSTANCE.getFailureMode_Likelihood();
+
+		/**
+		 * The meta object literal for the '<em><b>Risk Parameters</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute FAILURE_MODE__RISK_PARAMETERS = eINSTANCE.getFailureMode_RiskParameters();
 
 		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.AttackType <em>Attack Type</em>}' enum.

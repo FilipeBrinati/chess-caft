@@ -341,14 +341,14 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		// Initialize simple dependencies
 		EcorePackage.eINSTANCE.eClass();
 		MARTEPackage.eINSTANCE.eClass();
+		MARTE_PrimitivesTypesPackage.eINSTANCE.eClass();
 		MeasurementUnitsPackage.eINSTANCE.eClass();
 		GRM_BasicTypesPackage.eINSTANCE.eClass();
-		MARTE_DataTypesPackage.eINSTANCE.eClass();
 		BasicNFP_TypesPackage.eINSTANCE.eClass();
+		MARTE_DataTypesPackage.eINSTANCE.eClass();
 		TimeTypesLibraryPackage.eINSTANCE.eClass();
 		TimeLibraryPackage.eINSTANCE.eClass();
 		RS_LibraryPackage.eINSTANCE.eClass();
-		MARTE_PrimitivesTypesPackage.eINSTANCE.eClass();
 		StandardPackage.eINSTANCE.eClass();
 		SysMLPackage.eINSTANCE.eClass();
 		TypesPackage.eINSTANCE.eClass();
@@ -528,6 +528,36 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 	@Override
 	public EClass getErrorState() {
 		return errorStateEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getErrorState_Latent() {
+		return (EAttribute)errorStateEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getErrorState_Detected() {
+		return (EAttribute)errorStateEClass.getEStructuralFeatures().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getErrorState_Byzantine() {
+		return (EAttribute)errorStateEClass.getEStructuralFeatures().get(2);
 	}
 
 	/**
@@ -788,6 +818,76 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 	@Override
 	public EAttribute getFailure_Weight() {
 		return (EAttribute)failureEClass.getEStructuralFeatures().get(3);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getFailure_FailureCause() {
+		return (EAttribute)failureEClass.getEStructuralFeatures().get(4);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getFailure_FailureClass() {
+		return (EAttribute)failureEClass.getEStructuralFeatures().get(5);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getFailure_FailureRate() {
+		return (EAttribute)failureEClass.getEStructuralFeatures().get(6);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getFailure_DiagnosticCoverage() {
+		return (EAttribute)failureEClass.getEStructuralFeatures().get(7);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getFailure_Mttf() {
+		return (EAttribute)failureEClass.getEStructuralFeatures().get(8);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getFailure_Mttr() {
+		return (EAttribute)failureEClass.getEStructuralFeatures().get(9);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getFailure_Mtbf() {
+		return (EAttribute)failureEClass.getEStructuralFeatures().get(10);
 	}
 
 	/**
@@ -1106,6 +1206,46 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 	 * @generated
 	 */
 	@Override
+	public EAttribute getAttack_CapecId() {
+		return (EAttribute)attackEClass.getEStructuralFeatures().get(6);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EReference getAttack_AttackSteps() {
+		return (EReference)attackEClass.getEStructuralFeatures().get(7);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EReference getAttack_RelatedVulnerabilities() {
+		return (EReference)attackEClass.getEStructuralFeatures().get(8);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EReference getAttack_Realizes() {
+		return (EReference)attackEClass.getEStructuralFeatures().get(9);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public EClass getVulnerability() {
 		return vulnerabilityEClass;
 	}
@@ -1128,6 +1268,16 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 	@Override
 	public EReference getVulnerability_Base_Port() {
 		return (EReference)vulnerabilityEClass.getEStructuralFeatures().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getVulnerability_CveId() {
+		return (EAttribute)vulnerabilityEClass.getEStructuralFeatures().get(2);
 	}
 
 	/**
@@ -1168,6 +1318,16 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 	@Override
 	public EReference getAttackScenario_Base_Interaction() {
 		return (EReference)attackScenarioEClass.getEStructuralFeatures().get(2);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getAttackScenario_RiskValue() {
+		return (EAttribute)attackScenarioEClass.getEStructuralFeatures().get(3);
 	}
 
 	/**
@@ -1240,6 +1400,9 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		createEReference(normalStateEClass, NORMAL_STATE__BASE_STATE);
 
 		errorStateEClass = createEClass(ERROR_STATE);
+		createEAttribute(errorStateEClass, ERROR_STATE__LATENT);
+		createEAttribute(errorStateEClass, ERROR_STATE__DETECTED);
+		createEAttribute(errorStateEClass, ERROR_STATE__BYZANTINE);
 
 		stuckAtEClass = createEClass(STUCK_AT);
 		createEReference(stuckAtEClass, STUCK_AT__PROPERTY);
@@ -1274,6 +1437,13 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		createEAttribute(failureEClass, FAILURE__MODE);
 		createEAttribute(failureEClass, FAILURE__DELAY);
 		createEAttribute(failureEClass, FAILURE__WEIGHT);
+		createEAttribute(failureEClass, FAILURE__FAILURE_CAUSE);
+		createEAttribute(failureEClass, FAILURE__FAILURE_CLASS);
+		createEAttribute(failureEClass, FAILURE__FAILURE_RATE);
+		createEAttribute(failureEClass, FAILURE__DIAGNOSTIC_COVERAGE);
+		createEAttribute(failureEClass, FAILURE__MTTF);
+		createEAttribute(failureEClass, FAILURE__MTTR);
+		createEAttribute(failureEClass, FAILURE__MTBF);
 
 		internalFaultEClass = createEClass(INTERNAL_FAULT);
 		createEAttribute(internalFaultEClass, INTERNAL_FAULT__OCCURRENCE);
@@ -1311,15 +1481,21 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		createEReference(attackEClass, ATTACK__VULNERABILITY);
 		createEAttribute(attackEClass, ATTACK__THREAD);
 		createEReference(attackEClass, ATTACK__BASE_MESSAGE);
+		createEAttribute(attackEClass, ATTACK__CAPEC_ID);
+		createEReference(attackEClass, ATTACK__ATTACK_STEPS);
+		createEReference(attackEClass, ATTACK__RELATED_VULNERABILITIES);
+		createEReference(attackEClass, ATTACK__REALIZES);
 
 		vulnerabilityEClass = createEClass(VULNERABILITY);
 		createEAttribute(vulnerabilityEClass, VULNERABILITY__KIND);
 		createEReference(vulnerabilityEClass, VULNERABILITY__BASE_PORT);
+		createEAttribute(vulnerabilityEClass, VULNERABILITY__CVE_ID);
 
 		attackScenarioEClass = createEClass(ATTACK_SCENARIO);
 		createEAttribute(attackScenarioEClass, ATTACK_SCENARIO__FREQUENCY);
 		createEAttribute(attackScenarioEClass, ATTACK_SCENARIO__PROB_SUCCESS);
 		createEReference(attackScenarioEClass, ATTACK_SCENARIO__BASE_INTERACTION);
+		createEAttribute(attackScenarioEClass, ATTACK_SCENARIO__RISK_VALUE);
 
 		errorModelEClass = createEClass(ERROR_MODEL);
 		createEReference(errorModelEClass, ERROR_MODEL__BASE_STATE_MACHINE);
@@ -1380,6 +1556,9 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		initEReference(getNormalState_Base_State(), theUMLPackage.getState(), null, "base_State", null, 1, 1, NormalState.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		initEClass(errorStateEClass, ErrorState.class, "ErrorState", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEAttribute(getErrorState_Latent(), theTypesPackage.getBoolean(), "latent", null, 0, 1, ErrorState.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getErrorState_Detected(), theTypesPackage.getBoolean(), "detected", null, 0, 1, ErrorState.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getErrorState_Byzantine(), theTypesPackage.getBoolean(), "byzantine", null, 0, 1, ErrorState.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		initEClass(stuckAtEClass, StuckAt.class, "StuckAt", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getStuckAt_Property(), theUMLPackage.getProperty(), null, "property", null, 1, 1, StuckAt.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
@@ -1414,6 +1593,13 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		initEAttribute(getFailure_Mode(), theTypesPackage.getString(), "mode", null, 1, -1, Failure.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEAttribute(getFailure_Delay(), theTypesPackage.getReal(), "delay", null, 0, 1, Failure.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEAttribute(getFailure_Weight(), theTypesPackage.getReal(), "weight", null, 0, 1, Failure.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getFailure_FailureCause(), theTypesPackage.getString(), "failureCause", null, 0, 1, Failure.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getFailure_FailureClass(), theTypesPackage.getString(), "failureClass", null, 0, 1, Failure.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getFailure_FailureRate(), theTypesPackage.getReal(), "failureRate", null, 0, 1, Failure.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getFailure_DiagnosticCoverage(), theTypesPackage.getReal(), "diagnosticCoverage", null, 0, 1, Failure.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getFailure_Mttf(), theTypesPackage.getReal(), "mttf", null, 0, 1, Failure.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getFailure_Mttr(), theTypesPackage.getReal(), "mttr", null, 0, 1, Failure.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getFailure_Mtbf(), theTypesPackage.getReal(), "mtbf", null, 0, 1, Failure.class, IS_TRANSIENT, IS_VOLATILE, !IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, IS_DERIVED, !IS_ORDERED);
 
 		initEClass(internalFaultEClass, InternalFault.class, "InternalFault", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getInternalFault_Occurrence(), theTypesPackage.getReal(), "occurrence", null, 0, 1, InternalFault.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
@@ -1451,15 +1637,21 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		initEReference(getAttack_Vulnerability(), this.getVulnerability(), null, "vulnerability", null, 1, 1, Attack.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEAttribute(getAttack_Thread(), theDependableComponentPackage.getThreatType(), "thread", null, 1, 1, Attack.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEReference(getAttack_Base_Message(), theUMLPackage.getMessage(), null, "base_Message", null, 1, 1, Attack.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getAttack_CapecId(), theTypesPackage.getString(), "capecId", null, 0, 1, Attack.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEReference(getAttack_AttackSteps(), this.getAttack(), null, "attackSteps", null, 0, -1, Attack.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEReference(getAttack_RelatedVulnerabilities(), this.getVulnerability(), null, "relatedVulnerabilities", null, 0, -1, Attack.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEReference(getAttack_Realizes(), this.getAttackScenario(), null, "realizes", null, 0, -1, Attack.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		initEClass(vulnerabilityEClass, Vulnerability.class, "Vulnerability", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getVulnerability_Kind(), theDependableComponentPackage.getVulnerabilityType(), "kind", null, 1, 1, Vulnerability.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEReference(getVulnerability_Base_Port(), theUMLPackage.getPort(), null, "base_Port", null, 1, 1, Vulnerability.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getVulnerability_CveId(), theTypesPackage.getString(), "cveId", null, 0, 1, Vulnerability.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		initEClass(attackScenarioEClass, AttackScenario.class, "AttackScenario", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getAttackScenario_Frequency(), theTypesPackage.getReal(), "frequency", null, 1, 1, AttackScenario.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEAttribute(getAttackScenario_ProbSuccess(), theTypesPackage.getReal(), "probSuccess", null, 1, 1, AttackScenario.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEReference(getAttackScenario_Base_Interaction(), theUMLPackage.getInteraction(), null, "base_Interaction", null, 1, 1, AttackScenario.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getAttackScenario_RiskValue(), theTypesPackage.getInteger(), "riskValue", null, 0, 1, AttackScenario.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		initEClass(errorModelEClass, ErrorModel.class, "ErrorModel", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getErrorModel_Base_StateMachine(), theUMLPackage.getStateMachine(), null, "base_StateMachine", null, 1, 1, ErrorModel.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
