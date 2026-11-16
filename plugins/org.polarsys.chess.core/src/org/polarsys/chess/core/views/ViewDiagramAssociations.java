@@ -174,6 +174,10 @@ public class ViewDiagramAssociations {
 		viewDiagramsAssociation.put(
 				CHESSProfileManager.DEPENDABILITY_ANALYSIS_VIEW,
 				depAnalysisDiagrams);
+		// CAFT: mesmos diagramas da DependabilityAnalysisView
+		viewDiagramsAssociation.put(
+				CHESSProfileManager.CAFT_REALIZATION_VIEW,
+				depAnalysisDiagrams);
 
 		// TODO diagrams for TimingDataFlowView to be defined
 		HashSet<String> timingDataFlowDiagrams = new HashSet<String>();

@@ -131,6 +131,8 @@ public class ViewPermissions {
 				new HashMap<String, PermissionList>());
 		permissions.put(CHESSProfileManager.DEPENDABILITY_ANALYSIS_VIEW,
 				new HashMap<String, PermissionList>());
+		permissions.put(CHESSProfileManager.CAFT_REALIZATION_VIEW,
+				new HashMap<String, PermissionList>()); // CAFT
 		permissions.put(CHESSProfileManager.DEPENDABILITY_VIEW,
 				new HashMap<String, PermissionList>());
 		permissions.put(CHESSProfileManager.RAILWAY_VIEW,

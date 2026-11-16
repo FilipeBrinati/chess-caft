@@ -672,6 +672,19 @@
             <perm st="SBAInitialConditions" owner="true" write="true" visible="true"/>
             </diagram>
       </view>
+      <!-- CAFT -->
+      <view name="CAFTRealizationView">
+            <diagram name="*">
+                  <perm owner="true" write="true" visible="true"/>               
+            </diagram>
+            <diagram name="Class">
+            <!--failure propagation-->
+            <perm st="FailurePropagationAnalysis" owner="true" write="true" visible="true"/>
+            <perm st="FI4FAAnalysis" owner="true" write="true" visible="true"/>
+            
+            <perm st="SBAInitialConditions" owner="true" write="true" visible="true"/>
+            </diagram>
+      </view>
       
       <view name="DependabilityView">
             <diagram name="*">

@@ -82,6 +82,9 @@ public class CHESSProfileManager {
 	/** The Constant DEPENDABILITY_ANALYSIS_VIEW. */
 	public static final String DEPENDABILITY_ANALYSIS_VIEW = "DependabilityAnalysisView";
 
+	/** CAFT: view de realizacao da CAFT (estende DependabilityAnalysisView). */
+	public static final String CAFT_REALIZATION_VIEW = "CAFTRealizationView";
+
 	/** The Constant RT_ANALYSIS_VIEW. */
 	public static final String RT_ANALYSIS_VIEW = "RTAnalysisView";
 
@@ -134,6 +137,7 @@ public class CHESSProfileManager {
 	static {
 		SUBVIEWS.add(RT_ANALYSIS_VIEW);
 		SUBVIEWS.add(DEPENDABILITY_ANALYSIS_VIEW);
+		SUBVIEWS.add(CAFT_REALIZATION_VIEW); // CAFT
 	}
 
 	/**
@@ -612,6 +616,13 @@ public class CHESSProfileManager {
 
 			applyViewStereotype(DEPENDABILITY_ANALYSIS_VIEW, innerpkg);
 			newpkg.setValue(viewStrt, "depanalysisview", innerpkg.getStereotypeApplication(innerView));
+
+			// CAFT: CAFTRealizationView, criada dentro da AnalysisView
+			Stereotype caftView = getViewStereotype(newpkg, CAFT_REALIZATION_VIEW);
+			Package caftPkg = newpkg.createNestedPackage(model.getName() + caftView.getName());
+			caftPkg.applyProfile(stateBased_AnalysisProfile);
+			caftPkg.applyProfile(failurePropProfile);
+			applyViewStereotype(CAFT_REALIZATION_VIEW, caftPkg);
 			// RealTimeAnalysis
 			innerView = getViewStereotype(newpkg, RT_ANALYSIS_VIEW);
 			Package innerpkgRT = newpkg.createNestedPackage(model.getName() + innerView.getName());
