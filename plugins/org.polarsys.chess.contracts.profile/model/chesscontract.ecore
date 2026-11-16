@@ -6,7 +6,7 @@
   </eAnnotations>
   <eClassifiers xsi:type="ecore:EClass" name="ComponentInstance">
     <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
-      <details key="documentation" value="allows to specify information for a component instance:&#xD;&#xA;-the weak contracts which hold"/>
+      <details key="documentation" value="allows to specify information for a component instance:&#xA;-the weak contracts which hold"/>
     </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="base_Property" ordered="false"
         lowerBound="1" eType="ecore:EClass platform:/plugin/org.eclipse.uml2.uml/model/UML.ecore#//Property"/>
@@ -19,7 +19,7 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ContractProperty">
     <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
-      <details key="documentation" value="used to instantiate a contract in a given class/component.&#xD;&#xA;Can extend a slot to represent contract instantiation for an InstanceSpecification"/>
+      <details key="documentation" value="used to instantiate a contract in a given class/component.&#xA;Can extend a slot to represent contract instantiation for an InstanceSpecification"/>
     </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="RefinedBy" ordered="false"
         upperBound="-1" eType="#//ContractRefinement"/>
@@ -32,7 +32,7 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ContractRefinement">
     <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
-      <details key="documentation" value="to specify contract refinement for a given contract instance. &#xD;&#xA;Instance and instanceSpec attribute are mutually exclusive"/>
+      <details key="documentation" value="to specify contract refinement for a given contract instance. &#xA;Instance and instanceSpec attribute are mutually exclusive"/>
     </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="base_DataType" ordered="false"
         lowerBound="1" eType="ecore:EClass platform:/plugin/org.eclipse.uml2.uml/model/UML.ecore#//DataType"/>
