@@ -4196,6 +4196,11 @@ See also FLABehavior and SimpleStochasticBehavior.</body>
           <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="__heX4c1ZEeSrt5YehnIlig" name="extension_DependableComponent" type="_y0zvEDQ2EeC0ueejuetpgA" aggregation="composite" association="__heX4M1ZEeSrt5YehnIlig"/>
         </packagedElement>
         <packagedElement xmi:type="uml:Stereotype" xmi:id="_VJH8IM1iEeSrt5YehnIlig" name="FailureMode">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_CAFT763f8484597442e0b11f562ba19d3088" name="riskParameters">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFTf36fcd65c2f648aeabaf4a8ffad0b1b0"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT18b8da2cd7374decad0f541443e684f8" value="1"/>
+          </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="_YfXfMM1iEeSrt5YehnIlig" name="base_Class" association="_YfYtUM1iEeSrt5YehnIlig">
             <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Class"/>
           </ownedAttribute>
@@ -5961,6 +5966,41 @@ See also FLABehavior and SimpleStochasticBehavior.</body>
           <generalization xmi:type="uml:Generalization" xmi:id="_X18qwM2OEeSrt5YehnIlig" general="_SHHqQM2PEeSrt5YehnIlig"/>
         </packagedElement>
         <packagedElement xmi:type="uml:Stereotype" xmi:id="_YSCJ0M2OEeSrt5YehnIlig" name="Failure">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_CAFT7b4b94cd8aa844d7aaef564f47781d16" name="failureCause">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFTb93f327a1bc4428b9ee274432890d01a"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT531b990035414abf9f25f47859897f53" value="1"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_CAFT64031f4510e1414794f06788e9c578a8" name="failureClass">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFTe39490cfd1104e74b6f1bffe23b6b17e"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT200a2ebee5384c12b918dc4083da1e3d" value="1"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_CAFTf2f9a2d62ec444ada54c20f156132ac3" name="failureRate">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFTaa24d2361c364418b3eadb5d5cf36e95"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT13835d9f80fb4d81aa44620ceec00cd3" value="1"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_CAFT87c6845eaf7943e3a24029aa42184e08" name="diagnosticCoverage">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFTf1aed58e11ee4d0aabca284d30dce5b3"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT65b4ab564ba340c281c764916a8899ee" value="1"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_CAFTc57ed759f8804e42ad3cbbf37ffaf814" name="mttf">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFTc796c2ca79c44725a9b3a6d1b3867e7b"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFTdc7129d89f284c12a2370b31d5617ddb" value="1"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_CAFT904c62cdad40452d97d24f2f2507742a" name="mttr">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFTf995b034aa44462fb7b37377990635fa"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT83aa171b326f4a7f940a2094e005e48d" value="1"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_CAFT5aca9f87e7a7466da2eaa02bd295eb53" name="mtbf" isReadOnly="true" isDerived="true">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFTca7fd326c5f94bdd973ba926425c8688"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT73fdc843c42f40eca646290ade2e23f8" value="1"/>
+          </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="_Q1MJsDbJEeW314N4GP8y1Q" name="base_Transition" association="_Q1MwwDbJEeW314N4GP8y1Q">
             <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Transition"/>
           </ownedAttribute>
@@ -6154,6 +6194,23 @@ See also FLABehavior and SimpleStochasticBehavior.</body>
         </packagedElement>
         <packagedElement xmi:type="uml:Stereotype" xmi:id="_yp1wkKkxEey3VMHRlTVEnA" name="Attack">
           <generalization xmi:type="uml:Generalization" xmi:id="_4yGdYKkzEey3VMHRlTVEnA" general="_rjZ3YM2PEeSrt5YehnIlig"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_CAFTad156d697cbb422abbb1b6c9ba83b865" name="capecId">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFT3de122cfc92745f99d03a89f70252a4a"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT4948949091374aa281dfcbd6f9261e12" value="1"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_CAFT2a2b910f3dab47c28e494f5e920b9f9e" name="attackSteps" type="_yp1wkKkxEey3VMHRlTVEnA">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFT578a5e47c44e4d049c249fd63e51018a"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT16d2a33ae4534713a1e3acadc144c439" value="*"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_CAFTe717b43a598c439083b15ee4eab13ccb" name="relatedVulnerabilities" type="_zCIUwKkxEey3VMHRlTVEnA">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFT9b1cbd5444fb45b0bf3003f6afd18c7f"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT6e10dba167004903aa8835b396425493" value="*"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_CAFT6d907ce4b7f74a3691ff278c6d2ff398" name="realizes" type="_gKLl0KnKEey3VMHRlTVEnA">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFTd361fd1dc1b74eb6a7ab827c3cf85d09"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT4938868785c14bc185c7b4878d9128c3" value="*"/>
+          </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="_3VLo4KkyEey3VMHRlTVEnA" name="kind" type="_cyR8gKkzEey3VMHRlTVEnA"/>
           <ownedAttribute xmi:type="uml:Property" xmi:id="_3798EKkyEey3VMHRlTVEnA" name="severity">
             <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
@@ -6169,12 +6226,22 @@ See also FLABehavior and SimpleStochasticBehavior.</body>
         </packagedElement>
         <packagedElement xmi:type="uml:Stereotype" xmi:id="_zCIUwKkxEey3VMHRlTVEnA" name="Vulnerability">
           <generalization xmi:type="uml:Generalization" xmi:id="_6OEFEKkzEey3VMHRlTVEnA" general="_p7yZUM2PEeSrt5YehnIlig"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_CAFTf6d0033e5b24427293cc62bdbcb19a76" name="cveId">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFT4d80ed14f3d34abf89823faae2500dae"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT8f2a4a259acc4be2a96d7763355acabe" value="1"/>
+          </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="_3b_4AKkxEey3VMHRlTVEnA" name="kind" type="_rtyvAKkyEey3VMHRlTVEnA"/>
           <ownedAttribute xmi:type="uml:Property" xmi:id="_PyY4AKnKEey3VMHRlTVEnA" name="base_Port">
             <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Port"/>
           </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:type="uml:Class" xmi:id="_gKLl0KnKEey3VMHRlTVEnA" name="AttackScenario">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_CAFTc95768ca01224ed38297851d2b574056" name="riskValue">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFTc0aee3c5f4d5416ba6a5d32bab09b4f1"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFTffefb58f897e4a55a336aa391554c13d" value="1"/>
+          </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="_iOdxwKnKEey3VMHRlTVEnA" name="frequency">
             <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
           </ownedAttribute>
