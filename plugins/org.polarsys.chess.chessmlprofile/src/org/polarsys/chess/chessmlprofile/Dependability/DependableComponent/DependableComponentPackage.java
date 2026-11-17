@@ -514,13 +514,22 @@ public interface DependableComponentPackage extends EPackage {
 	int FAILURE_MODE__RISK_PARAMETERS = 6;
 
 	/**
+	 * The feature id for the '<em><b>Safety Assurance Level</b></em>' containment reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FAILURE_MODE__SAFETY_ASSURANCE_LEVEL = 7;
+
+	/**
 	 * The number of structural features of the '<em>Failure Mode</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE_MODE_FEATURE_COUNT = 7;
+	int FAILURE_MODE_FEATURE_COUNT = 8;
 
 	/**
 	 * The number of operations of the '<em>Failure Mode</em>' class.
@@ -1007,6 +1016,17 @@ public interface DependableComponentPackage extends EPackage {
 	EAttribute getFailureMode_RiskParameters();
 
 	/**
+	 * Returns the meta object for the containment reference '{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.FailureMode#getSafetyAssuranceLevel <em>Safety Assurance Level</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the containment reference '<em>Safety Assurance Level</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.FailureMode#getSafetyAssuranceLevel()
+	 * @see #getFailureMode()
+	 * @generated
+	 */
+	EReference getFailureMode_SafetyAssuranceLevel();
+
+	/**
 	 * Returns the meta object for enum '{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.AttackType <em>Attack Type</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1400,6 +1420,14 @@ public interface DependableComponentPackage extends EPackage {
 		 * @generated
 		 */
 		EAttribute FAILURE_MODE__RISK_PARAMETERS = eINSTANCE.getFailureMode_RiskParameters();
+
+		/**
+		 * The meta object literal for the '<em><b>Safety Assurance Level</b></em>' containment reference feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference FAILURE_MODE__SAFETY_ASSURANCE_LEVEL = eINSTANCE.getFailureMode_SafetyAssuranceLevel();
 
 		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.AttackType <em>Attack Type</em>}' enum.

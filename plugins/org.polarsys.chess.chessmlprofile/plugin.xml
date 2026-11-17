@@ -226,6 +226,14 @@
             class="org.polarsys.chess.chessmlprofile.StateMachines.StateMachinesPackage"
             genModel="model/CHESS.genmodel"/>
    </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
+            uri="http://CHESS/CAFT/Levels"
+            class="org.polarsys.chess.chessmlprofile.CAFT.Levels.LevelsPackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
    <extension
          point="org.eclipse.uml2.uml.generated_package">
       <profile
@@ -262,4 +270,18 @@
       </profile>
    </extension>
 
+   <extension
+         point="org.eclipse.uml2.uml.generated_package">
+      <profile
+            location="pathmap://CHESSML_PROFILE/CHESS.profile.uml#_CAFT45a3846e72614cfb840fdec4d8e7f2bc"
+            uri="http://CHESS/CAFT">
+      </profile>
+   </extension>
+   <extension
+         point="org.eclipse.uml2.uml.generated_package">
+      <profile
+            location="pathmap://CHESSML_PROFILE/CHESS.profile.uml#_CAFT4481528b4f924a1e85c19f7c870f1e54"
+            uri="http://CHESS/CAFT/Levels">
+      </profile>
+   </extension>
 </plugin>

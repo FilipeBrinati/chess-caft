@@ -388,6 +388,8 @@
         </eStructuralFeatures>
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="riskParameters" ordered="false"
             eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//String"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="safetyAssuranceLevel"
+            ordered="false" eType="#//CAFT/Levels/ASIL" containment="true"/>
       </eClassifiers>
     </eSubpackages>
     <eSubpackages name="ThreatsPropagation" nsURI="http://CHESS/Dependability/ThreatsPropagation"
@@ -1098,5 +1100,31 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="base_Transition" ordered="false"
           eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Transition"/>
     </eClassifiers>
+  </eSubpackages>
+  <eSubpackages name="CAFT" nsURI="http://CHESS/CAFT" nsPrefix="CAFT">
+    <eSubpackages name="Levels" nsURI="http://CHESS/CAFT/Levels" nsPrefix="Levels">
+      <eClassifiers xsi:type="ecore:EClass" name="AssuranceLevel" abstract="true"/>
+      <eClassifiers xsi:type="ecore:EClass" name="ASIL" eSuperTypes="#//CAFT/Levels/AssuranceLevel">
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="value" ordered="false"
+            eType="#//CAFT/Levels/ASILKind"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EClass" name="CAL" eSuperTypes="#//CAFT/Levels/AssuranceLevel">
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="value" ordered="false"
+            eType="#//CAFT/Levels/CALKind"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="ASILKind">
+        <eLiterals name="QM"/>
+        <eLiterals name="A" value="1"/>
+        <eLiterals name="B" value="2"/>
+        <eLiterals name="C" value="3"/>
+        <eLiterals name="D" value="4"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="CALKind">
+        <eLiterals name="CAL1"/>
+        <eLiterals name="CAL2" value="1"/>
+        <eLiterals name="CAL3" value="2"/>
+        <eLiterals name="CAL4" value="3"/>
+      </eClassifiers>
+    </eSubpackages>
   </eSubpackages>
 </ecore:EPackage>

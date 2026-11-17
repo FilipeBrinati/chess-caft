@@ -4229,6 +4229,10 @@ See also FLABehavior and SimpleStochasticBehavior.</body>
             <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_NvheEM1yEeSrt5YehnIlig"/>
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_NviFIM1yEeSrt5YehnIlig" value="1"/>
           </ownedAttribute>
+          <ownedAttribute xmi:id="_CAFTdb8b21fe687246209012745fb0cc16e4" name="safetyAssuranceLevel" type="_CAFT23f8ecdc54dd41329896252ed0b28f7e" aggregation="composite">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFT7ef41a797fc94fc383aaaf405f2adc21"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT94b5b553d44549bdaf958279b0379541" value="1"/>
+          </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:type="uml:Extension" xmi:id="_YfYtUM1iEeSrt5YehnIlig" name="E_FailureMode_Class1" memberEnd="_YfYtUc1iEeSrt5YehnIlig _YfXfMM1iEeSrt5YehnIlig">
           <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_YfYtUc1iEeSrt5YehnIlig" name="extension_FailureMode" type="_VJH8IM1iEeSrt5YehnIlig" aggregation="composite" association="_YfYtUM1iEeSrt5YehnIlig"/>
@@ -9469,6 +9473,38 @@ In case of base Comment, its usage is the same of the CHRTSpecification.</body>
       </eAnnotations>
       <appliedProfile xmi:type="uml:Profile" href="pathmap://SysML16_PROFILES/SysML.profile.uml#SysML.package_packagedElement_Requirements"/>
     </profileApplication>
+    <packagedElement xmi:type="uml:Profile" xmi:id="_CAFT45a3846e72614cfb840fdec4d8e7f2bc" name="CAFT">
+      <packagedElement xmi:type="uml:Profile" xmi:id="_CAFT4481528b4f924a1e85c19f7c870f1e54" name="Levels">
+        <packagedElement xmi:type="uml:DataType" xmi:id="_CAFTdd73892649814012a9dff7c3b892b839" name="AssuranceLevel" isAbstract="true"/>
+        <packagedElement xmi:type="uml:DataType" xmi:id="_CAFT23f8ecdc54dd41329896252ed0b28f7e" name="ASIL">
+          <generalization xmi:id="_CAFTf65e7fe583b74ac0a5e330a6e7e0ef12" general="_CAFTdd73892649814012a9dff7c3b892b839"/>
+          <ownedAttribute xmi:id="_CAFT214c49687dfe4d08a77507807a4fae01" name="value" type="_CAFTc05071a33f854de88a1747026d2266de">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFT4bc86fa6e52345e1825652bef7da69aa"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT2ced977288cc45fe87e73f67e0edc091" value="1"/>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:DataType" xmi:id="_CAFTbd3e90c34ebb495ab09684f86a23fba0" name="CAL">
+          <generalization xmi:id="_CAFT9c8077ec42af4347801e6e73bc1fbaf6" general="_CAFTdd73892649814012a9dff7c3b892b839"/>
+          <ownedAttribute xmi:id="_CAFT2290a4d1772f4a0990f5350f7b357d8d" name="value" type="_CAFTfc7aba030f5349ef9b46c60a708935d9">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFT4eee28ad4eba4ced8df88528d164b5a2"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFTb8387baf90ce415b9a37498333f77fe1" value="1"/>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Enumeration" xmi:id="_CAFTc05071a33f854de88a1747026d2266de" name="ASILKind">
+          <ownedLiteral xmi:id="_CAFTa68ae496ad9247a99d497b0dc8e84b5c" name="QM"/>
+          <ownedLiteral xmi:id="_CAFT881aa98d3e664ce18ccbf2bfef0c27ad" name="A"/>
+          <ownedLiteral xmi:id="_CAFT847c4fe6ba3949209e8b66827840069e" name="B"/>
+          <ownedLiteral xmi:id="_CAFT08916d35e5d541c6b32be614828fae00" name="C"/>
+          <ownedLiteral xmi:id="_CAFT6118a6b9e6924f5c8b6bdc8682df0285" name="D"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Enumeration" xmi:id="_CAFTfc7aba030f5349ef9b46c60a708935d9" name="CALKind">
+          <ownedLiteral xmi:id="_CAFT6b42ba18996e40e09bd692d977143e4c" name="CAL1"/>
+          <ownedLiteral xmi:id="_CAFT5af7ed12d72742368748789047f40874" name="CAL2"/>
+          <ownedLiteral xmi:id="_CAFTf39db6a70ed443bbb8604fd43fb9cb24" name="CAL3"/>
+          <ownedLiteral xmi:id="_CAFT5de8bc2b86ab4308bff665b3bd4e8484" name="CAL4"/>
+        </packagedElement>
+      </packagedElement>
+    </packagedElement>
   </uml:Profile>
   <Ecore:EPackage xmi:id="_5bIiAFt2EeCB9JyGkIbTqQ" base_Package="_EA6IcDcwEd-mWLzcI61s7Q" packageName="chessmlprofile" nsPrefix="CHESS" nsURI="http://CHESS" basePackage="org.polarsys.chess" prefix="chessmlprofile"/>
   <Ecore:EPackage xmi:id="_rb2uQFt3EeCB9JyGkIbTqQ" base_Package="_ad4owDgVEd-68Z_bhNRGsA" packageName="Core" nsPrefix="Core" nsURI="http://CHESS/Core" prefix="Core"/>

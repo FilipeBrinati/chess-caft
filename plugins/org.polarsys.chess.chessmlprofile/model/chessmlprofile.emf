@@ -342,8 +342,7 @@ See also FLABehavior and SimpleStochasticBehavior.")
 			@"http://www.eclipse.org/uml2/2.0.0/UML"(originalName="likelihood ")
 			!ordered attr types.String likelihood;
 			!ordered attr types.String riskParameters;                              // CAFT [fase 1]: Hazard - parâmetros de risco
-			// CAFT [fase 2] (depende de CAFT.Levels.AssuranceLevel):
-			// !ordered val CAFT.Levels.AssuranceLevel safetyAssuranceLevel;
+			!ordered val CAFT.Levels.ASIL safetyAssuranceLevel;
 		}
 
 	}
@@ -986,6 +985,40 @@ package StateMachines {
 	class PrioritizedTransition {
 		!ordered attr types.Integer[1] priority;
 		!ordered ref uml.Transition base_Transition;
+	}
+
+}
+
+@namespace(uri="http://CHESS/CAFT", prefix="CAFT")
+package CAFT {
+	@namespace(uri="http://CHESS/CAFT/Levels", prefix="Levels")
+	package Levels {
+		abstract class AssuranceLevel {
+		}
+
+		class ASIL extends AssuranceLevel {
+			!ordered attr ASILKind value;
+		}
+
+		class CAL extends AssuranceLevel {
+			!ordered attr CALKind value;
+		}
+
+		enum ASILKind {
+			QM = 0;
+			A = 1;
+			B = 2;
+			C = 3;
+			D = 4;
+		}
+
+		enum CALKind {
+			CAL1 = 0;
+			CAL2 = 1;
+			CAL3 = 2;
+			CAL4 = 3;
+		}
+
 	}
 
 }

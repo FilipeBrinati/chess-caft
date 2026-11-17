@@ -37,6 +37,8 @@ import org.eclipse.uml2.uml.UMLPackage;
 import org.eclipse.uml2.uml.profile.standard.StandardPackage;
 import org.polarsys.chess.chessmlprofile.AsyncCommunication.AsyncCommunication.AsyncCommunicationPackage;
 import org.polarsys.chess.chessmlprofile.AsyncCommunication.AsyncCommunication.impl.AsyncCommunicationPackageImpl;
+import org.polarsys.chess.chessmlprofile.CAFT.Levels.LevelsPackage;
+import org.polarsys.chess.chessmlprofile.CAFT.Levels.impl.LevelsPackageImpl;
 import org.polarsys.chess.chessmlprofile.ComponentModel.ComponentModelPackage;
 
 import org.polarsys.chess.chessmlprofile.ComponentModel.impl.ComponentModelPackageImpl;
@@ -301,6 +303,8 @@ public class DependableComponentPackageImpl extends EPackageImpl implements Depe
 		AsyncCommunicationPackageImpl theAsyncCommunicationPackage = (AsyncCommunicationPackageImpl)(registeredPackage instanceof AsyncCommunicationPackageImpl ? registeredPackage : AsyncCommunicationPackage.eINSTANCE);
 		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(StateMachinesPackage.eNS_URI);
 		StateMachinesPackageImpl theStateMachinesPackage = (StateMachinesPackageImpl)(registeredPackage instanceof StateMachinesPackageImpl ? registeredPackage : StateMachinesPackage.eINSTANCE);
+		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(LevelsPackage.eNS_URI);
+		LevelsPackageImpl theLevelsPackage = (LevelsPackageImpl)(registeredPackage instanceof LevelsPackageImpl ? registeredPackage : LevelsPackage.eINSTANCE);
 
 		// Create package meta-data objects
 		theDependableComponentPackage.createPackageContents();
@@ -324,6 +328,7 @@ public class DependableComponentPackageImpl extends EPackageImpl implements Depe
 		theSafetyPackage.createPackageContents();
 		theAsyncCommunicationPackage.createPackageContents();
 		theStateMachinesPackage.createPackageContents();
+		theLevelsPackage.createPackageContents();
 
 		// Initialize created meta-data
 		theDependableComponentPackage.initializePackageContents();
@@ -347,6 +352,7 @@ public class DependableComponentPackageImpl extends EPackageImpl implements Depe
 		theSafetyPackage.initializePackageContents();
 		theAsyncCommunicationPackage.initializePackageContents();
 		theStateMachinesPackage.initializePackageContents();
+		theLevelsPackage.initializePackageContents();
 
 		// Mark meta-data to indicate it can't be changed
 		theDependableComponentPackage.freeze();
@@ -762,6 +768,16 @@ public class DependableComponentPackageImpl extends EPackageImpl implements Depe
 	 * @generated
 	 */
 	@Override
+	public EReference getFailureMode_SafetyAssuranceLevel() {
+		return (EReference)failureModeEClass.getEStructuralFeatures().get(7);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public EEnum getAttackType() {
 		return attackTypeEEnum;
 	}
@@ -870,6 +886,7 @@ public class DependableComponentPackageImpl extends EPackageImpl implements Depe
 		createEAttribute(failureModeEClass, FAILURE_MODE__CONTROLLABILITY);
 		createEAttribute(failureModeEClass, FAILURE_MODE__LIKELIHOOD);
 		createEAttribute(failureModeEClass, FAILURE_MODE__RISK_PARAMETERS);
+		createEReference(failureModeEClass, FAILURE_MODE__SAFETY_ASSURANCE_LEVEL);
 
 		// Create enums
 		attackTypeEEnum = createEEnum(ATTACK_TYPE);
@@ -909,6 +926,7 @@ public class DependableComponentPackageImpl extends EPackageImpl implements Depe
 		MARTE_PrimitivesTypesPackage theMARTE_PrimitivesTypesPackage = (MARTE_PrimitivesTypesPackage)EPackage.Registry.INSTANCE.getEPackage(MARTE_PrimitivesTypesPackage.eNS_URI);
 		GQAMPackage theGQAMPackage = (GQAMPackage)EPackage.Registry.INSTANCE.getEPackage(GQAMPackage.eNS_URI);
 		ParameterizedArchitecturePackage theParameterizedArchitecturePackage = (ParameterizedArchitecturePackage)EPackage.Registry.INSTANCE.getEPackage(ParameterizedArchitecturePackage.eNS_URI);
+		LevelsPackage theLevelsPackage = (LevelsPackage)EPackage.Registry.INSTANCE.getEPackage(LevelsPackage.eNS_URI);
 
 		// Create type parameters
 
@@ -962,6 +980,7 @@ public class DependableComponentPackageImpl extends EPackageImpl implements Depe
 		initEAttribute(getFailureMode_Controllability(), theTypesPackage.getString(), "controllability", null, 0, 1, FailureMode.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEAttribute(getFailureMode_Likelihood(), theTypesPackage.getString(), "likelihood", null, 0, 1, FailureMode.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEAttribute(getFailureMode_RiskParameters(), theTypesPackage.getString(), "riskParameters", null, 0, 1, FailureMode.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEReference(getFailureMode_SafetyAssuranceLevel(), theLevelsPackage.getASIL(), null, "safetyAssuranceLevel", null, 0, 1, FailureMode.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		// Initialize enums and add enum literals
 		initEEnum(attackTypeEEnum, AttackType.class, "AttackType");

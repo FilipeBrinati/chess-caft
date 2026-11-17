@@ -452,10 +452,19 @@ public interface CHESSContractPackage extends EPackage {
 	 * The number of operations of the '<em>Contract Refinement Analysis Context</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @generated
+	 * @generated NOT
 	 * @ordered
 	 */
-	int CONTRACT_REFINEMENT_ANALYSIS_CONTEXT_OPERATION_COUNT = GQAMPackage.GA_ANALYSIS_CONTEXT_OPERATION_COUNT + 0;
+	//int CONTRACT_REFINEMENT_ANALYSIS_CONTEXT_OPERATION_COUNT = GQAMPackage.GA_ANALYSIS_CONTEXT_OPERATION_COUNT + 0;
+	//The original version started showing errors for some reason with the GA in specific:
+	/*
+	 GA_ANALYSIS_CONTEXT_OPERATION_COUNT cannot be resolved or is not a field	
+	 CHESSContractPackage.java	
+	 /org.polarsys.chess.contracts.profile/src/org/polarsys/chess/contracts/profile/chesscontract	
+	 line 458	
+	 Java Problem
+	 */
+	int CONTRACT_REFINEMENT_ANALYSIS_CONTEXT_OPERATION_COUNT = 0;
 
 	/**
 	 * The number of operations of the '<em>Contract Refinement Analysis Context</em>' class.

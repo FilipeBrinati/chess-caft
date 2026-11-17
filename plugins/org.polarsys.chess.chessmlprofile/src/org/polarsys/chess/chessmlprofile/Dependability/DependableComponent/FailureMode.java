@@ -3,6 +3,7 @@
 package org.polarsys.chess.chessmlprofile.Dependability.DependableComponent;
 
 import org.eclipse.emf.ecore.EObject;
+import org.polarsys.chess.chessmlprofile.CAFT.Levels.ASIL;
 
 /**
  * <!-- begin-user-doc -->
@@ -24,6 +25,7 @@ import org.eclipse.emf.ecore.EObject;
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.FailureMode#getControllability <em>Controllability</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.FailureMode#getLikelihood <em>Likelihood</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.FailureMode#getRiskParameters <em>Risk Parameters</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.FailureMode#getSafetyAssuranceLevel <em>Safety Assurance Level</em>}</li>
  * </ul>
  *
  * @see org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.DependableComponentPackage#getFailureMode()
@@ -213,5 +215,31 @@ public interface FailureMode extends EObject {
 	 * @generated
 	 */
 	void setRiskParameters(String value);
+
+	/**
+	 * Returns the value of the '<em><b>Safety Assurance Level</b></em>' containment reference.
+	 * <!-- begin-user-doc -->
+	 * <p>
+	 * If the meaning of the '<em>Safety Assurance Level</em>' containment reference isn't clear,
+	 * there really should be more of a description here...
+	 * </p>
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Safety Assurance Level</em>' containment reference.
+	 * @see #setSafetyAssuranceLevel(ASIL)
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.DependableComponentPackage#getFailureMode_SafetyAssuranceLevel()
+	 * @model containment="true" ordered="false"
+	 * @generated
+	 */
+	ASIL getSafetyAssuranceLevel();
+
+	/**
+	 * Sets the value of the '{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.FailureMode#getSafetyAssuranceLevel <em>Safety Assurance Level</em>}' containment reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Safety Assurance Level</em>' containment reference.
+	 * @see #getSafetyAssuranceLevel()
+	 * @generated
+	 */
+	void setSafetyAssuranceLevel(ASIL value);
 
 } // FailureMode
