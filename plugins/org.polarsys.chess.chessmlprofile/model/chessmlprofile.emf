@@ -473,18 +473,16 @@ See also FLABehavior and SimpleStochasticBehavior.")
 			!ordered ref Attack[*] attackSteps;                                     // CAFT [fase 1]
 			!ordered ref Vulnerability[*] relatedVulnerabilities;                   // CAFT [fase 1]
 			!ordered ref AttackScenario[*] realizes;                                // CAFT [fase 1]: cenários de ameaça realizados
-			// CAFT [fase 2] (depende de CAFT.Security.Weakness e das enumerações de viabilidade):
-			// !ordered ref CAFT.Security.Weakness[*] relatedWeaknesses;
-			// !ordered attr CAFT.Security.FeasibilityMethod feasibilityMethod;
-			// !ordered attr CAFT.Security.FeasibilityRating feasibilityRating;
+			!ordered ref CAFT.Security.Weakness[*] relatedWeaknesses;
+			!ordered attr CAFT.Security.FeasibilityMethod feasibilityMethod;
+			!ordered attr CAFT.Security.FeasibilityRating feasibilityRating;
 		}
 
 		class Vulnerability extends InternalFault {
 			!ordered attr DependableComponent.VulnerabilityType[1] kind;
 			!ordered ref uml.Port[1] base_Port;
 			!ordered attr types.String cveId;                                       // CAFT [fase 1]: identificador CVE
-			// CAFT [fase 2] (depende de CAFT.Security.Weakness):
-			// !ordered ref CAFT.Security.Weakness[*] weaknessEnumeration;
+			!ordered ref CAFT.Security.Weakness[*] weaknessEnumeration;
 		}
 
 		class AttackScenario {
@@ -492,12 +490,11 @@ See also FLABehavior and SimpleStochasticBehavior.")
 			!ordered attr types.Real[1] probSuccess;
 			!ordered ref uml.Interaction[1] base_Interaction;
 			!ordered attr types.Integer riskValue;                                  // CAFT [fase 1]: TARA
-			// CAFT [fase 2] (depende das enumerações de CAFT.Security):
-			// !ordered attr CAFT.Security.Stride threatCategory;
-			// !ordered attr CAFT.Security.CybersecurityProperty violatedProperty;
-			// !ordered attr CAFT.Security.ImpactCategory impactCategory;
-			// !ordered attr CAFT.Security.ImpactRating impactRating;
-			// !ordered attr CAFT.Security.FeasibilityRating feasibilityRating;
+			!ordered attr CAFT.Security.Stride threatCategory;
+			!ordered attr CAFT.Security.CybersecurityProperty violatedProperty;
+			!ordered attr CAFT.Security.ImpactCategory impactCategory;
+			!ordered attr CAFT.Security.ImpactRating impactRating;
+			!ordered attr CAFT.Security.FeasibilityRating feasibilityRating;
 		}
 
 		class ErrorModel {
@@ -1029,6 +1026,76 @@ package CAFT {
 			INPUT = 0;
 			OUTPUT = 1;
 			INTERNAL = 2;
+		}
+
+	}
+
+	@namespace(uri="http://CHESS/CAFT/Security", prefix="Security")
+	package Security {
+		class CybersecurityEvent extends CAFT.Tree.Event {
+			!ordered ref uml.Class[1] base_Class;
+			!ordered ref Dependability.ThreatsPropagation.AttackScenario threatScenario;
+			!ordered ref DamageScenario damageScenario;
+		}
+
+		class Weakness extends Dependability.ThreatsPropagation.InternalFault {
+			!ordered attr types.String cweId;
+		}
+
+		class DamageScenario {
+			!ordered ref uml.Class[1] base_Class;
+			!ordered attr ImpactRating safetyImpact;
+			!ordered attr ImpactRating financialImpact;
+			!ordered attr ImpactRating operationalImpact;
+			!ordered attr ImpactRating privacyImpact;
+		}
+
+		class Asset {
+			!ordered ref uml.Component[1] base_Component;
+			!ordered ref uml.Port[1] base_Port;
+			!ordered attr CybersecurityProperty[*] cybersecurityProperties;
+		}
+
+		enum Stride {
+			SPOOFING = 0;
+			TAMPERING = 1;
+			REPUDIATION = 2;
+			INFORMATION_DISCLOSURE = 3;
+			DENIAL_OF_SERVICE = 4;
+			ELEVATION_OF_PRIVILEGE = 5;
+		}
+
+		enum CybersecurityProperty {
+			CONFIDENTIALITY = 0;
+			INTEGRITY = 1;
+			AVAILABILITY = 2;
+		}
+
+		enum ImpactCategory {
+			SAFETY = 0;
+			FINANCIAL = 1;
+			OPERATIONAL = 2;
+			PRIVACY = 3;
+		}
+
+		enum ImpactRating {
+			NEGLIGIBLE = 0;
+			MODERATE = 1;
+			MAJOR = 2;
+			SEVERE = 3;
+		}
+
+		enum FeasibilityRating {
+			VERY_LOW = 0;
+			LOW = 1;
+			MEDIUM = 2;
+			HIGH = 3;
+		}
+
+		enum FeasibilityMethod {
+			ATTACK_POTENTIAL = 0;
+			CVSS = 1;
+			ATTACK_VECTOR = 2;
 		}
 
 	}

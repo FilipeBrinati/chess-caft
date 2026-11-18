@@ -4,6 +4,9 @@ package org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation;
 
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.uml2.uml.Message;
+import org.polarsys.chess.chessmlprofile.CAFT.Security.FeasibilityMethod;
+import org.polarsys.chess.chessmlprofile.CAFT.Security.FeasibilityRating;
+import org.polarsys.chess.chessmlprofile.CAFT.Security.Weakness;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.DependabilityThreat;
 import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.AttackType;
 import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.ThreatType;
@@ -27,6 +30,9 @@ import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.Threa
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getAttackSteps <em>Attack Steps</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getRelatedVulnerabilities <em>Related Vulnerabilities</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getRealizes <em>Realizes</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getRelatedWeaknesses <em>Related Weaknesses</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getFeasibilityMethod <em>Feasibility Method</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getFeasibilityRating <em>Feasibility Rating</em>}</li>
  * </ul>
  *
  * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage#getAttack()
@@ -269,5 +275,79 @@ public interface Attack extends InternalPropagation, DependabilityThreat {
 	 * @generated
 	 */
 	EList<AttackScenario> getRealizes();
+
+	/**
+	 * Returns the value of the '<em><b>Related Weaknesses</b></em>' reference list.
+	 * The list contents are of type {@link org.polarsys.chess.chessmlprofile.CAFT.Security.Weakness}.
+	 * <!-- begin-user-doc -->
+	 * <p>
+	 * If the meaning of the '<em>Related Weaknesses</em>' reference list isn't clear,
+	 * there really should be more of a description here...
+	 * </p>
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Related Weaknesses</em>' reference list.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage#getAttack_RelatedWeaknesses()
+	 * @model ordered="false"
+	 * @generated
+	 */
+	EList<Weakness> getRelatedWeaknesses();
+
+	/**
+	 * Returns the value of the '<em><b>Feasibility Method</b></em>' attribute.
+	 * The literals are from the enumeration {@link org.polarsys.chess.chessmlprofile.CAFT.Security.FeasibilityMethod}.
+	 * <!-- begin-user-doc -->
+	 * <p>
+	 * If the meaning of the '<em>Feasibility Method</em>' attribute isn't clear,
+	 * there really should be more of a description here...
+	 * </p>
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Feasibility Method</em>' attribute.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Security.FeasibilityMethod
+	 * @see #setFeasibilityMethod(FeasibilityMethod)
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage#getAttack_FeasibilityMethod()
+	 * @model ordered="false"
+	 * @generated
+	 */
+	FeasibilityMethod getFeasibilityMethod();
+
+	/**
+	 * Sets the value of the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getFeasibilityMethod <em>Feasibility Method</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Feasibility Method</em>' attribute.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Security.FeasibilityMethod
+	 * @see #getFeasibilityMethod()
+	 * @generated
+	 */
+	void setFeasibilityMethod(FeasibilityMethod value);
+
+	/**
+	 * Returns the value of the '<em><b>Feasibility Rating</b></em>' attribute.
+	 * The literals are from the enumeration {@link org.polarsys.chess.chessmlprofile.CAFT.Security.FeasibilityRating}.
+	 * <!-- begin-user-doc -->
+	 * <p>
+	 * If the meaning of the '<em>Feasibility Rating</em>' attribute isn't clear,
+	 * there really should be more of a description here...
+	 * </p>
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Feasibility Rating</em>' attribute.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Security.FeasibilityRating
+	 * @see #setFeasibilityRating(FeasibilityRating)
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage#getAttack_FeasibilityRating()
+	 * @model ordered="false"
+	 * @generated
+	 */
+	FeasibilityRating getFeasibilityRating();
+
+	/**
+	 * Sets the value of the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getFeasibilityRating <em>Feasibility Rating</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Feasibility Rating</em>' attribute.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Security.FeasibilityRating
+	 * @see #getFeasibilityRating()
+	 * @generated
+	 */
+	void setFeasibilityRating(FeasibilityRating value);
 
 } // Attack

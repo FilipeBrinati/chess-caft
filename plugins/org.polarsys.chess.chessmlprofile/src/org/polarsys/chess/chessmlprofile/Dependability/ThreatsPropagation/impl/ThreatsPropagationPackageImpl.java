@@ -37,6 +37,8 @@ import org.polarsys.chess.chessmlprofile.AsyncCommunication.AsyncCommunication.A
 import org.polarsys.chess.chessmlprofile.AsyncCommunication.AsyncCommunication.impl.AsyncCommunicationPackageImpl;
 import org.polarsys.chess.chessmlprofile.CAFT.Levels.LevelsPackage;
 import org.polarsys.chess.chessmlprofile.CAFT.Levels.impl.LevelsPackageImpl;
+import org.polarsys.chess.chessmlprofile.CAFT.Security.SecurityPackage;
+import org.polarsys.chess.chessmlprofile.CAFT.Security.impl.SecurityPackageImpl;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.TreePackage;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.TreePackageImpl;
 import org.polarsys.chess.chessmlprofile.ComponentModel.ComponentModelPackage;
@@ -401,6 +403,8 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		StateMachinesPackageImpl theStateMachinesPackage = (StateMachinesPackageImpl)(registeredPackage instanceof StateMachinesPackageImpl ? registeredPackage : StateMachinesPackage.eINSTANCE);
 		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(TreePackage.eNS_URI);
 		TreePackageImpl theTreePackage = (TreePackageImpl)(registeredPackage instanceof TreePackageImpl ? registeredPackage : TreePackage.eINSTANCE);
+		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(SecurityPackage.eNS_URI);
+		SecurityPackageImpl theSecurityPackage = (SecurityPackageImpl)(registeredPackage instanceof SecurityPackageImpl ? registeredPackage : SecurityPackage.eINSTANCE);
 		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(LevelsPackage.eNS_URI);
 		LevelsPackageImpl theLevelsPackage = (LevelsPackageImpl)(registeredPackage instanceof LevelsPackageImpl ? registeredPackage : LevelsPackage.eINSTANCE);
 
@@ -427,6 +431,7 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		theAsyncCommunicationPackage.createPackageContents();
 		theStateMachinesPackage.createPackageContents();
 		theTreePackage.createPackageContents();
+		theSecurityPackage.createPackageContents();
 		theLevelsPackage.createPackageContents();
 
 		// Initialize created meta-data
@@ -452,6 +457,7 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		theAsyncCommunicationPackage.initializePackageContents();
 		theStateMachinesPackage.initializePackageContents();
 		theTreePackage.initializePackageContents();
+		theSecurityPackage.initializePackageContents();
 		theLevelsPackage.initializePackageContents();
 
 		// Mark meta-data to indicate it can't be changed
@@ -1288,6 +1294,36 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 	 * @generated
 	 */
 	@Override
+	public EReference getAttack_RelatedWeaknesses() {
+		return (EReference)attackEClass.getEStructuralFeatures().get(10);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getAttack_FeasibilityMethod() {
+		return (EAttribute)attackEClass.getEStructuralFeatures().get(11);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getAttack_FeasibilityRating() {
+		return (EAttribute)attackEClass.getEStructuralFeatures().get(12);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public EClass getVulnerability() {
 		return vulnerabilityEClass;
 	}
@@ -1320,6 +1356,16 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 	@Override
 	public EAttribute getVulnerability_CveId() {
 		return (EAttribute)vulnerabilityEClass.getEStructuralFeatures().get(2);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EReference getVulnerability_WeaknessEnumeration() {
+		return (EReference)vulnerabilityEClass.getEStructuralFeatures().get(3);
 	}
 
 	/**
@@ -1370,6 +1416,56 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 	@Override
 	public EAttribute getAttackScenario_RiskValue() {
 		return (EAttribute)attackScenarioEClass.getEStructuralFeatures().get(3);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getAttackScenario_ThreatCategory() {
+		return (EAttribute)attackScenarioEClass.getEStructuralFeatures().get(4);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getAttackScenario_ViolatedProperty() {
+		return (EAttribute)attackScenarioEClass.getEStructuralFeatures().get(5);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getAttackScenario_ImpactCategory() {
+		return (EAttribute)attackScenarioEClass.getEStructuralFeatures().get(6);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getAttackScenario_ImpactRating() {
+		return (EAttribute)attackScenarioEClass.getEStructuralFeatures().get(7);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getAttackScenario_FeasibilityRating() {
+		return (EAttribute)attackScenarioEClass.getEStructuralFeatures().get(8);
 	}
 
 	/**
@@ -1530,17 +1626,26 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		createEReference(attackEClass, ATTACK__ATTACK_STEPS);
 		createEReference(attackEClass, ATTACK__RELATED_VULNERABILITIES);
 		createEReference(attackEClass, ATTACK__REALIZES);
+		createEReference(attackEClass, ATTACK__RELATED_WEAKNESSES);
+		createEAttribute(attackEClass, ATTACK__FEASIBILITY_METHOD);
+		createEAttribute(attackEClass, ATTACK__FEASIBILITY_RATING);
 
 		vulnerabilityEClass = createEClass(VULNERABILITY);
 		createEAttribute(vulnerabilityEClass, VULNERABILITY__KIND);
 		createEReference(vulnerabilityEClass, VULNERABILITY__BASE_PORT);
 		createEAttribute(vulnerabilityEClass, VULNERABILITY__CVE_ID);
+		createEReference(vulnerabilityEClass, VULNERABILITY__WEAKNESS_ENUMERATION);
 
 		attackScenarioEClass = createEClass(ATTACK_SCENARIO);
 		createEAttribute(attackScenarioEClass, ATTACK_SCENARIO__FREQUENCY);
 		createEAttribute(attackScenarioEClass, ATTACK_SCENARIO__PROB_SUCCESS);
 		createEReference(attackScenarioEClass, ATTACK_SCENARIO__BASE_INTERACTION);
 		createEAttribute(attackScenarioEClass, ATTACK_SCENARIO__RISK_VALUE);
+		createEAttribute(attackScenarioEClass, ATTACK_SCENARIO__THREAT_CATEGORY);
+		createEAttribute(attackScenarioEClass, ATTACK_SCENARIO__VIOLATED_PROPERTY);
+		createEAttribute(attackScenarioEClass, ATTACK_SCENARIO__IMPACT_CATEGORY);
+		createEAttribute(attackScenarioEClass, ATTACK_SCENARIO__IMPACT_RATING);
+		createEAttribute(attackScenarioEClass, ATTACK_SCENARIO__FEASIBILITY_RATING);
 
 		errorModelEClass = createEClass(ERROR_MODEL);
 		createEReference(errorModelEClass, ERROR_MODEL__BASE_STATE_MACHINE);
@@ -1577,6 +1682,7 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		TypesPackage theTypesPackage = (TypesPackage)EPackage.Registry.INSTANCE.getEPackage(TypesPackage.eNS_URI);
 		TreePackage theTreePackage = (TreePackage)EPackage.Registry.INSTANCE.getEPackage(TreePackage.eNS_URI);
 		DependableComponentPackage theDependableComponentPackage = (DependableComponentPackage)EPackage.Registry.INSTANCE.getEPackage(DependableComponentPackage.eNS_URI);
+		SecurityPackage theSecurityPackage = (SecurityPackage)EPackage.Registry.INSTANCE.getEPackage(SecurityPackage.eNS_URI);
 
 		// Create type parameters
 
@@ -1694,17 +1800,26 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		initEReference(getAttack_AttackSteps(), this.getAttack(), null, "attackSteps", null, 0, -1, Attack.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEReference(getAttack_RelatedVulnerabilities(), this.getVulnerability(), null, "relatedVulnerabilities", null, 0, -1, Attack.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEReference(getAttack_Realizes(), this.getAttackScenario(), null, "realizes", null, 0, -1, Attack.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEReference(getAttack_RelatedWeaknesses(), theSecurityPackage.getWeakness(), null, "relatedWeaknesses", null, 0, -1, Attack.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getAttack_FeasibilityMethod(), theSecurityPackage.getFeasibilityMethod(), "feasibilityMethod", null, 0, 1, Attack.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getAttack_FeasibilityRating(), theSecurityPackage.getFeasibilityRating(), "feasibilityRating", null, 0, 1, Attack.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		initEClass(vulnerabilityEClass, Vulnerability.class, "Vulnerability", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getVulnerability_Kind(), theDependableComponentPackage.getVulnerabilityType(), "kind", null, 1, 1, Vulnerability.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEReference(getVulnerability_Base_Port(), theUMLPackage.getPort(), null, "base_Port", null, 1, 1, Vulnerability.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEAttribute(getVulnerability_CveId(), theTypesPackage.getString(), "cveId", null, 0, 1, Vulnerability.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEReference(getVulnerability_WeaknessEnumeration(), theSecurityPackage.getWeakness(), null, "weaknessEnumeration", null, 0, -1, Vulnerability.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		initEClass(attackScenarioEClass, AttackScenario.class, "AttackScenario", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getAttackScenario_Frequency(), theTypesPackage.getReal(), "frequency", null, 1, 1, AttackScenario.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEAttribute(getAttackScenario_ProbSuccess(), theTypesPackage.getReal(), "probSuccess", null, 1, 1, AttackScenario.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEReference(getAttackScenario_Base_Interaction(), theUMLPackage.getInteraction(), null, "base_Interaction", null, 1, 1, AttackScenario.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEAttribute(getAttackScenario_RiskValue(), theTypesPackage.getInteger(), "riskValue", null, 0, 1, AttackScenario.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getAttackScenario_ThreatCategory(), theSecurityPackage.getStride(), "threatCategory", null, 0, 1, AttackScenario.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getAttackScenario_ViolatedProperty(), theSecurityPackage.getCybersecurityProperty(), "violatedProperty", null, 0, 1, AttackScenario.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getAttackScenario_ImpactCategory(), theSecurityPackage.getImpactCategory(), "impactCategory", null, 0, 1, AttackScenario.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getAttackScenario_ImpactRating(), theSecurityPackage.getImpactRating(), "impactRating", null, 0, 1, AttackScenario.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getAttackScenario_FeasibilityRating(), theSecurityPackage.getFeasibilityRating(), "feasibilityRating", null, 0, 1, AttackScenario.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		initEClass(errorModelEClass, ErrorModel.class, "ErrorModel", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getErrorModel_Base_StateMachine(), theUMLPackage.getStateMachine(), null, "base_StateMachine", null, 1, 1, ErrorModel.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);

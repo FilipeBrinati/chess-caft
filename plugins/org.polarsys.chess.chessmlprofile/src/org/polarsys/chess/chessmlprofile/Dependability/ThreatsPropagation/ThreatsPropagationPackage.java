@@ -1337,13 +1337,40 @@ public interface ThreatsPropagationPackage extends EPackage {
 	int ATTACK__REALIZES = INTERNAL_PROPAGATION_FEATURE_COUNT + 11;
 
 	/**
+	 * The feature id for the '<em><b>Related Weaknesses</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK__RELATED_WEAKNESSES = INTERNAL_PROPAGATION_FEATURE_COUNT + 12;
+
+	/**
+	 * The feature id for the '<em><b>Feasibility Method</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK__FEASIBILITY_METHOD = INTERNAL_PROPAGATION_FEATURE_COUNT + 13;
+
+	/**
+	 * The feature id for the '<em><b>Feasibility Rating</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK__FEASIBILITY_RATING = INTERNAL_PROPAGATION_FEATURE_COUNT + 14;
+
+	/**
 	 * The number of structural features of the '<em>Attack</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK_FEATURE_COUNT = INTERNAL_PROPAGATION_FEATURE_COUNT + 12;
+	int ATTACK_FEATURE_COUNT = INTERNAL_PROPAGATION_FEATURE_COUNT + 15;
 
 	/**
 	 * The number of operations of the '<em>Attack</em>' class.
@@ -1437,13 +1464,22 @@ public interface ThreatsPropagationPackage extends EPackage {
 	int VULNERABILITY__CVE_ID = INTERNAL_FAULT_FEATURE_COUNT + 2;
 
 	/**
+	 * The feature id for the '<em><b>Weakness Enumeration</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int VULNERABILITY__WEAKNESS_ENUMERATION = INTERNAL_FAULT_FEATURE_COUNT + 3;
+
+	/**
 	 * The number of structural features of the '<em>Vulnerability</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int VULNERABILITY_FEATURE_COUNT = INTERNAL_FAULT_FEATURE_COUNT + 3;
+	int VULNERABILITY_FEATURE_COUNT = INTERNAL_FAULT_FEATURE_COUNT + 4;
 
 	/**
 	 * The number of operations of the '<em>Vulnerability</em>' class.
@@ -1501,13 +1537,58 @@ public interface ThreatsPropagationPackage extends EPackage {
 	int ATTACK_SCENARIO__RISK_VALUE = 3;
 
 	/**
+	 * The feature id for the '<em><b>Threat Category</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK_SCENARIO__THREAT_CATEGORY = 4;
+
+	/**
+	 * The feature id for the '<em><b>Violated Property</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK_SCENARIO__VIOLATED_PROPERTY = 5;
+
+	/**
+	 * The feature id for the '<em><b>Impact Category</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK_SCENARIO__IMPACT_CATEGORY = 6;
+
+	/**
+	 * The feature id for the '<em><b>Impact Rating</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK_SCENARIO__IMPACT_RATING = 7;
+
+	/**
+	 * The feature id for the '<em><b>Feasibility Rating</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK_SCENARIO__FEASIBILITY_RATING = 8;
+
+	/**
 	 * The number of structural features of the '<em>Attack Scenario</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK_SCENARIO_FEATURE_COUNT = 4;
+	int ATTACK_SCENARIO_FEATURE_COUNT = 9;
 
 	/**
 	 * The number of operations of the '<em>Attack Scenario</em>' class.
@@ -2451,6 +2532,39 @@ public interface ThreatsPropagationPackage extends EPackage {
 	EReference getAttack_Realizes();
 
 	/**
+	 * Returns the meta object for the reference list '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getRelatedWeaknesses <em>Related Weaknesses</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference list '<em>Related Weaknesses</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getRelatedWeaknesses()
+	 * @see #getAttack()
+	 * @generated
+	 */
+	EReference getAttack_RelatedWeaknesses();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getFeasibilityMethod <em>Feasibility Method</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Feasibility Method</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getFeasibilityMethod()
+	 * @see #getAttack()
+	 * @generated
+	 */
+	EAttribute getAttack_FeasibilityMethod();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getFeasibilityRating <em>Feasibility Rating</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Feasibility Rating</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getFeasibilityRating()
+	 * @see #getAttack()
+	 * @generated
+	 */
+	EAttribute getAttack_FeasibilityRating();
+
+	/**
 	 * Returns the meta object for class '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Vulnerability <em>Vulnerability</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2492,6 +2606,17 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 */
 	EAttribute getVulnerability_CveId();
+
+	/**
+	 * Returns the meta object for the reference list '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Vulnerability#getWeaknessEnumeration <em>Weakness Enumeration</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference list '<em>Weakness Enumeration</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Vulnerability#getWeaknessEnumeration()
+	 * @see #getVulnerability()
+	 * @generated
+	 */
+	EReference getVulnerability_WeaknessEnumeration();
 
 	/**
 	 * Returns the meta object for class '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario <em>Attack Scenario</em>}'.
@@ -2546,6 +2671,61 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 */
 	EAttribute getAttackScenario_RiskValue();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getThreatCategory <em>Threat Category</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Threat Category</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getThreatCategory()
+	 * @see #getAttackScenario()
+	 * @generated
+	 */
+	EAttribute getAttackScenario_ThreatCategory();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getViolatedProperty <em>Violated Property</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Violated Property</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getViolatedProperty()
+	 * @see #getAttackScenario()
+	 * @generated
+	 */
+	EAttribute getAttackScenario_ViolatedProperty();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getImpactCategory <em>Impact Category</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Impact Category</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getImpactCategory()
+	 * @see #getAttackScenario()
+	 * @generated
+	 */
+	EAttribute getAttackScenario_ImpactCategory();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getImpactRating <em>Impact Rating</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Impact Rating</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getImpactRating()
+	 * @see #getAttackScenario()
+	 * @generated
+	 */
+	EAttribute getAttackScenario_ImpactRating();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getFeasibilityRating <em>Feasibility Rating</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Feasibility Rating</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getFeasibilityRating()
+	 * @see #getAttackScenario()
+	 * @generated
+	 */
+	EAttribute getAttackScenario_FeasibilityRating();
 
 	/**
 	 * Returns the meta object for class '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ErrorModel <em>Error Model</em>}'.
@@ -3294,6 +3474,30 @@ public interface ThreatsPropagationPackage extends EPackage {
 		EReference ATTACK__REALIZES = eINSTANCE.getAttack_Realizes();
 
 		/**
+		 * The meta object literal for the '<em><b>Related Weaknesses</b></em>' reference list feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference ATTACK__RELATED_WEAKNESSES = eINSTANCE.getAttack_RelatedWeaknesses();
+
+		/**
+		 * The meta object literal for the '<em><b>Feasibility Method</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ATTACK__FEASIBILITY_METHOD = eINSTANCE.getAttack_FeasibilityMethod();
+
+		/**
+		 * The meta object literal for the '<em><b>Feasibility Rating</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ATTACK__FEASIBILITY_RATING = eINSTANCE.getAttack_FeasibilityRating();
+
+		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.VulnerabilityImpl <em>Vulnerability</em>}' class.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
@@ -3326,6 +3530,14 @@ public interface ThreatsPropagationPackage extends EPackage {
 		 * @generated
 		 */
 		EAttribute VULNERABILITY__CVE_ID = eINSTANCE.getVulnerability_CveId();
+
+		/**
+		 * The meta object literal for the '<em><b>Weakness Enumeration</b></em>' reference list feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference VULNERABILITY__WEAKNESS_ENUMERATION = eINSTANCE.getVulnerability_WeaknessEnumeration();
 
 		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackScenarioImpl <em>Attack Scenario</em>}' class.
@@ -3368,6 +3580,46 @@ public interface ThreatsPropagationPackage extends EPackage {
 		 * @generated
 		 */
 		EAttribute ATTACK_SCENARIO__RISK_VALUE = eINSTANCE.getAttackScenario_RiskValue();
+
+		/**
+		 * The meta object literal for the '<em><b>Threat Category</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ATTACK_SCENARIO__THREAT_CATEGORY = eINSTANCE.getAttackScenario_ThreatCategory();
+
+		/**
+		 * The meta object literal for the '<em><b>Violated Property</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ATTACK_SCENARIO__VIOLATED_PROPERTY = eINSTANCE.getAttackScenario_ViolatedProperty();
+
+		/**
+		 * The meta object literal for the '<em><b>Impact Category</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ATTACK_SCENARIO__IMPACT_CATEGORY = eINSTANCE.getAttackScenario_ImpactCategory();
+
+		/**
+		 * The meta object literal for the '<em><b>Impact Rating</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ATTACK_SCENARIO__IMPACT_RATING = eINSTANCE.getAttackScenario_ImpactRating();
+
+		/**
+		 * The meta object literal for the '<em><b>Feasibility Rating</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ATTACK_SCENARIO__FEASIBILITY_RATING = eINSTANCE.getAttackScenario_FeasibilityRating();
 
 		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.ErrorModelImpl <em>Error Model</em>}' class.

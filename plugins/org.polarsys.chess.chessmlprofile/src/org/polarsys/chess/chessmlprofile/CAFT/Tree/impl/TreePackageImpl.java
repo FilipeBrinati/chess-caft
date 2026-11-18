@@ -46,6 +46,8 @@ import org.polarsys.chess.chessmlprofile.CAFT.Levels.LevelsPackage;
 
 import org.polarsys.chess.chessmlprofile.CAFT.Levels.impl.LevelsPackageImpl;
 
+import org.polarsys.chess.chessmlprofile.CAFT.Security.SecurityPackage;
+import org.polarsys.chess.chessmlprofile.CAFT.Security.impl.SecurityPackageImpl;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.Cause;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.CauseType;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.DependabilityThreat;
@@ -306,6 +308,8 @@ public class TreePackageImpl extends EPackageImpl implements TreePackage {
 		AsyncCommunicationPackageImpl theAsyncCommunicationPackage = (AsyncCommunicationPackageImpl)(registeredPackage instanceof AsyncCommunicationPackageImpl ? registeredPackage : AsyncCommunicationPackage.eINSTANCE);
 		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(StateMachinesPackage.eNS_URI);
 		StateMachinesPackageImpl theStateMachinesPackage = (StateMachinesPackageImpl)(registeredPackage instanceof StateMachinesPackageImpl ? registeredPackage : StateMachinesPackage.eINSTANCE);
+		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(SecurityPackage.eNS_URI);
+		SecurityPackageImpl theSecurityPackage = (SecurityPackageImpl)(registeredPackage instanceof SecurityPackageImpl ? registeredPackage : SecurityPackage.eINSTANCE);
 		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(LevelsPackage.eNS_URI);
 		LevelsPackageImpl theLevelsPackage = (LevelsPackageImpl)(registeredPackage instanceof LevelsPackageImpl ? registeredPackage : LevelsPackage.eINSTANCE);
 
@@ -332,6 +336,7 @@ public class TreePackageImpl extends EPackageImpl implements TreePackage {
 		theSafetyPackage.createPackageContents();
 		theAsyncCommunicationPackage.createPackageContents();
 		theStateMachinesPackage.createPackageContents();
+		theSecurityPackage.createPackageContents();
 		theLevelsPackage.createPackageContents();
 
 		// Initialize created meta-data
@@ -357,6 +362,7 @@ public class TreePackageImpl extends EPackageImpl implements TreePackage {
 		theSafetyPackage.initializePackageContents();
 		theAsyncCommunicationPackage.initializePackageContents();
 		theStateMachinesPackage.initializePackageContents();
+		theSecurityPackage.initializePackageContents();
 		theLevelsPackage.initializePackageContents();
 
 		// Mark meta-data to indicate it can't be changed

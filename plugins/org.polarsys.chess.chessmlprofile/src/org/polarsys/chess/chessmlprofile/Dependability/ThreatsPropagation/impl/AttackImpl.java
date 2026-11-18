@@ -13,6 +13,9 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
 
 import org.eclipse.emf.ecore.util.EObjectResolvingEList;
 import org.eclipse.uml2.uml.Message;
+import org.polarsys.chess.chessmlprofile.CAFT.Security.FeasibilityMethod;
+import org.polarsys.chess.chessmlprofile.CAFT.Security.FeasibilityRating;
+import org.polarsys.chess.chessmlprofile.CAFT.Security.Weakness;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.DependabilityThreat;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.Event;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.TreePackage;
@@ -44,6 +47,9 @@ import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Vulner
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackImpl#getAttackSteps <em>Attack Steps</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackImpl#getRelatedVulnerabilities <em>Related Vulnerabilities</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackImpl#getRealizes <em>Realizes</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackImpl#getRelatedWeaknesses <em>Related Weaknesses</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackImpl#getFeasibilityMethod <em>Feasibility Method</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackImpl#getFeasibilityRating <em>Feasibility Rating</em>}</li>
  * </ul>
  *
  * @generated
@@ -228,6 +234,56 @@ public class AttackImpl extends InternalPropagationImpl implements Attack {
 	 * @ordered
 	 */
 	protected EList<AttackScenario> realizes;
+
+	/**
+	 * The cached value of the '{@link #getRelatedWeaknesses() <em>Related Weaknesses</em>}' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getRelatedWeaknesses()
+	 * @generated
+	 * @ordered
+	 */
+	protected EList<Weakness> relatedWeaknesses;
+
+	/**
+	 * The default value of the '{@link #getFeasibilityMethod() <em>Feasibility Method</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getFeasibilityMethod()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final FeasibilityMethod FEASIBILITY_METHOD_EDEFAULT = FeasibilityMethod.ATTACK_POTENTIAL;
+
+	/**
+	 * The cached value of the '{@link #getFeasibilityMethod() <em>Feasibility Method</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getFeasibilityMethod()
+	 * @generated
+	 * @ordered
+	 */
+	protected FeasibilityMethod feasibilityMethod = FEASIBILITY_METHOD_EDEFAULT;
+
+	/**
+	 * The default value of the '{@link #getFeasibilityRating() <em>Feasibility Rating</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getFeasibilityRating()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final FeasibilityRating FEASIBILITY_RATING_EDEFAULT = FeasibilityRating.VERY_LOW;
+
+	/**
+	 * The cached value of the '{@link #getFeasibilityRating() <em>Feasibility Rating</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getFeasibilityRating()
+	 * @generated
+	 * @ordered
+	 */
+	protected FeasibilityRating feasibilityRating = FEASIBILITY_RATING_EDEFAULT;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -524,6 +580,65 @@ public class AttackImpl extends InternalPropagationImpl implements Attack {
 	 * @generated
 	 */
 	@Override
+	public EList<Weakness> getRelatedWeaknesses() {
+		if (relatedWeaknesses == null) {
+			relatedWeaknesses = new EObjectResolvingEList<Weakness>(Weakness.class, this, ThreatsPropagationPackage.ATTACK__RELATED_WEAKNESSES);
+		}
+		return relatedWeaknesses;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public FeasibilityMethod getFeasibilityMethod() {
+		return feasibilityMethod;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setFeasibilityMethod(FeasibilityMethod newFeasibilityMethod) {
+		FeasibilityMethod oldFeasibilityMethod = feasibilityMethod;
+		feasibilityMethod = newFeasibilityMethod == null ? FEASIBILITY_METHOD_EDEFAULT : newFeasibilityMethod;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, ThreatsPropagationPackage.ATTACK__FEASIBILITY_METHOD, oldFeasibilityMethod, feasibilityMethod));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public FeasibilityRating getFeasibilityRating() {
+		return feasibilityRating;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setFeasibilityRating(FeasibilityRating newFeasibilityRating) {
+		FeasibilityRating oldFeasibilityRating = feasibilityRating;
+		feasibilityRating = newFeasibilityRating == null ? FEASIBILITY_RATING_EDEFAULT : newFeasibilityRating;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, ThreatsPropagationPackage.ATTACK__FEASIBILITY_RATING, oldFeasibilityRating, feasibilityRating));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 			case ThreatsPropagationPackage.ATTACK__IS_CCE:
@@ -552,6 +667,12 @@ public class AttackImpl extends InternalPropagationImpl implements Attack {
 				return getRelatedVulnerabilities();
 			case ThreatsPropagationPackage.ATTACK__REALIZES:
 				return getRealizes();
+			case ThreatsPropagationPackage.ATTACK__RELATED_WEAKNESSES:
+				return getRelatedWeaknesses();
+			case ThreatsPropagationPackage.ATTACK__FEASIBILITY_METHOD:
+				return getFeasibilityMethod();
+			case ThreatsPropagationPackage.ATTACK__FEASIBILITY_RATING:
+				return getFeasibilityRating();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -605,6 +726,16 @@ public class AttackImpl extends InternalPropagationImpl implements Attack {
 				getRealizes().clear();
 				getRealizes().addAll((Collection<? extends AttackScenario>)newValue);
 				return;
+			case ThreatsPropagationPackage.ATTACK__RELATED_WEAKNESSES:
+				getRelatedWeaknesses().clear();
+				getRelatedWeaknesses().addAll((Collection<? extends Weakness>)newValue);
+				return;
+			case ThreatsPropagationPackage.ATTACK__FEASIBILITY_METHOD:
+				setFeasibilityMethod((FeasibilityMethod)newValue);
+				return;
+			case ThreatsPropagationPackage.ATTACK__FEASIBILITY_RATING:
+				setFeasibilityRating((FeasibilityRating)newValue);
+				return;
 		}
 		super.eSet(featureID, newValue);
 	}
@@ -653,6 +784,15 @@ public class AttackImpl extends InternalPropagationImpl implements Attack {
 			case ThreatsPropagationPackage.ATTACK__REALIZES:
 				getRealizes().clear();
 				return;
+			case ThreatsPropagationPackage.ATTACK__RELATED_WEAKNESSES:
+				getRelatedWeaknesses().clear();
+				return;
+			case ThreatsPropagationPackage.ATTACK__FEASIBILITY_METHOD:
+				setFeasibilityMethod(FEASIBILITY_METHOD_EDEFAULT);
+				return;
+			case ThreatsPropagationPackage.ATTACK__FEASIBILITY_RATING:
+				setFeasibilityRating(FEASIBILITY_RATING_EDEFAULT);
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -689,6 +829,12 @@ public class AttackImpl extends InternalPropagationImpl implements Attack {
 				return relatedVulnerabilities != null && !relatedVulnerabilities.isEmpty();
 			case ThreatsPropagationPackage.ATTACK__REALIZES:
 				return realizes != null && !realizes.isEmpty();
+			case ThreatsPropagationPackage.ATTACK__RELATED_WEAKNESSES:
+				return relatedWeaknesses != null && !relatedWeaknesses.isEmpty();
+			case ThreatsPropagationPackage.ATTACK__FEASIBILITY_METHOD:
+				return feasibilityMethod != FEASIBILITY_METHOD_EDEFAULT;
+			case ThreatsPropagationPackage.ATTACK__FEASIBILITY_RATING:
+				return feasibilityRating != FEASIBILITY_RATING_EDEFAULT;
 		}
 		return super.eIsSet(featureID);
 	}
@@ -759,6 +905,10 @@ public class AttackImpl extends InternalPropagationImpl implements Attack {
 		result.append(thread);
 		result.append(", capecId: ");
 		result.append(capecId);
+		result.append(", feasibilityMethod: ");
+		result.append(feasibilityMethod);
+		result.append(", feasibilityRating: ");
+		result.append(feasibilityRating);
 		result.append(')');
 		return result.toString();
 	}

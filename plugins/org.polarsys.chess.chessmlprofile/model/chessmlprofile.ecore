@@ -570,6 +570,12 @@
             ordered="false" upperBound="-1" eType="#//Dependability/ThreatsPropagation/Vulnerability"/>
         <eStructuralFeatures xsi:type="ecore:EReference" name="realizes" ordered="false"
             upperBound="-1" eType="#//Dependability/ThreatsPropagation/AttackScenario"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="relatedWeaknesses"
+            ordered="false" upperBound="-1" eType="#//CAFT/Security/Weakness"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="feasibilityMethod"
+            ordered="false" eType="#//CAFT/Security/FeasibilityMethod"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="feasibilityRating"
+            ordered="false" eType="#//CAFT/Security/FeasibilityRating"/>
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="Vulnerability" eSuperTypes="#//Dependability/ThreatsPropagation/InternalFault">
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="kind" ordered="false"
@@ -578,6 +584,8 @@
             lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Port"/>
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="cveId" ordered="false"
             eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//String"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="weaknessEnumeration"
+            ordered="false" upperBound="-1" eType="#//CAFT/Security/Weakness"/>
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="AttackScenario">
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="frequency" ordered="false"
@@ -588,6 +596,16 @@
             lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Interaction"/>
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="riskValue" ordered="false"
             eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Integer"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="threatCategory" ordered="false"
+            eType="#//CAFT/Security/Stride"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="violatedProperty" ordered="false"
+            eType="#//CAFT/Security/CybersecurityProperty"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="impactCategory" ordered="false"
+            eType="#//CAFT/Security/ImpactCategory"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="impactRating" ordered="false"
+            eType="#//CAFT/Security/ImpactRating"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="feasibilityRating"
+            ordered="false" eType="#//CAFT/Security/FeasibilityRating"/>
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="ErrorModel">
         <eStructuralFeatures xsi:type="ecore:EReference" name="base_StateMachine"
@@ -1162,6 +1180,76 @@
         <eLiterals name="INPUT"/>
         <eLiterals name="OUTPUT" value="1"/>
         <eLiterals name="INTERNAL" value="2"/>
+      </eClassifiers>
+    </eSubpackages>
+    <eSubpackages name="Security" nsURI="http://CHESS/CAFT/Security" nsPrefix="Security">
+      <eClassifiers xsi:type="ecore:EClass" name="CybersecurityEvent" eSuperTypes="#//CAFT/Tree/Event">
+        <eStructuralFeatures xsi:type="ecore:EReference" name="base_Class" ordered="false"
+            lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Class"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="threatScenario" ordered="false"
+            eType="#//Dependability/ThreatsPropagation/AttackScenario"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="damageScenario" ordered="false"
+            eType="#//CAFT/Security/DamageScenario"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EClass" name="Weakness" eSuperTypes="#//Dependability/ThreatsPropagation/InternalFault">
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="cweId" ordered="false"
+            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//String"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EClass" name="DamageScenario">
+        <eStructuralFeatures xsi:type="ecore:EReference" name="base_Class" ordered="false"
+            lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Class"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="safetyImpact" ordered="false"
+            eType="#//CAFT/Security/ImpactRating"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="financialImpact" ordered="false"
+            eType="#//CAFT/Security/ImpactRating"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="operationalImpact"
+            ordered="false" eType="#//CAFT/Security/ImpactRating"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="privacyImpact" ordered="false"
+            eType="#//CAFT/Security/ImpactRating"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EClass" name="Asset">
+        <eStructuralFeatures xsi:type="ecore:EReference" name="base_Component" ordered="false"
+            lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Component"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="base_Port" ordered="false"
+            lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Port"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="cybersecurityProperties"
+            ordered="false" upperBound="-1" eType="#//CAFT/Security/CybersecurityProperty"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="Stride">
+        <eLiterals name="SPOOFING"/>
+        <eLiterals name="TAMPERING" value="1"/>
+        <eLiterals name="REPUDIATION" value="2"/>
+        <eLiterals name="INFORMATION_DISCLOSURE" value="3"/>
+        <eLiterals name="DENIAL_OF_SERVICE" value="4"/>
+        <eLiterals name="ELEVATION_OF_PRIVILEGE" value="5"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="CybersecurityProperty">
+        <eLiterals name="CONFIDENTIALITY"/>
+        <eLiterals name="INTEGRITY" value="1"/>
+        <eLiterals name="AVAILABILITY" value="2"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="ImpactCategory">
+        <eLiterals name="SAFETY"/>
+        <eLiterals name="FINANCIAL" value="1"/>
+        <eLiterals name="OPERATIONAL" value="2"/>
+        <eLiterals name="PRIVACY" value="3"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="ImpactRating">
+        <eLiterals name="NEGLIGIBLE"/>
+        <eLiterals name="MODERATE" value="1"/>
+        <eLiterals name="MAJOR" value="2"/>
+        <eLiterals name="SEVERE" value="3"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="FeasibilityRating">
+        <eLiterals name="VERY_LOW"/>
+        <eLiterals name="LOW" value="1"/>
+        <eLiterals name="MEDIUM" value="2"/>
+        <eLiterals name="HIGH" value="3"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="FeasibilityMethod">
+        <eLiterals name="ATTACK_POTENTIAL"/>
+        <eLiterals name="CVSS" value="1"/>
+        <eLiterals name="ATTACK_VECTOR" value="2"/>
       </eClassifiers>
     </eSubpackages>
     <eSubpackages name="Levels" nsURI="http://CHESS/CAFT/Levels" nsPrefix="Levels">
