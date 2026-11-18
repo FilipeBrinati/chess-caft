@@ -6,6 +6,7 @@ import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.uml2.uml.Transition;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureOrigin;
 
 /**
  * <!-- begin-user-doc -->
@@ -27,6 +28,7 @@ import org.eclipse.uml2.uml.Transition;
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getMttf <em>Mttf</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getMttr <em>Mttr</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getMtbf <em>Mtbf</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getOrigin <em>Origin</em>}</li>
  * </ul>
  *
  * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage#getFailure()
@@ -298,5 +300,34 @@ public interface Failure extends EObject {
 	 * @generated
 	 */
 	double getMtbf();
+
+	/**
+	 * Returns the value of the '<em><b>Origin</b></em>' attribute.
+	 * The literals are from the enumeration {@link org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureOrigin}.
+	 * <!-- begin-user-doc -->
+	 * <p>
+	 * If the meaning of the '<em>Origin</em>' attribute isn't clear,
+	 * there really should be more of a description here...
+	 * </p>
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Origin</em>' attribute.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureOrigin
+	 * @see #setOrigin(FailureOrigin)
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage#getFailure_Origin()
+	 * @model ordered="false"
+	 * @generated
+	 */
+	FailureOrigin getOrigin();
+
+	/**
+	 * Sets the value of the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getOrigin <em>Origin</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Origin</em>' attribute.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureOrigin
+	 * @see #getOrigin()
+	 * @generated
+	 */
+	void setOrigin(FailureOrigin value);
 
 } // Failure

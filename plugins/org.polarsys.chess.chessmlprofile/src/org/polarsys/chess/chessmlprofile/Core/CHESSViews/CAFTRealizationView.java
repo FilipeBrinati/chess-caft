@@ -9,6 +9,7 @@ import org.eclipse.emf.ecore.EClass;
 import org.eclipse.uml2.uml.Property;
 import org.eclipse.uml2.uml.Type;
 
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.Event;
 import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.FailureMode;
 
 /**
@@ -22,6 +23,7 @@ import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.Failu
  * <ul>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Core.CHESSViews.CAFTRealizationView#getHazard <em>Hazard</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Core.CHESSViews.CAFTRealizationView#getExposedInstances <em>Exposed Instances</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Core.CHESSViews.CAFTRealizationView#getExposedEvents <em>Exposed Events</em>}</li>
  * </ul>
  *
  * @see org.polarsys.chess.chessmlprofile.Core.CHESSViews.CHESSViewsPackage#getCAFTRealizationView()
@@ -96,5 +98,21 @@ public interface CAFTRealizationView extends DependabilityAnalysisView {
 	 * @generated
 	 */
 	Property getExposedInstances(String name, Type type, boolean ignoreCase, EClass eClass);
+
+	/**
+	 * Returns the value of the '<em><b>Exposed Events</b></em>' reference list.
+	 * The list contents are of type {@link org.polarsys.chess.chessmlprofile.CAFT.Tree.Event}.
+	 * <!-- begin-user-doc -->
+	 * <p>
+	 * If the meaning of the '<em>Exposed Events</em>' reference list isn't clear,
+	 * there really should be more of a description here...
+	 * </p>
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Exposed Events</em>' reference list.
+	 * @see org.polarsys.chess.chessmlprofile.Core.CHESSViews.CHESSViewsPackage#getCAFTRealizationView_ExposedEvents()
+	 * @model ordered="false"
+	 * @generated
+	 */
+	EList<Event> getExposedEvents();
 
 } // CAFTRealizationView

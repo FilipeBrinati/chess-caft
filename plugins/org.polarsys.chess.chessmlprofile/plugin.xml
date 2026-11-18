@@ -230,6 +230,14 @@
    <extension point="org.eclipse.emf.ecore.generated_package">
       <!-- @generated CHESS -->
       <package
+            uri="http://CHESS/CAFT/Tree"
+            class="org.polarsys.chess.chessmlprofile.CAFT.Tree.TreePackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
             uri="http://CHESS/CAFT/Levels"
             class="org.polarsys.chess.chessmlprofile.CAFT.Levels.LevelsPackage"
             genModel="model/CHESS.genmodel"/>
@@ -273,15 +281,22 @@
    <extension
          point="org.eclipse.uml2.uml.generated_package">
       <profile
-            location="pathmap://CHESSML_PROFILE/CHESS.profile.uml#_CAFT45a3846e72614cfb840fdec4d8e7f2bc"
-            uri="http://CHESS/CAFT">
+            location="pathmap://CHESSML_PROFILE/CHESS.profile.uml#_CAFT4481528b4f924a1e85c19f7c870f1e54"
+            uri="http://CHESS/CAFT/Levels">
       </profile>
    </extension>
    <extension
          point="org.eclipse.uml2.uml.generated_package">
       <profile
-            location="pathmap://CHESSML_PROFILE/CHESS.profile.uml#_CAFT4481528b4f924a1e85c19f7c870f1e54"
-            uri="http://CHESS/CAFT/Levels">
+            location="pathmap://CHESSML_PROFILE/CHESS.profile.uml#_CAFTefa99bf8e8e544b498db5f547c23d8f3"
+            uri="http://CHESS/CAFT/Tree">
+      </profile>
+   </extension>
+   <extension
+         point="org.eclipse.uml2.uml.generated_package">
+      <profile
+            location="pathmap://CHESSML_PROFILE/CHESS.profile.uml#_5g4wEDQ3EeC0ueejuetpgA"
+            uri="http://CHESS/Dependability/ThreatsPropagation">
       </profile>
    </extension>
 </plugin>

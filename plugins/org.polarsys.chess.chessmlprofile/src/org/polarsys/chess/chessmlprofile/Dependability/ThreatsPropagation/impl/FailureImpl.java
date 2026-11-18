@@ -17,6 +17,7 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
 import org.eclipse.emf.ecore.util.EDataTypeUniqueEList;
 import org.eclipse.uml2.uml.Transition;
 
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureOrigin;
 import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure;
 import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage;
 
@@ -39,6 +40,7 @@ import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Threat
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.FailureImpl#getMttf <em>Mttf</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.FailureImpl#getMttr <em>Mttr</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.FailureImpl#getMtbf <em>Mtbf</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.FailureImpl#getOrigin <em>Origin</em>}</li>
  * </ul>
  *
  * @generated
@@ -233,6 +235,26 @@ public class FailureImpl extends MinimalEObjectImpl.Container implements Failure
 	 * @ordered
 	 */
 	protected static final double MTBF_EDEFAULT = 0.0;
+
+	/**
+	 * The default value of the '{@link #getOrigin() <em>Origin</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getOrigin()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final FailureOrigin ORIGIN_EDEFAULT = FailureOrigin.INPUT;
+
+	/**
+	 * The cached value of the '{@link #getOrigin() <em>Origin</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getOrigin()
+	 * @generated
+	 * @ordered
+	 */
+	protected FailureOrigin origin = ORIGIN_EDEFAULT;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -493,13 +515,36 @@ public class FailureImpl extends MinimalEObjectImpl.Container implements Failure
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @generated
+	 * @generated NOT
 	 */
 	@Override
 	public double getMtbf() {
 		// TODO: implement this method to return the 'Mtbf' attribute
 		// Ensure that you remove @generated or mark it @generated NOT
 		throw new UnsupportedOperationException();
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public FailureOrigin getOrigin() {
+		return origin;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setOrigin(FailureOrigin newOrigin) {
+		FailureOrigin oldOrigin = origin;
+		origin = newOrigin == null ? ORIGIN_EDEFAULT : newOrigin;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, ThreatsPropagationPackage.FAILURE__ORIGIN, oldOrigin, origin));
 	}
 
 	/**
@@ -533,6 +578,8 @@ public class FailureImpl extends MinimalEObjectImpl.Container implements Failure
 				return getMttr();
 			case ThreatsPropagationPackage.FAILURE__MTBF:
 				return getMtbf();
+			case ThreatsPropagationPackage.FAILURE__ORIGIN:
+				return getOrigin();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -577,6 +624,9 @@ public class FailureImpl extends MinimalEObjectImpl.Container implements Failure
 			case ThreatsPropagationPackage.FAILURE__MTTR:
 				setMttr((Double)newValue);
 				return;
+			case ThreatsPropagationPackage.FAILURE__ORIGIN:
+				setOrigin((FailureOrigin)newValue);
+				return;
 		}
 		super.eSet(featureID, newValue);
 	}
@@ -619,6 +669,9 @@ public class FailureImpl extends MinimalEObjectImpl.Container implements Failure
 			case ThreatsPropagationPackage.FAILURE__MTTR:
 				setMttr(MTTR_EDEFAULT);
 				return;
+			case ThreatsPropagationPackage.FAILURE__ORIGIN:
+				setOrigin(ORIGIN_EDEFAULT);
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -653,6 +706,8 @@ public class FailureImpl extends MinimalEObjectImpl.Container implements Failure
 				return mttr != MTTR_EDEFAULT;
 			case ThreatsPropagationPackage.FAILURE__MTBF:
 				return getMtbf() != MTBF_EDEFAULT;
+			case ThreatsPropagationPackage.FAILURE__ORIGIN:
+				return origin != ORIGIN_EDEFAULT;
 		}
 		return super.eIsSet(featureID);
 	}
@@ -685,6 +740,8 @@ public class FailureImpl extends MinimalEObjectImpl.Container implements Failure
 		result.append(mttf);
 		result.append(", mttr: ");
 		result.append(mttr);
+		result.append(", origin: ");
+		result.append(origin);
 		result.append(')');
 		return result.toString();
 	}

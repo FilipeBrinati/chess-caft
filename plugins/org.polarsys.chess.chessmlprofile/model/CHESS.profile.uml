@@ -1034,6 +1034,10 @@
           <ownedAttribute xmi:type="uml:Property" xmi:id="_nYrAMN-lEfGitdeFsP4Gtw" name="exposedInstances">
             <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Property"/>
           </ownedAttribute>
+          <ownedAttribute xmi:id="_CAFTe526b686050846bc9df67dbc525066d4" name="exposedEvents" type="_CAFT9b17fdfca0b74abf816f8d89b8d55076">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFTd9571d7cd1594323ac19e1aaa0814152"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT3e1f4090fe0d414fa6b3d6273b5b3172" value="*"/>
+          </ownedAttribute>
         </packagedElement>
       </packagedElement>
       <packagedElement xmi:type="uml:Stereotype" xmi:id="_a-X3gE7nEeCiWfCHUearZQ" name="CHGaResourcePlatform">
@@ -6026,6 +6030,10 @@ See also FLABehavior and SimpleStochasticBehavior.</body>
               <value xsi:nil="true"/>
             </defaultValue>
           </ownedAttribute>
+          <ownedAttribute xmi:id="_CAFT88d2c6a99532494586302b9c02f7a7f1" name="origin" type="_CAFT2181eb4f3a884437a02a16df86585e24">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFT531ea1dc0ef94d849687dcaa7489d187"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT0f9d52873157487ba3f44e24cb978ebf" value="1"/>
+          </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:type="uml:Stereotype" xmi:id="_SHHqQM2PEeSrt5YehnIlig" name="DepEvent" isAbstract="true">
           <ownedAttribute xmi:type="uml:Property" xmi:id="_2cXNMHJPEeWA88Dv12-yjw" name="port">
@@ -9473,8 +9481,8 @@ In case of base Comment, its usage is the same of the CHRTSpecification.</body>
       </eAnnotations>
       <appliedProfile xmi:type="uml:Profile" href="pathmap://SysML16_PROFILES/SysML.profile.uml#SysML.package_packagedElement_Requirements"/>
     </profileApplication>
-    <packagedElement xmi:type="uml:Profile" xmi:id="_CAFT45a3846e72614cfb840fdec4d8e7f2bc" name="CAFT">
-      <packagedElement xmi:type="uml:Profile" xmi:id="_CAFT4481528b4f924a1e85c19f7c870f1e54" name="Levels">
+    <packagedElement xmi:type="uml:Package" xmi:id="_CAFT45a3846e72614cfb840fdec4d8e7f2bc" name="CAFT">
+      <packagedElement xmi:type="uml:Profile" xmi:id="_CAFT4481528b4f924a1e85c19f7c870f1e54" name="Levels" URI="http://CHESS/CAFT/Levels">
         <packagedElement xmi:type="uml:DataType" xmi:id="_CAFTdd73892649814012a9dff7c3b892b839" name="AssuranceLevel" isAbstract="true"/>
         <packagedElement xmi:type="uml:DataType" xmi:id="_CAFT23f8ecdc54dd41329896252ed0b28f7e" name="ASIL">
           <generalization xmi:id="_CAFTf65e7fe583b74ac0a5e330a6e7e0ef12" general="_CAFTdd73892649814012a9dff7c3b892b839"/>
@@ -9502,6 +9510,70 @@ In case of base Comment, its usage is the same of the CHRTSpecification.</body>
           <ownedLiteral xmi:id="_CAFT5af7ed12d72742368748789047f40874" name="CAL2"/>
           <ownedLiteral xmi:id="_CAFTf39db6a70ed443bbb8604fd43fb9cb24" name="CAL3"/>
           <ownedLiteral xmi:id="_CAFT5de8bc2b86ab4308bff665b3bd4e8484" name="CAL4"/>
+        </packagedElement>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Profile" xmi:id="_CAFTefa99bf8e8e544b498db5f547c23d8f3" name="Tree" URI="http://CHESS/CAFT/Tree">
+        <elementImport xmi:id="_CAFTbc2f2c7b30fe4ce8960a5e43bdd0f851" alias="Class">
+          <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Class"/>
+        </elementImport>
+        <packagedElement xmi:type="uml:Stereotype" xmi:id="_CAFT9b17fdfca0b74abf816f8d89b8d55076" name="Event" isAbstract="true">
+          <ownedAttribute xmi:id="_CAFT2ce92af32c2e4477b3531f3988405d9f" name="isCCE">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFT757e79d97fbe4a6d8d38fdd0c7e6b4ae"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT5fd6662158a14f528f63821c66f52258" value="1"/>
+            <defaultValue xmi:type="uml:LiteralBoolean" xmi:id="_CAFT6d15fcc85eb24337a50eac75761009d4"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="_CAFT4e20db7aecc747ccbe71dfeac5fd017f" name="ccEvents" type="_CAFT9b17fdfca0b74abf816f8d89b8d55076">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFT7c95066bd8eb42d1af2e7a651251c143"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFTbed9e106a209447285bcd4c52a38e682" value="*"/>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Stereotype" xmi:id="_CAFT4a29b10b362f475b9c2d159fc9893eda" name="DependabilityThreat" isAbstract="true">
+          <generalization xmi:id="_CAFT2b68f81d614e431591510a7dfdd35122" general="_CAFT9b17fdfca0b74abf816f8d89b8d55076"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Stereotype" xmi:id="_CAFT6d46edfa84844e0dbff85ce5124a9a41" name="Cause">
+          <ownedAttribute xmi:id="_CAFT3b3b4594bb284e30b1a7aea42de44e5a" name="base_Class" association="_CAFT659acbb0fb1e4ec7a571f5508e21bc64">
+            <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Class"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="_CAFT3efb2f1df3714aaeaffbbbaa32af58ab" name="type" type="_CAFT627a3655b4214a9eb7b3c0bd9efc41f1"/>
+          <ownedAttribute xmi:id="_CAFT9b96d5e727f24f6995569ec6798fe3bf" name="event" type="_CAFT9b17fdfca0b74abf816f8d89b8d55076"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Extension" xmi:id="_CAFT659acbb0fb1e4ec7a571f5508e21bc64" name="E_Cause_Class1" memberEnd="_CAFTe496327b790c4408b6781392e3b1bf25 _CAFT3b3b4594bb284e30b1a7aea42de44e5a">
+          <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_CAFTe496327b790c4408b6781392e3b1bf25" name="extension_Cause" type="_CAFT6d46edfa84844e0dbff85ce5124a9a41" aggregation="composite" association="_CAFT659acbb0fb1e4ec7a571f5508e21bc64"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Stereotype" xmi:id="_CAFTbe1d6e72f609402eb0d5e82b984ac2db" name="Gate">
+          <generalization xmi:id="_CAFT7edf222df24d4cce85fee6b8f2083603" general="_CAFT6d46edfa84844e0dbff85ce5124a9a41"/>
+          <ownedAttribute xmi:id="_CAFT5c20980564b54fc8ac604df337e4d8db" name="gateType" type="_CAFTa2a2dd6918ea4f2ca2ae0b3c9aa6d332"/>
+          <ownedAttribute xmi:id="_CAFT91511468f1e246c9b9cf3f3c8393cbe6" name="k">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFTb1e9d375c32045f9a69ea0db4d65c390"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT4bcde6682f144d0ab4f17afa3408a252" value="1"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="_CAFTb820f796546b4c46add30624fcc6a027" name="causes" type="_CAFT6d46edfa84844e0dbff85ce5124a9a41">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFT77aa4adf153a4228bec3ffa6332f2d8b"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT66226d896dcb410b98b621fa3af949da" value="*"/>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Enumeration" xmi:id="_CAFT627a3655b4214a9eb7b3c0bd9efc41f1" name="CauseType">
+          <ownedLiteral xmi:id="_CAFTa0bc9bf5bd4243308346e23a8c1ecbc8" name="INPUT_EVENT"/>
+          <ownedLiteral xmi:id="_CAFT9c3b79954bc84d4b95de50ada4e1b373" name="OUTPUT_EVENT"/>
+          <ownedLiteral xmi:id="_CAFT64297e97f65c4854830465e3aea74b31" name="BASIC_EVENT"/>
+          <ownedLiteral xmi:id="_CAFT6a3069a516ec46088353aa0c9c2a3d62" name="GATE"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Enumeration" xmi:id="_CAFTa2a2dd6918ea4f2ca2ae0b3c9aa6d332" name="GateType">
+          <ownedLiteral xmi:id="_CAFT741b6229dcde4ac9ac9c152e90a6b7a8" name="AND"/>
+          <ownedLiteral xmi:id="_CAFT942b106b727d49c199ef599091879280" name="OR"/>
+          <ownedLiteral xmi:id="_CAFT23816966fd2e4302a59d2b4a08d39cd4" name="XOR"/>
+          <ownedLiteral xmi:id="_CAFTeebd6b2deb294c939c923526776a1383" name="NOT"/>
+          <ownedLiteral xmi:id="_CAFT10f998be64cf4159b13c2210b958aee2" name="VOTE"/>
+          <ownedLiteral xmi:id="_CAFTa14d2b8516fa49f6a489a7e849ae1392" name="PAND"/>
+          <ownedLiteral xmi:id="_CAFTa114151977844435873cc22edc924ac9" name="POR"/>
+          <ownedLiteral xmi:id="_CAFTa43a2ffa996c4e389b1d40299e23d4d9" name="SAND"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Enumeration" xmi:id="_CAFT2181eb4f3a884437a02a16df86585e24" name="FailureOrigin">
+          <ownedLiteral xmi:id="_CAFT4881c130a83e4b6196fc6b78b637cc4b" name="INPUT"/>
+          <ownedLiteral xmi:id="_CAFT5ec5d79ed6ef47168dd2fe1f57269d22" name="OUTPUT"/>
+          <ownedLiteral xmi:id="_CAFT85c525181bd04284925c039ad673e397" name="INTERNAL"/>
         </packagedElement>
       </packagedElement>
     </packagedElement>

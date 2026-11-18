@@ -370,13 +370,22 @@ public interface CHESSViewsPackage extends EPackage {
 	int CAFT_REALIZATION_VIEW__EXPOSED_INSTANCES = DEPENDABILITY_ANALYSIS_VIEW_FEATURE_COUNT + 1;
 
 	/**
+	 * The feature id for the '<em><b>Exposed Events</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CAFT_REALIZATION_VIEW__EXPOSED_EVENTS = DEPENDABILITY_ANALYSIS_VIEW_FEATURE_COUNT + 2;
+
+	/**
 	 * The number of structural features of the '<em>CAFT Realization View</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CAFT_REALIZATION_VIEW_FEATURE_COUNT = DEPENDABILITY_ANALYSIS_VIEW_FEATURE_COUNT + 2;
+	int CAFT_REALIZATION_VIEW_FEATURE_COUNT = DEPENDABILITY_ANALYSIS_VIEW_FEATURE_COUNT + 3;
 
 	/**
 	 * The number of operations of the '<em>CAFT Realization View</em>' class.
@@ -719,6 +728,17 @@ public interface CHESSViewsPackage extends EPackage {
 	EReference getCAFTRealizationView_ExposedInstances();
 
 	/**
+	 * Returns the meta object for the reference list '{@link org.polarsys.chess.chessmlprofile.Core.CHESSViews.CAFTRealizationView#getExposedEvents <em>Exposed Events</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference list '<em>Exposed Events</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Core.CHESSViews.CAFTRealizationView#getExposedEvents()
+	 * @see #getCAFTRealizationView()
+	 * @generated
+	 */
+	EReference getCAFTRealizationView_ExposedEvents();
+
+	/**
 	 * Returns the meta object for class '{@link org.polarsys.chess.chessmlprofile.Core.CHESSViews.SystemView <em>System View</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -993,6 +1013,14 @@ public interface CHESSViewsPackage extends EPackage {
 		 * @generated
 		 */
 		EReference CAFT_REALIZATION_VIEW__EXPOSED_INSTANCES = eINSTANCE.getCAFTRealizationView_ExposedInstances();
+
+		/**
+		 * The meta object literal for the '<em><b>Exposed Events</b></em>' reference list feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference CAFT_REALIZATION_VIEW__EXPOSED_EVENTS = eINSTANCE.getCAFTRealizationView_ExposedEvents();
 
 		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.Core.CHESSViews.impl.SystemViewImpl <em>System View</em>}' class.

@@ -35,6 +35,10 @@ import org.eclipse.uml2.uml.UMLPackage;
 import org.eclipse.uml2.uml.profile.standard.StandardPackage;
 import org.polarsys.chess.chessmlprofile.AsyncCommunication.AsyncCommunication.AsyncCommunicationPackage;
 import org.polarsys.chess.chessmlprofile.AsyncCommunication.AsyncCommunication.impl.AsyncCommunicationPackageImpl;
+import org.polarsys.chess.chessmlprofile.CAFT.Levels.LevelsPackage;
+import org.polarsys.chess.chessmlprofile.CAFT.Levels.impl.LevelsPackageImpl;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.TreePackage;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.TreePackageImpl;
 import org.polarsys.chess.chessmlprofile.ComponentModel.ComponentModelPackage;
 
 import org.polarsys.chess.chessmlprofile.ComponentModel.impl.ComponentModelPackageImpl;
@@ -395,6 +399,10 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		AsyncCommunicationPackageImpl theAsyncCommunicationPackage = (AsyncCommunicationPackageImpl)(registeredPackage instanceof AsyncCommunicationPackageImpl ? registeredPackage : AsyncCommunicationPackage.eINSTANCE);
 		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(StateMachinesPackage.eNS_URI);
 		StateMachinesPackageImpl theStateMachinesPackage = (StateMachinesPackageImpl)(registeredPackage instanceof StateMachinesPackageImpl ? registeredPackage : StateMachinesPackage.eINSTANCE);
+		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(TreePackage.eNS_URI);
+		TreePackageImpl theTreePackage = (TreePackageImpl)(registeredPackage instanceof TreePackageImpl ? registeredPackage : TreePackage.eINSTANCE);
+		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(LevelsPackage.eNS_URI);
+		LevelsPackageImpl theLevelsPackage = (LevelsPackageImpl)(registeredPackage instanceof LevelsPackageImpl ? registeredPackage : LevelsPackage.eINSTANCE);
 
 		// Create package meta-data objects
 		theThreatsPropagationPackage.createPackageContents();
@@ -418,6 +426,8 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		theSafetyPackage.createPackageContents();
 		theAsyncCommunicationPackage.createPackageContents();
 		theStateMachinesPackage.createPackageContents();
+		theTreePackage.createPackageContents();
+		theLevelsPackage.createPackageContents();
 
 		// Initialize created meta-data
 		theThreatsPropagationPackage.initializePackageContents();
@@ -441,6 +451,8 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		theSafetyPackage.initializePackageContents();
 		theAsyncCommunicationPackage.initializePackageContents();
 		theStateMachinesPackage.initializePackageContents();
+		theTreePackage.initializePackageContents();
+		theLevelsPackage.initializePackageContents();
 
 		// Mark meta-data to indicate it can't be changed
 		theThreatsPropagationPackage.freeze();
@@ -888,6 +900,16 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 	@Override
 	public EAttribute getFailure_Mtbf() {
 		return (EAttribute)failureEClass.getEStructuralFeatures().get(10);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getFailure_Origin() {
+		return (EAttribute)failureEClass.getEStructuralFeatures().get(11);
 	}
 
 	/**
@@ -1444,6 +1466,7 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		createEAttribute(failureEClass, FAILURE__MTTF);
 		createEAttribute(failureEClass, FAILURE__MTTR);
 		createEAttribute(failureEClass, FAILURE__MTBF);
+		createEAttribute(failureEClass, FAILURE__ORIGIN);
 
 		internalFaultEClass = createEClass(INTERNAL_FAULT);
 		createEAttribute(internalFaultEClass, INTERNAL_FAULT__OCCURRENCE);
@@ -1530,6 +1553,7 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		// Obtain other dependent packages
 		UMLPackage theUMLPackage = (UMLPackage)EPackage.Registry.INSTANCE.getEPackage(UMLPackage.eNS_URI);
 		TypesPackage theTypesPackage = (TypesPackage)EPackage.Registry.INSTANCE.getEPackage(TypesPackage.eNS_URI);
+		TreePackage theTreePackage = (TreePackage)EPackage.Registry.INSTANCE.getEPackage(TreePackage.eNS_URI);
 		DependableComponentPackage theDependableComponentPackage = (DependableComponentPackage)EPackage.Registry.INSTANCE.getEPackage(DependableComponentPackage.eNS_URI);
 
 		// Create type parameters
@@ -1600,6 +1624,7 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		initEAttribute(getFailure_Mttf(), theTypesPackage.getReal(), "mttf", null, 0, 1, Failure.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEAttribute(getFailure_Mttr(), theTypesPackage.getReal(), "mttr", null, 0, 1, Failure.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEAttribute(getFailure_Mtbf(), theTypesPackage.getReal(), "mtbf", null, 0, 1, Failure.class, IS_TRANSIENT, IS_VOLATILE, !IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getFailure_Origin(), theTreePackage.getFailureOrigin(), "origin", null, 0, 1, Failure.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		initEClass(internalFaultEClass, InternalFault.class, "InternalFault", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getInternalFault_Occurrence(), theTypesPackage.getReal(), "occurrence", null, 0, 1, InternalFault.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);

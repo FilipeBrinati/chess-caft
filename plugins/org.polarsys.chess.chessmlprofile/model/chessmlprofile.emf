@@ -88,8 +88,7 @@ package Core {
 		class CAFTRealizationView extends DependabilityAnalysisView {
 			!ordered ref Dependability.DependableComponent.FailureMode[1] hazard;    // CAFT [fase 1]
 			!ordered ref uml.Property[*] exposedInstances;                          // CAFT [fase 1]
-			// CAFT [fase 2] (depende de CAFT.Tree.Event):
-			// !ordered ref CAFT.Tree.Event[*] exposedEvents;
+			!ordered ref CAFT.Tree.Event[*] exposedEvents;
 		}
 
 		class SystemView {
@@ -421,8 +420,8 @@ See also FLABehavior and SimpleStochasticBehavior.")
 			!ordered attr types.Real mttf;                                          // CAFT [fase 1]
 			!ordered attr types.Real mttr;                                          // CAFT [fase 1]
 			readonly volatile transient derived !ordered attr types.Real mtbf;      // CAFT [fase 1]: derivado; implementar getMtbf() = mttf + mttr (@generated NOT)
-			// CAFT [fase 2] (depende de CAFT.Tree.FailureOrigin e CAFT.Tree.ProbDistribution):
-			// !ordered attr CAFT.Tree.FailureOrigin origin;
+			!ordered attr CAFT.Tree.FailureOrigin origin;
+			// CAFT [fase 2] (depende de CAFT.Tree.ProbDistribution):
 			// !ordered ref CAFT.Tree.ProbDistribution failureDistribution;
 			// !ordered ref CAFT.Tree.ProbDistribution repairDistribution;
 		}
@@ -991,6 +990,54 @@ package StateMachines {
 
 @namespace(uri="http://CHESS/CAFT", prefix="CAFT")
 package CAFT {
+	@namespace(uri="http://CHESS/CAFT/Tree", prefix="Tree")
+	package Tree {
+		abstract class Event {
+			!ordered attr types.Boolean isCCE = "false";
+			!ordered ref Event[*] ccEvents;
+		}
+
+		abstract class DependabilityThreat extends Event {
+		}
+
+		class Cause {
+			!ordered ref uml.Class[1] base_Class;
+			!ordered attr CauseType[1] type;
+			!ordered ref Event[1] event;
+		}
+
+		class Gate extends Cause {
+			!ordered attr GateType[1] gateType;
+			!ordered attr types.Integer k;
+			!ordered ref Cause[*] causes;
+		}
+
+		enum CauseType {
+			INPUT_EVENT = 0;
+			OUTPUT_EVENT = 1;
+			BASIC_EVENT = 2;
+			GATE = 3;
+		}
+
+		enum GateType {
+			AND = 0;
+			OR = 1;
+			XOR = 2;
+			NOT = 3;
+			VOTE = 4;
+			PAND = 5;
+			POR = 6;
+			SAND = 7;
+		}
+
+		enum FailureOrigin {
+			INPUT = 0;
+			OUTPUT = 1;
+			INTERNAL = 2;
+		}
+
+	}
+
 	@namespace(uri="http://CHESS/CAFT/Levels", prefix="Levels")
 	package Levels {
 		abstract class AssuranceLevel {

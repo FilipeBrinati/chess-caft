@@ -92,6 +92,8 @@
             lowerBound="1" eType="#//Dependability/DependableComponent/FailureMode"/>
         <eStructuralFeatures xsi:type="ecore:EReference" name="exposedInstances" ordered="false"
             upperBound="-1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Property"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="exposedEvents" ordered="false"
+            upperBound="-1" eType="#//CAFT/Tree/Event"/>
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="SystemView">
         <eStructuralFeatures xsi:type="ecore:EReference" name="base_Package" ordered="false"
@@ -486,6 +488,8 @@
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="mtbf" ordered="false"
             eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Real"
             changeable="false" volatile="true" transient="true" derived="true"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="origin" ordered="false"
+            eType="#//CAFT/Tree/FailureOrigin"/>
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="InternalFault">
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="occurrence" ordered="false"
@@ -1102,6 +1106,54 @@
     </eClassifiers>
   </eSubpackages>
   <eSubpackages name="CAFT" nsURI="http://CHESS/CAFT" nsPrefix="CAFT">
+    <eSubpackages name="Tree" nsURI="http://CHESS/CAFT/Tree" nsPrefix="Tree">
+      <eClassifiers xsi:type="ecore:EClass" name="Event" abstract="true">
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="isCCE" ordered="false"
+            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Boolean"
+            defaultValueLiteral="false"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="ccEvents" ordered="false"
+            upperBound="-1" eType="#//CAFT/Tree/Event"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EClass" name="DependabilityThreat" abstract="true"
+          eSuperTypes="#//CAFT/Tree/Event"/>
+      <eClassifiers xsi:type="ecore:EClass" name="Cause">
+        <eStructuralFeatures xsi:type="ecore:EReference" name="base_Class" ordered="false"
+            lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Class"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" ordered="false"
+            lowerBound="1" eType="#//CAFT/Tree/CauseType"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="event" ordered="false"
+            lowerBound="1" eType="#//CAFT/Tree/Event"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EClass" name="Gate" eSuperTypes="#//CAFT/Tree/Cause">
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="gateType" ordered="false"
+            lowerBound="1" eType="#//CAFT/Tree/GateType"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="k" ordered="false"
+            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Integer"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="causes" ordered="false"
+            upperBound="-1" eType="#//CAFT/Tree/Cause"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="CauseType">
+        <eLiterals name="INPUT_EVENT"/>
+        <eLiterals name="OUTPUT_EVENT" value="1"/>
+        <eLiterals name="BASIC_EVENT" value="2"/>
+        <eLiterals name="GATE" value="3"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="GateType">
+        <eLiterals name="AND"/>
+        <eLiterals name="OR" value="1"/>
+        <eLiterals name="XOR" value="2"/>
+        <eLiterals name="NOT" value="3"/>
+        <eLiterals name="VOTE" value="4"/>
+        <eLiterals name="PAND" value="5"/>
+        <eLiterals name="POR" value="6"/>
+        <eLiterals name="SAND" value="7"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="FailureOrigin">
+        <eLiterals name="INPUT"/>
+        <eLiterals name="OUTPUT" value="1"/>
+        <eLiterals name="INTERNAL" value="2"/>
+      </eClassifiers>
+    </eSubpackages>
     <eSubpackages name="Levels" nsURI="http://CHESS/CAFT/Levels" nsPrefix="Levels">
       <eClassifiers xsi:type="ecore:EClass" name="AssuranceLevel" abstract="true"/>
       <eClassifiers xsi:type="ecore:EClass" name="ASIL" eSuperTypes="#//CAFT/Levels/AssuranceLevel">

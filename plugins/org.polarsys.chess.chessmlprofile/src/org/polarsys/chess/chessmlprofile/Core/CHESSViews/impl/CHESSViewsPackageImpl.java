@@ -33,6 +33,10 @@ import org.eclipse.uml2.uml.UMLPackage;
 import org.eclipse.uml2.uml.profile.standard.StandardPackage;
 import org.polarsys.chess.chessmlprofile.AsyncCommunication.AsyncCommunication.AsyncCommunicationPackage;
 import org.polarsys.chess.chessmlprofile.AsyncCommunication.AsyncCommunication.impl.AsyncCommunicationPackageImpl;
+import org.polarsys.chess.chessmlprofile.CAFT.Levels.LevelsPackage;
+import org.polarsys.chess.chessmlprofile.CAFT.Levels.impl.LevelsPackageImpl;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.TreePackage;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.TreePackageImpl;
 import org.polarsys.chess.chessmlprofile.ComponentModel.ComponentModelPackage;
 import org.polarsys.chess.chessmlprofile.ComponentModel.impl.ComponentModelPackageImpl;
 import org.polarsys.chess.chessmlprofile.Core.CHESSViews.AnalysisView;
@@ -275,6 +279,10 @@ public class CHESSViewsPackageImpl extends EPackageImpl implements CHESSViewsPac
 		AsyncCommunicationPackageImpl theAsyncCommunicationPackage = (AsyncCommunicationPackageImpl)(registeredPackage instanceof AsyncCommunicationPackageImpl ? registeredPackage : AsyncCommunicationPackage.eINSTANCE);
 		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(StateMachinesPackage.eNS_URI);
 		StateMachinesPackageImpl theStateMachinesPackage = (StateMachinesPackageImpl)(registeredPackage instanceof StateMachinesPackageImpl ? registeredPackage : StateMachinesPackage.eINSTANCE);
+		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(TreePackage.eNS_URI);
+		TreePackageImpl theTreePackage = (TreePackageImpl)(registeredPackage instanceof TreePackageImpl ? registeredPackage : TreePackage.eINSTANCE);
+		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(LevelsPackage.eNS_URI);
+		LevelsPackageImpl theLevelsPackage = (LevelsPackageImpl)(registeredPackage instanceof LevelsPackageImpl ? registeredPackage : LevelsPackage.eINSTANCE);
 
 		// Create package meta-data objects
 		theCHESSViewsPackage.createPackageContents();
@@ -298,6 +306,8 @@ public class CHESSViewsPackageImpl extends EPackageImpl implements CHESSViewsPac
 		theSafetyPackage.createPackageContents();
 		theAsyncCommunicationPackage.createPackageContents();
 		theStateMachinesPackage.createPackageContents();
+		theTreePackage.createPackageContents();
+		theLevelsPackage.createPackageContents();
 
 		// Initialize created meta-data
 		theCHESSViewsPackage.initializePackageContents();
@@ -321,6 +331,8 @@ public class CHESSViewsPackageImpl extends EPackageImpl implements CHESSViewsPac
 		theSafetyPackage.initializePackageContents();
 		theAsyncCommunicationPackage.initializePackageContents();
 		theStateMachinesPackage.initializePackageContents();
+		theTreePackage.initializePackageContents();
+		theLevelsPackage.initializePackageContents();
 
 		// Mark meta-data to indicate it can't be changed
 		theCHESSViewsPackage.freeze();
@@ -526,6 +538,16 @@ public class CHESSViewsPackageImpl extends EPackageImpl implements CHESSViewsPac
 	 * @generated
 	 */
 	@Override
+	public EReference getCAFTRealizationView_ExposedEvents() {
+		return (EReference)caftRealizationViewEClass.getEStructuralFeatures().get(2);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public EClass getSystemView() {
 		return systemViewEClass;
 	}
@@ -655,6 +677,7 @@ public class CHESSViewsPackageImpl extends EPackageImpl implements CHESSViewsPac
 		caftRealizationViewEClass = createEClass(CAFT_REALIZATION_VIEW);
 		createEReference(caftRealizationViewEClass, CAFT_REALIZATION_VIEW__HAZARD);
 		createEReference(caftRealizationViewEClass, CAFT_REALIZATION_VIEW__EXPOSED_INSTANCES);
+		createEReference(caftRealizationViewEClass, CAFT_REALIZATION_VIEW__EXPOSED_EVENTS);
 
 		systemViewEClass = createEClass(SYSTEM_VIEW);
 		createEReference(systemViewEClass, SYSTEM_VIEW__BASE_PACKAGE);
@@ -694,6 +717,7 @@ public class CHESSViewsPackageImpl extends EPackageImpl implements CHESSViewsPac
 		// Obtain other dependent packages
 		UMLPackage theUMLPackage = (UMLPackage)EPackage.Registry.INSTANCE.getEPackage(UMLPackage.eNS_URI);
 		DependableComponentPackage theDependableComponentPackage = (DependableComponentPackage)EPackage.Registry.INSTANCE.getEPackage(DependableComponentPackage.eNS_URI);
+		TreePackage theTreePackage = (TreePackage)EPackage.Registry.INSTANCE.getEPackage(TreePackage.eNS_URI);
 
 		// Create type parameters
 
@@ -729,6 +753,7 @@ public class CHESSViewsPackageImpl extends EPackageImpl implements CHESSViewsPac
 		initEClass(caftRealizationViewEClass, CAFTRealizationView.class, "CAFTRealizationView", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getCAFTRealizationView_Hazard(), theDependableComponentPackage.getFailureMode(), null, "hazard", null, 1, 1, CAFTRealizationView.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEReference(getCAFTRealizationView_ExposedInstances(), theUMLPackage.getProperty(), null, "exposedInstances", null, 0, -1, CAFTRealizationView.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEReference(getCAFTRealizationView_ExposedEvents(), theTreePackage.getEvent(), null, "exposedEvents", null, 0, -1, CAFTRealizationView.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		initEClass(systemViewEClass, SystemView.class, "SystemView", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getSystemView_Base_Package(), theUMLPackage.getPackage(), null, "base_Package", null, 1, 1, SystemView.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);

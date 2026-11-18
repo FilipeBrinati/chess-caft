@@ -18,6 +18,7 @@ import org.eclipse.emf.ecore.util.EObjectResolvingEList;
 import org.eclipse.uml2.uml.Property;
 import org.eclipse.uml2.uml.Type;
 
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.Event;
 import org.polarsys.chess.chessmlprofile.Core.CHESSViews.CAFTRealizationView;
 import org.polarsys.chess.chessmlprofile.Core.CHESSViews.CHESSViewsPackage;
 
@@ -33,6 +34,7 @@ import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.Failu
  * <ul>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Core.CHESSViews.impl.CAFTRealizationViewImpl#getHazard <em>Hazard</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Core.CHESSViews.impl.CAFTRealizationViewImpl#getExposedInstances <em>Exposed Instances</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Core.CHESSViews.impl.CAFTRealizationViewImpl#getExposedEvents <em>Exposed Events</em>}</li>
  * </ul>
  *
  * @generated
@@ -57,6 +59,16 @@ public class CAFTRealizationViewImpl extends DependabilityAnalysisViewImpl imple
 	 * @ordered
 	 */
 	protected EList<Property> exposedInstances;
+
+	/**
+	 * The cached value of the '{@link #getExposedEvents() <em>Exposed Events</em>}' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getExposedEvents()
+	 * @generated
+	 * @ordered
+	 */
+	protected EList<Event> exposedEvents;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -163,6 +175,19 @@ public class CAFTRealizationViewImpl extends DependabilityAnalysisViewImpl imple
 	 * @generated
 	 */
 	@Override
+	public EList<Event> getExposedEvents() {
+		if (exposedEvents == null) {
+			exposedEvents = new EObjectResolvingEList<Event>(Event.class, this, CHESSViewsPackage.CAFT_REALIZATION_VIEW__EXPOSED_EVENTS);
+		}
+		return exposedEvents;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 			case CHESSViewsPackage.CAFT_REALIZATION_VIEW__HAZARD:
@@ -170,6 +195,8 @@ public class CAFTRealizationViewImpl extends DependabilityAnalysisViewImpl imple
 				return basicGetHazard();
 			case CHESSViewsPackage.CAFT_REALIZATION_VIEW__EXPOSED_INSTANCES:
 				return getExposedInstances();
+			case CHESSViewsPackage.CAFT_REALIZATION_VIEW__EXPOSED_EVENTS:
+				return getExposedEvents();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -190,6 +217,10 @@ public class CAFTRealizationViewImpl extends DependabilityAnalysisViewImpl imple
 				getExposedInstances().clear();
 				getExposedInstances().addAll((Collection<? extends Property>)newValue);
 				return;
+			case CHESSViewsPackage.CAFT_REALIZATION_VIEW__EXPOSED_EVENTS:
+				getExposedEvents().clear();
+				getExposedEvents().addAll((Collection<? extends Event>)newValue);
+				return;
 		}
 		super.eSet(featureID, newValue);
 	}
@@ -208,6 +239,9 @@ public class CAFTRealizationViewImpl extends DependabilityAnalysisViewImpl imple
 			case CHESSViewsPackage.CAFT_REALIZATION_VIEW__EXPOSED_INSTANCES:
 				getExposedInstances().clear();
 				return;
+			case CHESSViewsPackage.CAFT_REALIZATION_VIEW__EXPOSED_EVENTS:
+				getExposedEvents().clear();
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -224,6 +258,8 @@ public class CAFTRealizationViewImpl extends DependabilityAnalysisViewImpl imple
 				return hazard != null;
 			case CHESSViewsPackage.CAFT_REALIZATION_VIEW__EXPOSED_INSTANCES:
 				return exposedInstances != null && !exposedInstances.isEmpty();
+			case CHESSViewsPackage.CAFT_REALIZATION_VIEW__EXPOSED_EVENTS:
+				return exposedEvents != null && !exposedEvents.isEmpty();
 		}
 		return super.eIsSet(featureID);
 	}

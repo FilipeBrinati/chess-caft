@@ -46,6 +46,8 @@ import org.polarsys.chess.chessmlprofile.CAFT.Levels.CALKind;
 import org.polarsys.chess.chessmlprofile.CAFT.Levels.LevelsFactory;
 import org.polarsys.chess.chessmlprofile.CAFT.Levels.LevelsPackage;
 
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.TreePackage;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.TreePackageImpl;
 import org.polarsys.chess.chessmlprofile.ComponentModel.ComponentModelPackage;
 
 import org.polarsys.chess.chessmlprofile.ComponentModel.impl.ComponentModelPackageImpl;
@@ -274,6 +276,8 @@ public class LevelsPackageImpl extends EPackageImpl implements LevelsPackage {
 		AsyncCommunicationPackageImpl theAsyncCommunicationPackage = (AsyncCommunicationPackageImpl)(registeredPackage instanceof AsyncCommunicationPackageImpl ? registeredPackage : AsyncCommunicationPackage.eINSTANCE);
 		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(StateMachinesPackage.eNS_URI);
 		StateMachinesPackageImpl theStateMachinesPackage = (StateMachinesPackageImpl)(registeredPackage instanceof StateMachinesPackageImpl ? registeredPackage : StateMachinesPackage.eINSTANCE);
+		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(TreePackage.eNS_URI);
+		TreePackageImpl theTreePackage = (TreePackageImpl)(registeredPackage instanceof TreePackageImpl ? registeredPackage : TreePackage.eINSTANCE);
 
 		// Create package meta-data objects
 		theLevelsPackage.createPackageContents();
@@ -298,6 +302,7 @@ public class LevelsPackageImpl extends EPackageImpl implements LevelsPackage {
 		theSafetyPackage.createPackageContents();
 		theAsyncCommunicationPackage.createPackageContents();
 		theStateMachinesPackage.createPackageContents();
+		theTreePackage.createPackageContents();
 
 		// Initialize created meta-data
 		theLevelsPackage.initializePackageContents();
@@ -322,6 +327,7 @@ public class LevelsPackageImpl extends EPackageImpl implements LevelsPackage {
 		theSafetyPackage.initializePackageContents();
 		theAsyncCommunicationPackage.initializePackageContents();
 		theStateMachinesPackage.initializePackageContents();
+		theTreePackage.initializePackageContents();
 
 		// Mark meta-data to indicate it can't be changed
 		theLevelsPackage.freeze();
