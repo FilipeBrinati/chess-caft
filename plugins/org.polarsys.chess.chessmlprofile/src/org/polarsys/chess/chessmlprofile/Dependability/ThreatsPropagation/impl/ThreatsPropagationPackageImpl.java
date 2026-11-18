@@ -1563,9 +1563,13 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		// Add supertypes to classes
 		degradedStateEClass.getESuperTypes().add(this.getThreatState());
 		errorStateEClass.getESuperTypes().add(this.getThreatState());
+		errorStateEClass.getESuperTypes().add(theTreePackage.getDependabilityThreat());
 		normalInputEClass.getESuperTypes().add(this.getDepEvent());
 		normalOutputEClass.getESuperTypes().add(this.getDepEvent());
+		failureEClass.getESuperTypes().add(theTreePackage.getDependabilityThreat());
+		internalFaultEClass.getESuperTypes().add(theTreePackage.getDependabilityThreat());
 		attackEClass.getESuperTypes().add(this.getInternalPropagation());
+		attackEClass.getESuperTypes().add(theTreePackage.getDependabilityThreat());
 		vulnerabilityEClass.getESuperTypes().add(this.getInternalFault());
 
 		// Initialize classes, features, and operations; add parameters

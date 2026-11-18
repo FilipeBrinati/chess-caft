@@ -2,6 +2,8 @@
  */
 package org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation;
 
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.DependabilityThreat;
+
 
 /**
  * <!-- begin-user-doc -->
@@ -21,7 +23,7 @@ package org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation;
  * @model
  * @generated
  */
-public interface ErrorState extends ThreatState {
+public interface ErrorState extends ThreatState, DependabilityThreat {
 
 	/**
 	 * Returns the value of the '<em><b>Latent</b></em>' attribute.

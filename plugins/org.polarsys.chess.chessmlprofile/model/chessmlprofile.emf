@@ -363,9 +363,7 @@ See also FLABehavior and SimpleStochasticBehavior.")
 			!ordered ref uml.State[1] base_State;
 		}
 
-		// CAFT [fase 2] (depende de CAFT.Tree.DependabilityThreat): trocar a linha abaixo por
-		// class ErrorState extends ThreatState, CAFT.Tree.DependabilityThreat {
-		class ErrorState extends ThreatState {
+		class ErrorState extends ThreatState, CAFT.Tree.DependabilityThreat {
 			!ordered attr types.Boolean latent;                                     // CAFT [fase 1]
 			!ordered attr types.Boolean detected;                                   // CAFT [fase 1]
 			!ordered attr types.Boolean byzantine;                                  // CAFT [fase 1]
@@ -406,9 +404,7 @@ See also FLABehavior and SimpleStochasticBehavior.")
 		class NormalOutput extends DepEvent {
 		}
 
-		// CAFT [fase 2] (depende de CAFT.Tree.DependabilityThreat): trocar a linha abaixo por
-		// class Failure extends CAFT.Tree.DependabilityThreat {
-		class Failure {
+		class Failure extends CAFT.Tree.DependabilityThreat {
 			!ordered ref uml.Transition[1] base_Transition;
 			!ordered attr types.String[+] mode;
 			!ordered attr types.Real delay;
@@ -426,10 +422,7 @@ See also FLABehavior and SimpleStochasticBehavior.")
 			// !ordered ref CAFT.Tree.ProbDistribution repairDistribution;
 		}
 
-		// CAFT [fase 2] (depende de CAFT.Tree.DependabilityThreat): trocar a linha abaixo por
-		// class InternalFault extends CAFT.Tree.DependabilityThreat {
-		// (os atributos de causa comum, isCCE e ccEvents, vêm do Event por esse supertipo)
-		class InternalFault {
+		class InternalFault extends CAFT.Tree.DependabilityThreat {
 			!ordered attr types.Real occurrence;
 			!ordered ref uml.Transition[1] base_Transition;
 			!ordered attr types.Real weight;
@@ -470,9 +463,7 @@ See also FLABehavior and SimpleStochasticBehavior.")
 			!ordered attr types.Real weight;
 		}
 
-		// CAFT [fase 2] (depende de CAFT.Tree.DependabilityThreat): trocar a linha abaixo por
-		// class Attack extends InternalPropagation, CAFT.Tree.DependabilityThreat {
-		class Attack extends InternalPropagation {
+		class Attack extends InternalPropagation, CAFT.Tree.DependabilityThreat {
 			!ordered attr DependableComponent.AttackType[1] kind;
 			!ordered attr types.String[1] severity;
 			!ordered attr types.String[1] likelyhood;

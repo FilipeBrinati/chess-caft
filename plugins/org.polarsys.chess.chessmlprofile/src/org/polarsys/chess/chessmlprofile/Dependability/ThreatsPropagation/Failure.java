@@ -3,9 +3,8 @@
 package org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation;
 
 import org.eclipse.emf.common.util.EList;
-
-import org.eclipse.emf.ecore.EObject;
 import org.eclipse.uml2.uml.Transition;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.DependabilityThreat;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureOrigin;
 
 /**
@@ -35,7 +34,7 @@ import org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureOrigin;
  * @model
  * @generated
  */
-public interface Failure extends EObject {
+public interface Failure extends DependabilityThreat {
 	/**
 	 * Returns the value of the '<em><b>Base Transition</b></em>' reference.
 	 * <!-- begin-user-doc -->

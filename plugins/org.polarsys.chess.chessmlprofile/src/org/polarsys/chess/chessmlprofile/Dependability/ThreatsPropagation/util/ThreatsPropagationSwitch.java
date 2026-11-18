@@ -7,6 +7,8 @@ import org.eclipse.emf.ecore.EPackage;
 
 import org.eclipse.emf.ecore.util.Switch;
 
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.DependabilityThreat;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.Event;
 import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.*;
 
 /**
@@ -89,6 +91,8 @@ public class ThreatsPropagationSwitch<T> extends Switch<T> {
 				ErrorState errorState = (ErrorState)theEObject;
 				T result = caseErrorState(errorState);
 				if (result == null) result = caseThreatState(errorState);
+				if (result == null) result = caseDependabilityThreat(errorState);
+				if (result == null) result = caseEvent(errorState);
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
@@ -139,12 +143,16 @@ public class ThreatsPropagationSwitch<T> extends Switch<T> {
 			case ThreatsPropagationPackage.FAILURE: {
 				Failure failure = (Failure)theEObject;
 				T result = caseFailure(failure);
+				if (result == null) result = caseDependabilityThreat(failure);
+				if (result == null) result = caseEvent(failure);
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
 			case ThreatsPropagationPackage.INTERNAL_FAULT: {
 				InternalFault internalFault = (InternalFault)theEObject;
 				T result = caseInternalFault(internalFault);
+				if (result == null) result = caseDependabilityThreat(internalFault);
+				if (result == null) result = caseEvent(internalFault);
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
@@ -176,6 +184,8 @@ public class ThreatsPropagationSwitch<T> extends Switch<T> {
 				Attack attack = (Attack)theEObject;
 				T result = caseAttack(attack);
 				if (result == null) result = caseInternalPropagation(attack);
+				if (result == null) result = caseDependabilityThreat(attack);
+				if (result == null) result = caseEvent(attack);
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
@@ -183,6 +193,8 @@ public class ThreatsPropagationSwitch<T> extends Switch<T> {
 				Vulnerability vulnerability = (Vulnerability)theEObject;
 				T result = caseVulnerability(vulnerability);
 				if (result == null) result = caseInternalFault(vulnerability);
+				if (result == null) result = caseDependabilityThreat(vulnerability);
+				if (result == null) result = caseEvent(vulnerability);
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
@@ -514,6 +526,36 @@ public class ThreatsPropagationSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseErrorModel(ErrorModel object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Event</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Event</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseEvent(Event object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Dependability Threat</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Dependability Threat</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseDependabilityThreat(DependabilityThreat object) {
 		return null;
 	}
 

@@ -5895,6 +5895,7 @@ See also FLABehavior and SimpleStochasticBehavior.</body>
           <ownedAttribute xmi:type="uml:Property" xmi:id="_-xbEwN-kEfGitdeFsP4Gtw" name="byzantine">
             <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
           </ownedAttribute>
+          <generalization xmi:id="_CAFTe64101782dea4572bbc3039585aabd41" general="_CAFT4a29b10b362f475b9c2d159fc9893eda"/>
         </packagedElement>
         <packagedElement xmi:type="uml:Stereotype" xmi:id="_C-dwsL9UEeCOtecSzivGvQ" name="ThreatState">
           <ownedAttribute xmi:type="uml:Property" xmi:id="_FwZFwL9UEeCOtecSzivGvQ" name="base_State" association="_FwZFwb9UEeCOtecSzivGvQ">
@@ -6034,6 +6035,7 @@ See also FLABehavior and SimpleStochasticBehavior.</body>
             <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFT531ea1dc0ef94d849687dcaa7489d187"/>
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT0f9d52873157487ba3f44e24cb978ebf" value="1"/>
           </ownedAttribute>
+          <generalization xmi:id="_CAFTb7d5a37725e84135833348fe57c8a938" general="_CAFT4a29b10b362f475b9c2d159fc9893eda"/>
         </packagedElement>
         <packagedElement xmi:type="uml:Stereotype" xmi:id="_SHHqQM2PEeSrt5YehnIlig" name="DepEvent" isAbstract="true">
           <ownedAttribute xmi:type="uml:Property" xmi:id="_2cXNMHJPEeWA88Dv12-yjw" name="port">
@@ -6064,6 +6066,7 @@ See also FLABehavior and SimpleStochasticBehavior.</body>
             <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_zUwxsDbIEeW314N4GP8y1Q"/>
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_zUxYwDbIEeW314N4GP8y1Q" value="1"/>
           </ownedAttribute>
+          <generalization xmi:id="_CAFTafc95e5bfaba43da8a426b8b81a96ca3" general="_CAFT4a29b10b362f475b9c2d159fc9893eda"/>
         </packagedElement>
         <packagedElement xmi:type="uml:Stereotype" xmi:id="_rjZ3YM2PEeSrt5YehnIlig" name="InternalPropagation">
           <ownedAttribute xmi:type="uml:Property" xmi:id="_5lwOoDbIEeW314N4GP8y1Q" name="base_Transition" association="_5lxcwDbIEeW314N4GP8y1Q">
@@ -6235,6 +6238,7 @@ See also FLABehavior and SimpleStochasticBehavior.</body>
           <ownedAttribute xmi:type="uml:Property" xmi:id="_-0CggKnJEey3VMHRlTVEnA" name="base_Message">
             <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Message"/>
           </ownedAttribute>
+          <generalization xmi:id="_CAFT6e58d9a17a994eb0b1810d49d4d98648" general="_CAFT4a29b10b362f475b9c2d159fc9893eda"/>
         </packagedElement>
         <packagedElement xmi:type="uml:Stereotype" xmi:id="_zCIUwKkxEey3VMHRlTVEnA" name="Vulnerability">
           <generalization xmi:type="uml:Generalization" xmi:id="_6OEFEKkzEey3VMHRlTVEnA" general="_p7yZUM2PEeSrt5YehnIlig"/>

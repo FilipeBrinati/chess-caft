@@ -12,12 +12,11 @@ import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.EDataTypeUniqueEList;
 import org.eclipse.uml2.uml.Transition;
 
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureOrigin;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.DependabilityThreatImpl;
 import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure;
 import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage;
 
@@ -45,7 +44,7 @@ import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Threat
  *
  * @generated
  */
-public class FailureImpl extends MinimalEObjectImpl.Container implements Failure {
+public class FailureImpl extends DependabilityThreatImpl implements Failure {
 	/**
 	 * The cached value of the '{@link #getBase_Transition() <em>Base Transition</em>}' reference.
 	 * <!-- begin-user-doc -->

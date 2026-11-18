@@ -4,6 +4,7 @@ package org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation;
 
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.uml2.uml.Message;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.DependabilityThreat;
 import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.AttackType;
 import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.ThreatType;
 
@@ -32,7 +33,7 @@ import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.Threa
  * @model
  * @generated
  */
-public interface Attack extends InternalPropagation {
+public interface Attack extends InternalPropagation, DependabilityThreat {
 	/**
 	 * Returns the value of the '<em><b>Kind</b></em>' attribute.
 	 * The literals are from the enumeration {@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.AttackType}.

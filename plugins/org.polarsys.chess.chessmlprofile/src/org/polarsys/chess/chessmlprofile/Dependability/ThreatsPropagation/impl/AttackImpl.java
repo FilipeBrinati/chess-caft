@@ -13,6 +13,9 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
 
 import org.eclipse.emf.ecore.util.EObjectResolvingEList;
 import org.eclipse.uml2.uml.Message;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.DependabilityThreat;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.Event;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.TreePackage;
 import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.AttackType;
 import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.ThreatType;
 
@@ -29,6 +32,8 @@ import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Vulner
  * The following features are implemented:
  * </p>
  * <ul>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackImpl#isCCE <em>Is CCE</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackImpl#getCcEvents <em>Cc Events</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackImpl#getKind <em>Kind</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackImpl#getSeverity <em>Severity</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackImpl#getLikelyhood <em>Likelyhood</em>}</li>
@@ -44,6 +49,36 @@ import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Vulner
  * @generated
  */
 public class AttackImpl extends InternalPropagationImpl implements Attack {
+	/**
+	 * The default value of the '{@link #isCCE() <em>Is CCE</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #isCCE()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final boolean IS_CCE_EDEFAULT = false;
+
+	/**
+	 * The cached value of the '{@link #isCCE() <em>Is CCE</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #isCCE()
+	 * @generated
+	 * @ordered
+	 */
+	protected boolean isCCE = IS_CCE_EDEFAULT;
+
+	/**
+	 * The cached value of the '{@link #getCcEvents() <em>Cc Events</em>}' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getCcEvents()
+	 * @generated
+	 * @ordered
+	 */
+	protected EList<Event> ccEvents;
+
 	/**
 	 * The default value of the '{@link #getKind() <em>Kind</em>}' attribute.
 	 * <!-- begin-user-doc -->
@@ -211,6 +246,42 @@ public class AttackImpl extends InternalPropagationImpl implements Attack {
 	@Override
 	protected EClass eStaticClass() {
 		return ThreatsPropagationPackage.Literals.ATTACK;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public boolean isCCE() {
+		return isCCE;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setIsCCE(boolean newIsCCE) {
+		boolean oldIsCCE = isCCE;
+		isCCE = newIsCCE;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, ThreatsPropagationPackage.ATTACK__IS_CCE, oldIsCCE, isCCE));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EList<Event> getCcEvents() {
+		if (ccEvents == null) {
+			ccEvents = new EObjectResolvingEList<Event>(Event.class, this, ThreatsPropagationPackage.ATTACK__CC_EVENTS);
+		}
+		return ccEvents;
 	}
 
 	/**
@@ -455,6 +526,10 @@ public class AttackImpl extends InternalPropagationImpl implements Attack {
 	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
+			case ThreatsPropagationPackage.ATTACK__IS_CCE:
+				return isCCE();
+			case ThreatsPropagationPackage.ATTACK__CC_EVENTS:
+				return getCcEvents();
 			case ThreatsPropagationPackage.ATTACK__KIND:
 				return getKind();
 			case ThreatsPropagationPackage.ATTACK__SEVERITY:
@@ -490,6 +565,13 @@ public class AttackImpl extends InternalPropagationImpl implements Attack {
 	@Override
 	public void eSet(int featureID, Object newValue) {
 		switch (featureID) {
+			case ThreatsPropagationPackage.ATTACK__IS_CCE:
+				setIsCCE((Boolean)newValue);
+				return;
+			case ThreatsPropagationPackage.ATTACK__CC_EVENTS:
+				getCcEvents().clear();
+				getCcEvents().addAll((Collection<? extends Event>)newValue);
+				return;
 			case ThreatsPropagationPackage.ATTACK__KIND:
 				setKind((AttackType)newValue);
 				return;
@@ -535,6 +617,12 @@ public class AttackImpl extends InternalPropagationImpl implements Attack {
 	@Override
 	public void eUnset(int featureID) {
 		switch (featureID) {
+			case ThreatsPropagationPackage.ATTACK__IS_CCE:
+				setIsCCE(IS_CCE_EDEFAULT);
+				return;
+			case ThreatsPropagationPackage.ATTACK__CC_EVENTS:
+				getCcEvents().clear();
+				return;
 			case ThreatsPropagationPackage.ATTACK__KIND:
 				setKind(KIND_EDEFAULT);
 				return;
@@ -577,6 +665,10 @@ public class AttackImpl extends InternalPropagationImpl implements Attack {
 	@Override
 	public boolean eIsSet(int featureID) {
 		switch (featureID) {
+			case ThreatsPropagationPackage.ATTACK__IS_CCE:
+				return isCCE != IS_CCE_EDEFAULT;
+			case ThreatsPropagationPackage.ATTACK__CC_EVENTS:
+				return ccEvents != null && !ccEvents.isEmpty();
 			case ThreatsPropagationPackage.ATTACK__KIND:
 				return kind != KIND_EDEFAULT;
 			case ThreatsPropagationPackage.ATTACK__SEVERITY:
@@ -607,11 +699,57 @@ public class AttackImpl extends InternalPropagationImpl implements Attack {
 	 * @generated
 	 */
 	@Override
+	public int eBaseStructuralFeatureID(int derivedFeatureID, Class<?> baseClass) {
+		if (baseClass == Event.class) {
+			switch (derivedFeatureID) {
+				case ThreatsPropagationPackage.ATTACK__IS_CCE: return TreePackage.EVENT__IS_CCE;
+				case ThreatsPropagationPackage.ATTACK__CC_EVENTS: return TreePackage.EVENT__CC_EVENTS;
+				default: return -1;
+			}
+		}
+		if (baseClass == DependabilityThreat.class) {
+			switch (derivedFeatureID) {
+				default: return -1;
+			}
+		}
+		return super.eBaseStructuralFeatureID(derivedFeatureID, baseClass);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public int eDerivedStructuralFeatureID(int baseFeatureID, Class<?> baseClass) {
+		if (baseClass == Event.class) {
+			switch (baseFeatureID) {
+				case TreePackage.EVENT__IS_CCE: return ThreatsPropagationPackage.ATTACK__IS_CCE;
+				case TreePackage.EVENT__CC_EVENTS: return ThreatsPropagationPackage.ATTACK__CC_EVENTS;
+				default: return -1;
+			}
+		}
+		if (baseClass == DependabilityThreat.class) {
+			switch (baseFeatureID) {
+				default: return -1;
+			}
+		}
+		return super.eDerivedStructuralFeatureID(baseFeatureID, baseClass);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public String toString() {
 		if (eIsProxy()) return super.toString();
 
 		StringBuilder result = new StringBuilder(super.toString());
-		result.append(" (kind: ");
+		result.append(" (isCCE: ");
+		result.append(isCCE);
+		result.append(", kind: ");
 		result.append(kind);
 		result.append(", severity: ");
 		result.append(severity);

@@ -416,7 +416,7 @@
         <eStructuralFeatures xsi:type="ecore:EReference" name="base_State" ordered="false"
             lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//State"/>
       </eClassifiers>
-      <eClassifiers xsi:type="ecore:EClass" name="ErrorState" eSuperTypes="#//Dependability/ThreatsPropagation/ThreatState">
+      <eClassifiers xsi:type="ecore:EClass" name="ErrorState" eSuperTypes="#//Dependability/ThreatsPropagation/ThreatState #//CAFT/Tree/DependabilityThreat">
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="latent" ordered="false"
             eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Boolean"/>
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="detected" ordered="false"
@@ -464,7 +464,7 @@
             eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Real"/>
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="NormalOutput" eSuperTypes="#//Dependability/ThreatsPropagation/DepEvent"/>
-      <eClassifiers xsi:type="ecore:EClass" name="Failure">
+      <eClassifiers xsi:type="ecore:EClass" name="Failure" eSuperTypes="#//CAFT/Tree/DependabilityThreat">
         <eStructuralFeatures xsi:type="ecore:EReference" name="base_Transition" ordered="false"
             lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Transition"/>
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="mode" ordered="false"
@@ -491,7 +491,7 @@
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="origin" ordered="false"
             eType="#//CAFT/Tree/FailureOrigin"/>
       </eClassifiers>
-      <eClassifiers xsi:type="ecore:EClass" name="InternalFault">
+      <eClassifiers xsi:type="ecore:EClass" name="InternalFault" eSuperTypes="#//CAFT/Tree/DependabilityThreat">
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="occurrence" ordered="false"
             eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Real"/>
         <eStructuralFeatures xsi:type="ecore:EReference" name="base_Transition" ordered="false"
@@ -545,7 +545,7 @@
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="weight" ordered="false"
             eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Real"/>
       </eClassifiers>
-      <eClassifiers xsi:type="ecore:EClass" name="Attack" eSuperTypes="#//Dependability/ThreatsPropagation/InternalPropagation">
+      <eClassifiers xsi:type="ecore:EClass" name="Attack" eSuperTypes="#//Dependability/ThreatsPropagation/InternalPropagation #//CAFT/Tree/DependabilityThreat">
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="kind" ordered="false"
             lowerBound="1" eType="#//Dependability/DependableComponent/AttackType"/>
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="severity" ordered="false"

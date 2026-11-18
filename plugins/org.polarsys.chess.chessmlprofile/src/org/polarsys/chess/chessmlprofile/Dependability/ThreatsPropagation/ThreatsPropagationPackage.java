@@ -7,6 +7,7 @@ import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EEnum;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.TreePackage;
 
 /**
  * <!-- begin-user-doc -->
@@ -242,13 +243,31 @@ public interface ThreatsPropagationPackage extends EPackage {
 	int ERROR_STATE__UNIT = THREAT_STATE__UNIT;
 
 	/**
+	 * The feature id for the '<em><b>Is CCE</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ERROR_STATE__IS_CCE = THREAT_STATE_FEATURE_COUNT + 0;
+
+	/**
+	 * The feature id for the '<em><b>Cc Events</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ERROR_STATE__CC_EVENTS = THREAT_STATE_FEATURE_COUNT + 1;
+
+	/**
 	 * The feature id for the '<em><b>Latent</b></em>' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ERROR_STATE__LATENT = THREAT_STATE_FEATURE_COUNT + 0;
+	int ERROR_STATE__LATENT = THREAT_STATE_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Detected</b></em>' attribute.
@@ -257,7 +276,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ERROR_STATE__DETECTED = THREAT_STATE_FEATURE_COUNT + 1;
+	int ERROR_STATE__DETECTED = THREAT_STATE_FEATURE_COUNT + 3;
 
 	/**
 	 * The feature id for the '<em><b>Byzantine</b></em>' attribute.
@@ -266,7 +285,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ERROR_STATE__BYZANTINE = THREAT_STATE_FEATURE_COUNT + 2;
+	int ERROR_STATE__BYZANTINE = THREAT_STATE_FEATURE_COUNT + 4;
 
 	/**
 	 * The number of structural features of the '<em>Error State</em>' class.
@@ -275,7 +294,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ERROR_STATE_FEATURE_COUNT = THREAT_STATE_FEATURE_COUNT + 3;
+	int ERROR_STATE_FEATURE_COUNT = THREAT_STATE_FEATURE_COUNT + 5;
 
 	/**
 	 * The number of operations of the '<em>Error State</em>' class.
@@ -673,13 +692,31 @@ public interface ThreatsPropagationPackage extends EPackage {
 	int FAILURE = 11;
 
 	/**
+	 * The feature id for the '<em><b>Is CCE</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FAILURE__IS_CCE = TreePackage.DEPENDABILITY_THREAT__IS_CCE;
+
+	/**
+	 * The feature id for the '<em><b>Cc Events</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FAILURE__CC_EVENTS = TreePackage.DEPENDABILITY_THREAT__CC_EVENTS;
+
+	/**
 	 * The feature id for the '<em><b>Base Transition</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE__BASE_TRANSITION = 0;
+	int FAILURE__BASE_TRANSITION = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Mode</b></em>' attribute list.
@@ -688,7 +725,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE__MODE = 1;
+	int FAILURE__MODE = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Delay</b></em>' attribute.
@@ -697,7 +734,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE__DELAY = 2;
+	int FAILURE__DELAY = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Weight</b></em>' attribute.
@@ -706,7 +743,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE__WEIGHT = 3;
+	int FAILURE__WEIGHT = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 3;
 
 	/**
 	 * The feature id for the '<em><b>Failure Cause</b></em>' attribute.
@@ -715,7 +752,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE__FAILURE_CAUSE = 4;
+	int FAILURE__FAILURE_CAUSE = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 4;
 
 	/**
 	 * The feature id for the '<em><b>Failure Class</b></em>' attribute.
@@ -724,7 +761,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE__FAILURE_CLASS = 5;
+	int FAILURE__FAILURE_CLASS = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 5;
 
 	/**
 	 * The feature id for the '<em><b>Failure Rate</b></em>' attribute.
@@ -733,7 +770,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE__FAILURE_RATE = 6;
+	int FAILURE__FAILURE_RATE = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 6;
 
 	/**
 	 * The feature id for the '<em><b>Diagnostic Coverage</b></em>' attribute.
@@ -742,7 +779,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE__DIAGNOSTIC_COVERAGE = 7;
+	int FAILURE__DIAGNOSTIC_COVERAGE = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 7;
 
 	/**
 	 * The feature id for the '<em><b>Mttf</b></em>' attribute.
@@ -751,7 +788,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE__MTTF = 8;
+	int FAILURE__MTTF = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 8;
 
 	/**
 	 * The feature id for the '<em><b>Mttr</b></em>' attribute.
@@ -760,7 +797,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE__MTTR = 9;
+	int FAILURE__MTTR = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 9;
 
 	/**
 	 * The feature id for the '<em><b>Mtbf</b></em>' attribute.
@@ -769,7 +806,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE__MTBF = 10;
+	int FAILURE__MTBF = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 10;
 
 	/**
 	 * The feature id for the '<em><b>Origin</b></em>' attribute.
@@ -778,7 +815,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE__ORIGIN = 11;
+	int FAILURE__ORIGIN = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 11;
 
 	/**
 	 * The number of structural features of the '<em>Failure</em>' class.
@@ -787,7 +824,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE_FEATURE_COUNT = 12;
+	int FAILURE_FEATURE_COUNT = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 12;
 
 	/**
 	 * The number of operations of the '<em>Failure</em>' class.
@@ -796,7 +833,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE_OPERATION_COUNT = 0;
+	int FAILURE_OPERATION_COUNT = TreePackage.DEPENDABILITY_THREAT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.InternalFaultImpl <em>Internal Fault</em>}' class.
@@ -809,13 +846,31 @@ public interface ThreatsPropagationPackage extends EPackage {
 	int INTERNAL_FAULT = 12;
 
 	/**
+	 * The feature id for the '<em><b>Is CCE</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTERNAL_FAULT__IS_CCE = TreePackage.DEPENDABILITY_THREAT__IS_CCE;
+
+	/**
+	 * The feature id for the '<em><b>Cc Events</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTERNAL_FAULT__CC_EVENTS = TreePackage.DEPENDABILITY_THREAT__CC_EVENTS;
+
+	/**
 	 * The feature id for the '<em><b>Occurrence</b></em>' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int INTERNAL_FAULT__OCCURRENCE = 0;
+	int INTERNAL_FAULT__OCCURRENCE = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Base Transition</b></em>' reference.
@@ -824,7 +879,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int INTERNAL_FAULT__BASE_TRANSITION = 1;
+	int INTERNAL_FAULT__BASE_TRANSITION = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Weight</b></em>' attribute.
@@ -833,7 +888,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int INTERNAL_FAULT__WEIGHT = 2;
+	int INTERNAL_FAULT__WEIGHT = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 2;
 
 	/**
 	 * The number of structural features of the '<em>Internal Fault</em>' class.
@@ -842,7 +897,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int INTERNAL_FAULT_FEATURE_COUNT = 3;
+	int INTERNAL_FAULT_FEATURE_COUNT = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 3;
 
 	/**
 	 * The number of operations of the '<em>Internal Fault</em>' class.
@@ -851,7 +906,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int INTERNAL_FAULT_OPERATION_COUNT = 0;
+	int INTERNAL_FAULT_OPERATION_COUNT = TreePackage.DEPENDABILITY_THREAT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.InternalPropagationImpl <em>Internal Propagation</em>}' class.
@@ -1156,13 +1211,31 @@ public interface ThreatsPropagationPackage extends EPackage {
 	int ATTACK__WEIGHT = INTERNAL_PROPAGATION__WEIGHT;
 
 	/**
+	 * The feature id for the '<em><b>Is CCE</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK__IS_CCE = INTERNAL_PROPAGATION_FEATURE_COUNT + 0;
+
+	/**
+	 * The feature id for the '<em><b>Cc Events</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK__CC_EVENTS = INTERNAL_PROPAGATION_FEATURE_COUNT + 1;
+
+	/**
 	 * The feature id for the '<em><b>Kind</b></em>' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK__KIND = INTERNAL_PROPAGATION_FEATURE_COUNT + 0;
+	int ATTACK__KIND = INTERNAL_PROPAGATION_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Severity</b></em>' attribute.
@@ -1171,7 +1244,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK__SEVERITY = INTERNAL_PROPAGATION_FEATURE_COUNT + 1;
+	int ATTACK__SEVERITY = INTERNAL_PROPAGATION_FEATURE_COUNT + 3;
 
 	/**
 	 * The feature id for the '<em><b>Likelyhood</b></em>' attribute.
@@ -1180,7 +1253,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK__LIKELYHOOD = INTERNAL_PROPAGATION_FEATURE_COUNT + 2;
+	int ATTACK__LIKELYHOOD = INTERNAL_PROPAGATION_FEATURE_COUNT + 4;
 
 	/**
 	 * The feature id for the '<em><b>Vulnerability</b></em>' reference.
@@ -1189,7 +1262,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK__VULNERABILITY = INTERNAL_PROPAGATION_FEATURE_COUNT + 3;
+	int ATTACK__VULNERABILITY = INTERNAL_PROPAGATION_FEATURE_COUNT + 5;
 
 	/**
 	 * The feature id for the '<em><b>Thread</b></em>' attribute.
@@ -1198,7 +1271,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK__THREAD = INTERNAL_PROPAGATION_FEATURE_COUNT + 4;
+	int ATTACK__THREAD = INTERNAL_PROPAGATION_FEATURE_COUNT + 6;
 
 	/**
 	 * The feature id for the '<em><b>Base Message</b></em>' reference.
@@ -1207,7 +1280,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK__BASE_MESSAGE = INTERNAL_PROPAGATION_FEATURE_COUNT + 5;
+	int ATTACK__BASE_MESSAGE = INTERNAL_PROPAGATION_FEATURE_COUNT + 7;
 
 	/**
 	 * The feature id for the '<em><b>Capec Id</b></em>' attribute.
@@ -1216,7 +1289,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK__CAPEC_ID = INTERNAL_PROPAGATION_FEATURE_COUNT + 6;
+	int ATTACK__CAPEC_ID = INTERNAL_PROPAGATION_FEATURE_COUNT + 8;
 
 	/**
 	 * The feature id for the '<em><b>Attack Steps</b></em>' reference list.
@@ -1225,7 +1298,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK__ATTACK_STEPS = INTERNAL_PROPAGATION_FEATURE_COUNT + 7;
+	int ATTACK__ATTACK_STEPS = INTERNAL_PROPAGATION_FEATURE_COUNT + 9;
 
 	/**
 	 * The feature id for the '<em><b>Related Vulnerabilities</b></em>' reference list.
@@ -1234,7 +1307,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK__RELATED_VULNERABILITIES = INTERNAL_PROPAGATION_FEATURE_COUNT + 8;
+	int ATTACK__RELATED_VULNERABILITIES = INTERNAL_PROPAGATION_FEATURE_COUNT + 10;
 
 	/**
 	 * The feature id for the '<em><b>Realizes</b></em>' reference list.
@@ -1243,7 +1316,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK__REALIZES = INTERNAL_PROPAGATION_FEATURE_COUNT + 9;
+	int ATTACK__REALIZES = INTERNAL_PROPAGATION_FEATURE_COUNT + 11;
 
 	/**
 	 * The number of structural features of the '<em>Attack</em>' class.
@@ -1252,7 +1325,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK_FEATURE_COUNT = INTERNAL_PROPAGATION_FEATURE_COUNT + 10;
+	int ATTACK_FEATURE_COUNT = INTERNAL_PROPAGATION_FEATURE_COUNT + 12;
 
 	/**
 	 * The number of operations of the '<em>Attack</em>' class.
@@ -1272,6 +1345,24 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 */
 	int VULNERABILITY = 18;
+
+	/**
+	 * The feature id for the '<em><b>Is CCE</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int VULNERABILITY__IS_CCE = INTERNAL_FAULT__IS_CCE;
+
+	/**
+	 * The feature id for the '<em><b>Cc Events</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int VULNERABILITY__CC_EVENTS = INTERNAL_FAULT__CC_EVENTS;
 
 	/**
 	 * The feature id for the '<em><b>Occurrence</b></em>' attribute.
