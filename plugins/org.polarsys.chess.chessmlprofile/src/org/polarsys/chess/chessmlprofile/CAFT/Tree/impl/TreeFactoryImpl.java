@@ -59,6 +59,7 @@ public class TreeFactoryImpl extends EFactoryImpl implements TreeFactory {
 		switch (eClass.getClassifierID()) {
 			case TreePackage.CAUSE: return createCause();
 			case TreePackage.GATE: return createGate();
+			case TreePackage.PROB_DISTRIBUTION: return createProbDistribution();
 			default:
 				throw new IllegalArgumentException("The class '" + eClass.getName() + "' is not a valid classifier");
 		}
@@ -122,6 +123,17 @@ public class TreeFactoryImpl extends EFactoryImpl implements TreeFactory {
 	public Gate createGate() {
 		GateImpl gate = new GateImpl();
 		return gate;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public ProbDistribution createProbDistribution() {
+		ProbDistributionImpl probDistribution = new ProbDistributionImpl();
+		return probDistribution;
 	}
 
 	/**

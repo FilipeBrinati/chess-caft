@@ -918,6 +918,26 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 	 * @generated
 	 */
 	@Override
+	public EReference getFailure_FailureDistribution() {
+		return (EReference)failureEClass.getEStructuralFeatures().get(12);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EReference getFailure_RepairDistribution() {
+		return (EReference)failureEClass.getEStructuralFeatures().get(13);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public EClass getInternalFault() {
 		return internalFaultEClass;
 	}
@@ -1467,6 +1487,8 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		createEAttribute(failureEClass, FAILURE__MTTR);
 		createEAttribute(failureEClass, FAILURE__MTBF);
 		createEAttribute(failureEClass, FAILURE__ORIGIN);
+		createEReference(failureEClass, FAILURE__FAILURE_DISTRIBUTION);
+		createEReference(failureEClass, FAILURE__REPAIR_DISTRIBUTION);
 
 		internalFaultEClass = createEClass(INTERNAL_FAULT);
 		createEAttribute(internalFaultEClass, INTERNAL_FAULT__OCCURRENCE);
@@ -1629,6 +1651,8 @@ public class ThreatsPropagationPackageImpl extends EPackageImpl implements Threa
 		initEAttribute(getFailure_Mttr(), theTypesPackage.getReal(), "mttr", null, 0, 1, Failure.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEAttribute(getFailure_Mtbf(), theTypesPackage.getReal(), "mtbf", null, 0, 1, Failure.class, IS_TRANSIENT, IS_VOLATILE, !IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, IS_DERIVED, !IS_ORDERED);
 		initEAttribute(getFailure_Origin(), theTreePackage.getFailureOrigin(), "origin", null, 0, 1, Failure.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEReference(getFailure_FailureDistribution(), theTreePackage.getProbDistribution(), null, "failureDistribution", null, 0, 1, Failure.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEReference(getFailure_RepairDistribution(), theTreePackage.getProbDistribution(), null, "repairDistribution", null, 0, 1, Failure.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		initEClass(internalFaultEClass, InternalFault.class, "InternalFault", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getInternalFault_Occurrence(), theTypesPackage.getReal(), "occurrence", null, 0, 1, InternalFault.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);

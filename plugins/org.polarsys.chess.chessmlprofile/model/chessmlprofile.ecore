@@ -490,6 +490,10 @@
             changeable="false" volatile="true" transient="true" derived="true"/>
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="origin" ordered="false"
             eType="#//CAFT/Tree/FailureOrigin"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="failureDistribution"
+            ordered="false" eType="#//CAFT/Tree/ProbDistribution"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="repairDistribution"
+            ordered="false" eType="#//CAFT/Tree/ProbDistribution"/>
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="InternalFault" eSuperTypes="#//CAFT/Tree/DependabilityThreat">
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="occurrence" ordered="false"
@@ -1131,6 +1135,12 @@
             eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Integer"/>
         <eStructuralFeatures xsi:type="ecore:EReference" name="causes" ordered="false"
             upperBound="-1" eType="#//CAFT/Tree/Cause"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EClass" name="ProbDistribution" eSuperTypes="../../org.eclipse.papyrus.sysml16/resources/profile/SysML.profile.ecore#//blocks/DistributedProperty">
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="kind" ordered="false"
+            lowerBound="1" eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//String"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="parameters" ordered="false"
+            upperBound="-1" eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Real"/>
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EEnum" name="CauseType">
         <eLiterals name="INPUT_EVENT"/>

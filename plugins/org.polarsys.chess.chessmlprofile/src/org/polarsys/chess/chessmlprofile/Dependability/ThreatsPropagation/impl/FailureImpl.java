@@ -16,6 +16,7 @@ import org.eclipse.emf.ecore.util.EDataTypeUniqueEList;
 import org.eclipse.uml2.uml.Transition;
 
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureOrigin;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.ProbDistribution;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.DependabilityThreatImpl;
 import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure;
 import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage;
@@ -40,6 +41,8 @@ import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Threat
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.FailureImpl#getMttr <em>Mttr</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.FailureImpl#getMtbf <em>Mtbf</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.FailureImpl#getOrigin <em>Origin</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.FailureImpl#getFailureDistribution <em>Failure Distribution</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.FailureImpl#getRepairDistribution <em>Repair Distribution</em>}</li>
  * </ul>
  *
  * @generated
@@ -254,6 +257,26 @@ public class FailureImpl extends DependabilityThreatImpl implements Failure {
 	 * @ordered
 	 */
 	protected FailureOrigin origin = ORIGIN_EDEFAULT;
+
+	/**
+	 * The cached value of the '{@link #getFailureDistribution() <em>Failure Distribution</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getFailureDistribution()
+	 * @generated
+	 * @ordered
+	 */
+	protected ProbDistribution failureDistribution;
+
+	/**
+	 * The cached value of the '{@link #getRepairDistribution() <em>Repair Distribution</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getRepairDistribution()
+	 * @generated
+	 * @ordered
+	 */
+	protected ProbDistribution repairDistribution;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -552,6 +575,86 @@ public class FailureImpl extends DependabilityThreatImpl implements Failure {
 	 * @generated
 	 */
 	@Override
+	public ProbDistribution getFailureDistribution() {
+		if (failureDistribution != null && failureDistribution.eIsProxy()) {
+			InternalEObject oldFailureDistribution = (InternalEObject)failureDistribution;
+			failureDistribution = (ProbDistribution)eResolveProxy(oldFailureDistribution);
+			if (failureDistribution != oldFailureDistribution) {
+				if (eNotificationRequired())
+					eNotify(new ENotificationImpl(this, Notification.RESOLVE, ThreatsPropagationPackage.FAILURE__FAILURE_DISTRIBUTION, oldFailureDistribution, failureDistribution));
+			}
+		}
+		return failureDistribution;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public ProbDistribution basicGetFailureDistribution() {
+		return failureDistribution;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setFailureDistribution(ProbDistribution newFailureDistribution) {
+		ProbDistribution oldFailureDistribution = failureDistribution;
+		failureDistribution = newFailureDistribution;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, ThreatsPropagationPackage.FAILURE__FAILURE_DISTRIBUTION, oldFailureDistribution, failureDistribution));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public ProbDistribution getRepairDistribution() {
+		if (repairDistribution != null && repairDistribution.eIsProxy()) {
+			InternalEObject oldRepairDistribution = (InternalEObject)repairDistribution;
+			repairDistribution = (ProbDistribution)eResolveProxy(oldRepairDistribution);
+			if (repairDistribution != oldRepairDistribution) {
+				if (eNotificationRequired())
+					eNotify(new ENotificationImpl(this, Notification.RESOLVE, ThreatsPropagationPackage.FAILURE__REPAIR_DISTRIBUTION, oldRepairDistribution, repairDistribution));
+			}
+		}
+		return repairDistribution;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public ProbDistribution basicGetRepairDistribution() {
+		return repairDistribution;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setRepairDistribution(ProbDistribution newRepairDistribution) {
+		ProbDistribution oldRepairDistribution = repairDistribution;
+		repairDistribution = newRepairDistribution;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, ThreatsPropagationPackage.FAILURE__REPAIR_DISTRIBUTION, oldRepairDistribution, repairDistribution));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 			case ThreatsPropagationPackage.FAILURE__BASE_TRANSITION:
@@ -579,6 +682,12 @@ public class FailureImpl extends DependabilityThreatImpl implements Failure {
 				return getMtbf();
 			case ThreatsPropagationPackage.FAILURE__ORIGIN:
 				return getOrigin();
+			case ThreatsPropagationPackage.FAILURE__FAILURE_DISTRIBUTION:
+				if (resolve) return getFailureDistribution();
+				return basicGetFailureDistribution();
+			case ThreatsPropagationPackage.FAILURE__REPAIR_DISTRIBUTION:
+				if (resolve) return getRepairDistribution();
+				return basicGetRepairDistribution();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -626,6 +735,12 @@ public class FailureImpl extends DependabilityThreatImpl implements Failure {
 			case ThreatsPropagationPackage.FAILURE__ORIGIN:
 				setOrigin((FailureOrigin)newValue);
 				return;
+			case ThreatsPropagationPackage.FAILURE__FAILURE_DISTRIBUTION:
+				setFailureDistribution((ProbDistribution)newValue);
+				return;
+			case ThreatsPropagationPackage.FAILURE__REPAIR_DISTRIBUTION:
+				setRepairDistribution((ProbDistribution)newValue);
+				return;
 		}
 		super.eSet(featureID, newValue);
 	}
@@ -671,6 +786,12 @@ public class FailureImpl extends DependabilityThreatImpl implements Failure {
 			case ThreatsPropagationPackage.FAILURE__ORIGIN:
 				setOrigin(ORIGIN_EDEFAULT);
 				return;
+			case ThreatsPropagationPackage.FAILURE__FAILURE_DISTRIBUTION:
+				setFailureDistribution((ProbDistribution)null);
+				return;
+			case ThreatsPropagationPackage.FAILURE__REPAIR_DISTRIBUTION:
+				setRepairDistribution((ProbDistribution)null);
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -707,6 +828,10 @@ public class FailureImpl extends DependabilityThreatImpl implements Failure {
 				return getMtbf() != MTBF_EDEFAULT;
 			case ThreatsPropagationPackage.FAILURE__ORIGIN:
 				return origin != ORIGIN_EDEFAULT;
+			case ThreatsPropagationPackage.FAILURE__FAILURE_DISTRIBUTION:
+				return failureDistribution != null;
+			case ThreatsPropagationPackage.FAILURE__REPAIR_DISTRIBUTION:
+				return repairDistribution != null;
 		}
 		return super.eIsSet(featureID);
 	}

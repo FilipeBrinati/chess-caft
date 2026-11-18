@@ -417,9 +417,8 @@ See also FLABehavior and SimpleStochasticBehavior.")
 			!ordered attr types.Real mttr;                                          // CAFT [fase 1]
 			readonly volatile transient derived !ordered attr types.Real mtbf;      // CAFT [fase 1]: derivado; implementar getMtbf() = mttf + mttr (@generated NOT)
 			!ordered attr CAFT.Tree.FailureOrigin origin;
-			// CAFT [fase 2] (depende de CAFT.Tree.ProbDistribution):
-			// !ordered ref CAFT.Tree.ProbDistribution failureDistribution;
-			// !ordered ref CAFT.Tree.ProbDistribution repairDistribution;
+			!ordered ref CAFT.Tree.ProbDistribution failureDistribution;
+			!ordered ref CAFT.Tree.ProbDistribution repairDistribution;
 		}
 
 		class InternalFault extends CAFT.Tree.DependabilityThreat {
@@ -1001,6 +1000,11 @@ package CAFT {
 			!ordered attr GateType[1] gateType;
 			!ordered attr types.Integer k;
 			!ordered ref Cause[*] causes;
+		}
+
+		class ProbDistribution extends sysml.blocks.DistributedProperty {
+			!ordered attr types.String[1] kind;
+			!ordered attr types.Real[*] parameters;
 		}
 
 		enum CauseType {

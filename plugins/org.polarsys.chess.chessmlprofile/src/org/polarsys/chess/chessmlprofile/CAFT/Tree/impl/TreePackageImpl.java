@@ -29,6 +29,7 @@ import org.eclipse.papyrus.MARTE_Library.TimeLibrary.TimeLibraryPackage;
 
 import org.eclipse.papyrus.MARTE_Library.TimeTypesLibrary.TimeTypesLibraryPackage;
 
+import org.eclipse.papyrus.sysml16.blocks.BlocksPackage;
 import org.eclipse.papyrus.sysml16.sysml.SysMLPackage;
 
 import org.eclipse.uml2.types.TypesPackage;
@@ -52,6 +53,7 @@ import org.polarsys.chess.chessmlprofile.CAFT.Tree.Event;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureOrigin;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.Gate;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.GateType;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.ProbDistribution;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.TreeFactory;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.TreePackage;
 
@@ -169,6 +171,13 @@ public class TreePackageImpl extends EPackageImpl implements TreePackage {
 	 * @generated
 	 */
 	private EClass gateEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass probDistributionEClass = null;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -484,6 +493,36 @@ public class TreePackageImpl extends EPackageImpl implements TreePackage {
 	 * @generated
 	 */
 	@Override
+	public EClass getProbDistribution() {
+		return probDistributionEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getProbDistribution_Kind() {
+		return (EAttribute)probDistributionEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getProbDistribution_Parameters() {
+		return (EAttribute)probDistributionEClass.getEStructuralFeatures().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public EEnum getCauseType() {
 		return causeTypeEEnum;
 	}
@@ -553,6 +592,10 @@ public class TreePackageImpl extends EPackageImpl implements TreePackage {
 		createEAttribute(gateEClass, GATE__K);
 		createEReference(gateEClass, GATE__CAUSES);
 
+		probDistributionEClass = createEClass(PROB_DISTRIBUTION);
+		createEAttribute(probDistributionEClass, PROB_DISTRIBUTION__KIND);
+		createEAttribute(probDistributionEClass, PROB_DISTRIBUTION__PARAMETERS);
+
 		// Create enums
 		causeTypeEEnum = createEEnum(CAUSE_TYPE);
 		gateTypeEEnum = createEEnum(GATE_TYPE);
@@ -585,6 +628,7 @@ public class TreePackageImpl extends EPackageImpl implements TreePackage {
 		// Obtain other dependent packages
 		TypesPackage theTypesPackage = (TypesPackage)EPackage.Registry.INSTANCE.getEPackage(TypesPackage.eNS_URI);
 		UMLPackage theUMLPackage = (UMLPackage)EPackage.Registry.INSTANCE.getEPackage(UMLPackage.eNS_URI);
+		BlocksPackage theBlocksPackage = (BlocksPackage)EPackage.Registry.INSTANCE.getEPackage(BlocksPackage.eNS_URI);
 
 		// Create type parameters
 
@@ -593,6 +637,7 @@ public class TreePackageImpl extends EPackageImpl implements TreePackage {
 		// Add supertypes to classes
 		dependabilityThreatEClass.getESuperTypes().add(this.getEvent());
 		gateEClass.getESuperTypes().add(this.getCause());
+		probDistributionEClass.getESuperTypes().add(theBlocksPackage.getDistributedProperty());
 
 		// Initialize classes, features, and operations; add parameters
 		initEClass(eventEClass, Event.class, "Event", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
@@ -610,6 +655,10 @@ public class TreePackageImpl extends EPackageImpl implements TreePackage {
 		initEAttribute(getGate_GateType(), this.getGateType(), "gateType", null, 1, 1, Gate.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEAttribute(getGate_K(), theTypesPackage.getInteger(), "k", null, 0, 1, Gate.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEReference(getGate_Causes(), this.getCause(), null, "causes", null, 0, -1, Gate.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+
+		initEClass(probDistributionEClass, ProbDistribution.class, "ProbDistribution", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEAttribute(getProbDistribution_Kind(), theTypesPackage.getString(), "kind", null, 1, 1, ProbDistribution.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getProbDistribution_Parameters(), theTypesPackage.getReal(), "parameters", null, 0, -1, ProbDistribution.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		// Initialize enums and add enum literals
 		initEEnum(causeTypeEEnum, CauseType.class, "CauseType");

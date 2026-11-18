@@ -818,13 +818,31 @@ public interface ThreatsPropagationPackage extends EPackage {
 	int FAILURE__ORIGIN = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 11;
 
 	/**
+	 * The feature id for the '<em><b>Failure Distribution</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FAILURE__FAILURE_DISTRIBUTION = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 12;
+
+	/**
+	 * The feature id for the '<em><b>Repair Distribution</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FAILURE__REPAIR_DISTRIBUTION = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 13;
+
+	/**
 	 * The number of structural features of the '<em>Failure</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE_FEATURE_COUNT = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 12;
+	int FAILURE_FEATURE_COUNT = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 14;
 
 	/**
 	 * The number of operations of the '<em>Failure</em>' class.
@@ -2032,6 +2050,28 @@ public interface ThreatsPropagationPackage extends EPackage {
 	EAttribute getFailure_Origin();
 
 	/**
+	 * Returns the meta object for the reference '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getFailureDistribution <em>Failure Distribution</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference '<em>Failure Distribution</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getFailureDistribution()
+	 * @see #getFailure()
+	 * @generated
+	 */
+	EReference getFailure_FailureDistribution();
+
+	/**
+	 * Returns the meta object for the reference '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getRepairDistribution <em>Repair Distribution</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference '<em>Repair Distribution</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getRepairDistribution()
+	 * @see #getFailure()
+	 * @generated
+	 */
+	EReference getFailure_RepairDistribution();
+
+	/**
 	 * Returns the meta object for class '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.InternalFault <em>Internal Fault</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2944,6 +2984,22 @@ public interface ThreatsPropagationPackage extends EPackage {
 		 * @generated
 		 */
 		EAttribute FAILURE__ORIGIN = eINSTANCE.getFailure_Origin();
+
+		/**
+		 * The meta object literal for the '<em><b>Failure Distribution</b></em>' reference feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference FAILURE__FAILURE_DISTRIBUTION = eINSTANCE.getFailure_FailureDistribution();
+
+		/**
+		 * The meta object literal for the '<em><b>Repair Distribution</b></em>' reference feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference FAILURE__REPAIR_DISTRIBUTION = eINSTANCE.getFailure_RepairDistribution();
 
 		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.InternalFaultImpl <em>Internal Fault</em>}' class.

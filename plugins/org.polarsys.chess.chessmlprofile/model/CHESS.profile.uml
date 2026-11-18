@@ -6036,6 +6036,14 @@ See also FLABehavior and SimpleStochasticBehavior.</body>
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT0f9d52873157487ba3f44e24cb978ebf" value="1"/>
           </ownedAttribute>
           <generalization xmi:id="_CAFTb7d5a37725e84135833348fe57c8a938" general="_CAFT4a29b10b362f475b9c2d159fc9893eda"/>
+          <ownedAttribute xmi:id="_CAFT71f0765ae655449cb0d208b9df2cf504" name="failureDistribution" type="_CAFT97f676db19504a228809bd4c7f496b22">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFT1f9a057a80044660b4241acf40c617e8"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFTeca831329a004350998805b71b741b02" value="1"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="_CAFTa3ab2af80dda4a56893c2a4a4f43efc4" name="repairDistribution" type="_CAFT97f676db19504a228809bd4c7f496b22">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFTaf3823aadeb048e2b34380aeade24d8a"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFTaf323417d89c480abbdcb12c909cf7fa" value="1"/>
+          </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:type="uml:Stereotype" xmi:id="_SHHqQM2PEeSrt5YehnIlig" name="DepEvent" isAbstract="true">
           <ownedAttribute xmi:type="uml:Property" xmi:id="_2cXNMHJPEeWA88Dv12-yjw" name="port">
@@ -9578,6 +9586,19 @@ In case of base Comment, its usage is the same of the CHRTSpecification.</body>
           <ownedLiteral xmi:id="_CAFT4881c130a83e4b6196fc6b78b637cc4b" name="INPUT"/>
           <ownedLiteral xmi:id="_CAFT5ec5d79ed6ef47168dd2fe1f57269d22" name="OUTPUT"/>
           <ownedLiteral xmi:id="_CAFT85c525181bd04284925c039ad673e397" name="INTERNAL"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Stereotype" xmi:id="_CAFT97f676db19504a228809bd4c7f496b22" name="ProbDistribution">
+          <generalization xmi:id="_CAFTbd08c7573d9d4902973e91c40564fbd5">
+            <general xmi:type="uml:Stereotype" href="pathmap://SysML16_PROFILES/SysML.profile.uml#SysML.package_packagedElement_Blocks.stereotype_packagedElement_DistributedProperty"/>
+          </generalization>
+          <ownedAttribute xmi:id="_CAFT56bd135a0e374d2bbbf0aa9da11c007d" name="kind">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="_CAFTc9e59880b11f479fa72157941c58f62a" name="parameters">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFTe73a1b761b9c4d8590ce191ff0b36bdd"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFTcc9b42ef5b6d4e72bf24c2bd15dd2615" value="*"/>
+          </ownedAttribute>
         </packagedElement>
       </packagedElement>
     </packagedElement>

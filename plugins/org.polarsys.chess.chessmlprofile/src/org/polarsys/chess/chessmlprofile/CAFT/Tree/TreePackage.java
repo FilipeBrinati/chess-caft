@@ -7,6 +7,7 @@ import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EEnum;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
+import org.eclipse.papyrus.sysml16.blocks.BlocksPackage;
 
 /**
  * <!-- begin-user-doc -->
@@ -287,6 +288,61 @@ public interface TreePackage extends EPackage {
 	int GATE_OPERATION_COUNT = CAUSE_OPERATION_COUNT + 0;
 
 	/**
+	 * The meta object id for the '{@link org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.ProbDistributionImpl <em>Prob Distribution</em>}' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.ProbDistributionImpl
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.TreePackageImpl#getProbDistribution()
+	 * @generated
+	 */
+	int PROB_DISTRIBUTION = 4;
+
+	/**
+	 * The feature id for the '<em><b>Base Property</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PROB_DISTRIBUTION__BASE_PROPERTY = BlocksPackage.DISTRIBUTED_PROPERTY__BASE_PROPERTY;
+
+	/**
+	 * The feature id for the '<em><b>Kind</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PROB_DISTRIBUTION__KIND = BlocksPackage.DISTRIBUTED_PROPERTY_FEATURE_COUNT + 0;
+
+	/**
+	 * The feature id for the '<em><b>Parameters</b></em>' attribute list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PROB_DISTRIBUTION__PARAMETERS = BlocksPackage.DISTRIBUTED_PROPERTY_FEATURE_COUNT + 1;
+
+	/**
+	 * The number of structural features of the '<em>Prob Distribution</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PROB_DISTRIBUTION_FEATURE_COUNT = BlocksPackage.DISTRIBUTED_PROPERTY_FEATURE_COUNT + 2;
+
+	/**
+	 * The number of operations of the '<em>Prob Distribution</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PROB_DISTRIBUTION_OPERATION_COUNT = BlocksPackage.DISTRIBUTED_PROPERTY_OPERATION_COUNT + 0;
+
+	/**
 	 * The meta object id for the '{@link org.polarsys.chess.chessmlprofile.CAFT.Tree.CauseType <em>Cause Type</em>}' enum.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -294,7 +350,7 @@ public interface TreePackage extends EPackage {
 	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.TreePackageImpl#getCauseType()
 	 * @generated
 	 */
-	int CAUSE_TYPE = 4;
+	int CAUSE_TYPE = 5;
 
 	/**
 	 * The meta object id for the '{@link org.polarsys.chess.chessmlprofile.CAFT.Tree.GateType <em>Gate Type</em>}' enum.
@@ -304,7 +360,7 @@ public interface TreePackage extends EPackage {
 	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.TreePackageImpl#getGateType()
 	 * @generated
 	 */
-	int GATE_TYPE = 5;
+	int GATE_TYPE = 6;
 
 	/**
 	 * The meta object id for the '{@link org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureOrigin <em>Failure Origin</em>}' enum.
@@ -314,7 +370,7 @@ public interface TreePackage extends EPackage {
 	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.TreePackageImpl#getFailureOrigin()
 	 * @generated
 	 */
-	int FAILURE_ORIGIN = 6;
+	int FAILURE_ORIGIN = 7;
 
 
 	/**
@@ -444,6 +500,38 @@ public interface TreePackage extends EPackage {
 	 * @generated
 	 */
 	EReference getGate_Causes();
+
+	/**
+	 * Returns the meta object for class '{@link org.polarsys.chess.chessmlprofile.CAFT.Tree.ProbDistribution <em>Prob Distribution</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for class '<em>Prob Distribution</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.ProbDistribution
+	 * @generated
+	 */
+	EClass getProbDistribution();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.CAFT.Tree.ProbDistribution#getKind <em>Kind</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Kind</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.ProbDistribution#getKind()
+	 * @see #getProbDistribution()
+	 * @generated
+	 */
+	EAttribute getProbDistribution_Kind();
+
+	/**
+	 * Returns the meta object for the attribute list '{@link org.polarsys.chess.chessmlprofile.CAFT.Tree.ProbDistribution#getParameters <em>Parameters</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute list '<em>Parameters</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.ProbDistribution#getParameters()
+	 * @see #getProbDistribution()
+	 * @generated
+	 */
+	EAttribute getProbDistribution_Parameters();
 
 	/**
 	 * Returns the meta object for enum '{@link org.polarsys.chess.chessmlprofile.CAFT.Tree.CauseType <em>Cause Type</em>}'.
@@ -601,6 +689,32 @@ public interface TreePackage extends EPackage {
 		 * @generated
 		 */
 		EReference GATE__CAUSES = eINSTANCE.getGate_Causes();
+
+		/**
+		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.ProbDistributionImpl <em>Prob Distribution</em>}' class.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.ProbDistributionImpl
+		 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.TreePackageImpl#getProbDistribution()
+		 * @generated
+		 */
+		EClass PROB_DISTRIBUTION = eINSTANCE.getProbDistribution();
+
+		/**
+		 * The meta object literal for the '<em><b>Kind</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute PROB_DISTRIBUTION__KIND = eINSTANCE.getProbDistribution_Kind();
+
+		/**
+		 * The meta object literal for the '<em><b>Parameters</b></em>' attribute list feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute PROB_DISTRIBUTION__PARAMETERS = eINSTANCE.getProbDistribution_Parameters();
 
 		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.CAFT.Tree.CauseType <em>Cause Type</em>}' enum.

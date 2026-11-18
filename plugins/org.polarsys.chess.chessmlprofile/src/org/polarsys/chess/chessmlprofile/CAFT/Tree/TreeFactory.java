@@ -40,6 +40,15 @@ public interface TreeFactory extends EFactory {
 	Gate createGate();
 
 	/**
+	 * Returns a new object of class '<em>Prob Distribution</em>'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return a new object of class '<em>Prob Distribution</em>'.
+	 * @generated
+	 */
+	ProbDistribution createProbDistribution();
+
+	/**
 	 * Returns the package supported by this factory.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->

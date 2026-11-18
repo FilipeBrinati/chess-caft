@@ -6,6 +6,7 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.uml2.uml.Transition;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.DependabilityThreat;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureOrigin;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.ProbDistribution;
 
 /**
  * <!-- begin-user-doc -->
@@ -28,6 +29,8 @@ import org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureOrigin;
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getMttr <em>Mttr</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getMtbf <em>Mtbf</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getOrigin <em>Origin</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getFailureDistribution <em>Failure Distribution</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getRepairDistribution <em>Repair Distribution</em>}</li>
  * </ul>
  *
  * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage#getFailure()
@@ -328,5 +331,57 @@ public interface Failure extends DependabilityThreat {
 	 * @generated
 	 */
 	void setOrigin(FailureOrigin value);
+
+	/**
+	 * Returns the value of the '<em><b>Failure Distribution</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <p>
+	 * If the meaning of the '<em>Failure Distribution</em>' reference isn't clear,
+	 * there really should be more of a description here...
+	 * </p>
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Failure Distribution</em>' reference.
+	 * @see #setFailureDistribution(ProbDistribution)
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage#getFailure_FailureDistribution()
+	 * @model ordered="false"
+	 * @generated
+	 */
+	ProbDistribution getFailureDistribution();
+
+	/**
+	 * Sets the value of the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getFailureDistribution <em>Failure Distribution</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Failure Distribution</em>' reference.
+	 * @see #getFailureDistribution()
+	 * @generated
+	 */
+	void setFailureDistribution(ProbDistribution value);
+
+	/**
+	 * Returns the value of the '<em><b>Repair Distribution</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <p>
+	 * If the meaning of the '<em>Repair Distribution</em>' reference isn't clear,
+	 * there really should be more of a description here...
+	 * </p>
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Repair Distribution</em>' reference.
+	 * @see #setRepairDistribution(ProbDistribution)
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage#getFailure_RepairDistribution()
+	 * @model ordered="false"
+	 * @generated
+	 */
+	ProbDistribution getRepairDistribution();
+
+	/**
+	 * Sets the value of the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getRepairDistribution <em>Repair Distribution</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Repair Distribution</em>' reference.
+	 * @see #getRepairDistribution()
+	 * @generated
+	 */
+	void setRepairDistribution(ProbDistribution value);
 
 } // Failure
