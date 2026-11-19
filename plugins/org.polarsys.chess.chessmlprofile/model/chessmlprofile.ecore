@@ -324,6 +324,8 @@
             lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Property"/>
         <eStructuralFeatures xsi:type="ecore:EReference" name="base_Connector" ordered="false"
             lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Connector"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="caftModels" ordered="false"
+            upperBound="-1" eType="#//CAFT/Components/CAFTComponent"/>
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="Propagation">
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="prob" ordered="false"
@@ -1250,6 +1252,28 @@
         <eLiterals name="ATTACK_POTENTIAL"/>
         <eLiterals name="CVSS" value="1"/>
         <eLiterals name="ATTACK_VECTOR" value="2"/>
+      </eClassifiers>
+    </eSubpackages>
+    <eSubpackages name="Components" nsURI="http://CHESS/CAFT/Components" nsPrefix="Components">
+      <eClassifiers xsi:type="ecore:EClass" name="CAFTComponent" eSuperTypes="#//ComponentModel/ComponentImplementation">
+        <eStructuralFeatures xsi:type="ecore:EReference" name="hazard" ordered="false"
+            eType="#//Dependability/DependableComponent/FailureMode"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="requiredSafetyLevel"
+            ordered="false" eType="#//CAFT/Levels/ASIL" containment="true"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="requiredSecurityLevel"
+            ordered="false" eType="#//CAFT/Levels/CAL" containment="true"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EClass" name="CAFTPort" eSuperTypes="../../org.eclipse.papyrus.marte.static.profile/resources/MARTE.ecore#//MARTE_DesignModel/GCM/FlowPort #//CAFT/Tree/Event">
+        <eStructuralFeatures xsi:type="ecore:EReference" name="mappedPort" ordered="false"
+            eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Port"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EClass" name="Item">
+        <eStructuralFeatures xsi:type="ecore:EReference" name="base_Component" ordered="false"
+            lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Component"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="components" ordered="false"
+            upperBound="-1" eType="#//CAFT/Components/CAFTComponent"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="assets" ordered="false"
+            upperBound="-1" eType="#//CAFT/Security/Asset"/>
       </eClassifiers>
     </eSubpackages>
     <eSubpackages name="Levels" nsURI="http://CHESS/CAFT/Levels" nsPrefix="Levels">

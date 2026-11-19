@@ -4295,6 +4295,10 @@ See also FLABehavior and SimpleStochasticBehavior.</body>
           <ownedAttribute xmi:type="uml:Property" xmi:id="_aZRWwDbDEeW314N4GP8y1Q" name="base_Connector" association="_aZR90DbDEeW314N4GP8y1Q">
             <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Connector"/>
           </ownedAttribute>
+          <ownedAttribute xmi:id="_CAFTa2958b24839047c28352475c9d7f7b09" name="caftModels" type="_CAFT1721042e2072433d898e218fee27b743">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFT361fb3750dd442f29751f2c66f937c39"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFTbe360fb9f79b403dbad2178b8ecc0a04" value="*"/>
+          </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:type="uml:Extension" xmi:id="_ZJyE0DbDEeW314N4GP8y1Q" name="E_ErrorModelBehavior_Class1" memberEnd="_ZJyE0TbDEeW314N4GP8y1Q _ZJxdwDbDEeW314N4GP8y1Q">
           <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_ZJyE0TbDEeW314N4GP8y1Q" name="extension_ErrorModelBehavior" type="_H5GnMDbDEeW314N4GP8y1Q" aggregation="composite" association="_ZJyE0DbDEeW314N4GP8y1Q"/>
@@ -9755,6 +9759,53 @@ In case of base Comment, its usage is the same of the CHRTSpecification.</body>
           <ownedLiteral xmi:id="_CAFT7eee908e3d8842b29bd7d34238f3b670" name="ATTACK_POTENTIAL"/>
           <ownedLiteral xmi:id="_CAFT89fb8ca4ae1547978a78d72faedc4e7f" name="CVSS"/>
           <ownedLiteral xmi:id="_CAFT0fc4679570c04ccdbad4d033b0b00f6e" name="ATTACK_VECTOR"/>
+        </packagedElement>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Profile" xmi:id="_CAFT3a9b4e7a4b4048dbb048f76350228e32" name="Components" URI="http://CHESS/CAFT/Components">
+        <elementImport xmi:id="_CAFT38de0e7708304044962fef27ee68ce71" alias="Component">
+          <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Component"/>
+        </elementImport>
+        <packagedElement xmi:type="uml:Stereotype" xmi:id="_CAFT1721042e2072433d898e218fee27b743" name="CAFTComponent">
+          <generalization xmi:id="_CAFT1938229483be415e8d9902cf345dc50f" general="_CuRAcDRKEeChqekVLFmSjQ"/>
+          <ownedAttribute xmi:id="_CAFT602d874a1b3f4d349ac587fc48f65186" name="hazard" type="_VJH8IM1iEeSrt5YehnIlig">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFTef015f01cdc348bc89ea72d3e421c789"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT0ca07948862e40bb95a00c2c307beb8e" value="1"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="_CAFTa48b58335a034ad193a1ba3a425b75be" name="requiredSafetyLevel" type="_CAFT23f8ecdc54dd41329896252ed0b28f7e" aggregation="composite">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFTd8c25676c63a433fadf0eaa6d2ed13f4"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT30bb0db8565e4dec8d12500ed56cedd3" value="1"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="_CAFTa0e34ab260414cdc9e7543f100893030" name="requiredSecurityLevel" type="_CAFTbd3e90c34ebb495ab09684f86a23fba0" aggregation="composite">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFT61b5cbd797874e5f86a550b9a56ae884"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT1cfb4e4561634f4283feb130e48b0006" value="1"/>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Stereotype" xmi:id="_CAFT92cb10dcba2e48e68a4f35658c3d2760" name="CAFTPort">
+          <generalization xmi:id="_CAFTf1909c577d68487c85f5d8ea9cd5585e">
+            <general xmi:type="uml:Stereotype" href="pathmap://Papyrus_PROFILES/MARTE.profile.uml#_xKMLYBHYEdyWC5IKDhzksw"/>
+          </generalization>
+          <generalization xmi:id="_CAFTfb88d64e87ea4da497adad258f6897a8" general="_CAFT9b17fdfca0b74abf816f8d89b8d55076"/>
+          <ownedAttribute xmi:id="_CAFT18a3bf5482ef4747a878a8f31863ba56" name="mappedPort">
+            <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Port"/>
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFTbe6ab5ca54b141bb8925eb5069e4d443"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT9616621ba9bc43ed928d409f2419dcba" value="1"/>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Stereotype" xmi:id="_CAFT409189ca11244a649f639bb7087dcdd5" name="Item">
+          <ownedAttribute xmi:id="_CAFTa09101b981974c3cb5581c2fa862359a" name="base_Component" association="_CAFTe388850e79454e5eab3c8cd722b30a40">
+            <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Component"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="_CAFTc24ef3f329164b4e8ef43597a78e87ff" name="components" type="_CAFT1721042e2072433d898e218fee27b743">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFT77f0073d3b254f738bf15e483e48b67e"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT72c4bdd963374b64b84e5a945fa092ba" value="*"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="_CAFT818dc7dfe753408e9451fc232e391d8a" name="assets" type="_CAFTde0eef4ccfb44a239669db122249254d">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFT4851c127b2ca49cbb830e721e41b441a"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT93c31ce68a3945e0a73eab93465b4e8e" value="*"/>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Extension" xmi:id="_CAFTe388850e79454e5eab3c8cd722b30a40" name="E_Item_Component1" memberEnd="_CAFTe435d18c07374c78b0ba61151fdff72d _CAFTa09101b981974c3cb5581c2fa862359a">
+          <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_CAFTe435d18c07374c78b0ba61151fdff72d" name="extension_Item" type="_CAFT409189ca11244a649f639bb7087dcdd5" aggregation="composite" association="_CAFTe388850e79454e5eab3c8cd722b30a40"/>
         </packagedElement>
       </packagedElement>
     </packagedElement>

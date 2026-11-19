@@ -246,6 +246,14 @@
    <extension point="org.eclipse.emf.ecore.generated_package">
       <!-- @generated CHESS -->
       <package
+            uri="http://CHESS/CAFT/Components"
+            class="org.polarsys.chess.chessmlprofile.CAFT.Components.ComponentsPackage"
+            genModel="model/CHESS.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated CHESS -->
+      <package
             uri="http://CHESS/CAFT/Levels"
             class="org.polarsys.chess.chessmlprofile.CAFT.Levels.LevelsPackage"
             genModel="model/CHESS.genmodel"/>
@@ -312,6 +320,13 @@
       <profile
             location="pathmap://CHESSML_PROFILE/CHESS.profile.uml#_CAFT169937572a6649c189ef5996d3b8851f"
             uri="http://CHESS/CAFT/Security">
+      </profile>
+   </extension>
+   <extension
+         point="org.eclipse.uml2.uml.generated_package">
+      <profile
+            location="pathmap://CHESSML_PROFILE/CHESS.profile.uml#_CAFT3a9b4e7a4b4048dbb048f76350228e32"
+            uri="http://CHESS/CAFT/Components">
       </profile>
    </extension>
 </plugin>

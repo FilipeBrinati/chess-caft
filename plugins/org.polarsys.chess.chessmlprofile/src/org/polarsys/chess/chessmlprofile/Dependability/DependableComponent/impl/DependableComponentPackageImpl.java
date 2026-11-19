@@ -37,8 +37,14 @@ import org.eclipse.uml2.uml.UMLPackage;
 import org.eclipse.uml2.uml.profile.standard.StandardPackage;
 import org.polarsys.chess.chessmlprofile.AsyncCommunication.AsyncCommunication.AsyncCommunicationPackage;
 import org.polarsys.chess.chessmlprofile.AsyncCommunication.AsyncCommunication.impl.AsyncCommunicationPackageImpl;
+import org.polarsys.chess.chessmlprofile.CAFT.Components.ComponentsPackage;
+import org.polarsys.chess.chessmlprofile.CAFT.Components.impl.ComponentsPackageImpl;
 import org.polarsys.chess.chessmlprofile.CAFT.Levels.LevelsPackage;
 import org.polarsys.chess.chessmlprofile.CAFT.Levels.impl.LevelsPackageImpl;
+import org.polarsys.chess.chessmlprofile.CAFT.Security.SecurityPackage;
+import org.polarsys.chess.chessmlprofile.CAFT.Security.impl.SecurityPackageImpl;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.TreePackage;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.TreePackageImpl;
 import org.polarsys.chess.chessmlprofile.ComponentModel.ComponentModelPackage;
 
 import org.polarsys.chess.chessmlprofile.ComponentModel.impl.ComponentModelPackageImpl;
@@ -303,6 +309,12 @@ public class DependableComponentPackageImpl extends EPackageImpl implements Depe
 		AsyncCommunicationPackageImpl theAsyncCommunicationPackage = (AsyncCommunicationPackageImpl)(registeredPackage instanceof AsyncCommunicationPackageImpl ? registeredPackage : AsyncCommunicationPackage.eINSTANCE);
 		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(StateMachinesPackage.eNS_URI);
 		StateMachinesPackageImpl theStateMachinesPackage = (StateMachinesPackageImpl)(registeredPackage instanceof StateMachinesPackageImpl ? registeredPackage : StateMachinesPackage.eINSTANCE);
+		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(TreePackage.eNS_URI);
+		TreePackageImpl theTreePackage = (TreePackageImpl)(registeredPackage instanceof TreePackageImpl ? registeredPackage : TreePackage.eINSTANCE);
+		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(SecurityPackage.eNS_URI);
+		SecurityPackageImpl theSecurityPackage = (SecurityPackageImpl)(registeredPackage instanceof SecurityPackageImpl ? registeredPackage : SecurityPackage.eINSTANCE);
+		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(ComponentsPackage.eNS_URI);
+		ComponentsPackageImpl theComponentsPackage = (ComponentsPackageImpl)(registeredPackage instanceof ComponentsPackageImpl ? registeredPackage : ComponentsPackage.eINSTANCE);
 		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(LevelsPackage.eNS_URI);
 		LevelsPackageImpl theLevelsPackage = (LevelsPackageImpl)(registeredPackage instanceof LevelsPackageImpl ? registeredPackage : LevelsPackage.eINSTANCE);
 
@@ -328,6 +340,9 @@ public class DependableComponentPackageImpl extends EPackageImpl implements Depe
 		theSafetyPackage.createPackageContents();
 		theAsyncCommunicationPackage.createPackageContents();
 		theStateMachinesPackage.createPackageContents();
+		theTreePackage.createPackageContents();
+		theSecurityPackage.createPackageContents();
+		theComponentsPackage.createPackageContents();
 		theLevelsPackage.createPackageContents();
 
 		// Initialize created meta-data
@@ -352,6 +367,9 @@ public class DependableComponentPackageImpl extends EPackageImpl implements Depe
 		theSafetyPackage.initializePackageContents();
 		theAsyncCommunicationPackage.initializePackageContents();
 		theStateMachinesPackage.initializePackageContents();
+		theTreePackage.initializePackageContents();
+		theSecurityPackage.initializePackageContents();
+		theComponentsPackage.initializePackageContents();
 		theLevelsPackage.initializePackageContents();
 
 		// Mark meta-data to indicate it can't be changed
@@ -520,6 +538,16 @@ public class DependableComponentPackageImpl extends EPackageImpl implements Depe
 	@Override
 	public EReference getErrorModelBehavior_Base_Connector() {
 		return (EReference)errorModelBehaviorEClass.getEStructuralFeatures().get(4);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EReference getErrorModelBehavior_CaftModels() {
+		return (EReference)errorModelBehaviorEClass.getEStructuralFeatures().get(5);
 	}
 
 	/**
@@ -859,6 +887,7 @@ public class DependableComponentPackageImpl extends EPackageImpl implements Depe
 		createEReference(errorModelBehaviorEClass, ERROR_MODEL_BEHAVIOR__BASE_INSTANCE_SPECIFICATION);
 		createEReference(errorModelBehaviorEClass, ERROR_MODEL_BEHAVIOR__BASE_PROPERTY);
 		createEReference(errorModelBehaviorEClass, ERROR_MODEL_BEHAVIOR__BASE_CONNECTOR);
+		createEReference(errorModelBehaviorEClass, ERROR_MODEL_BEHAVIOR__CAFT_MODELS);
 
 		propagationEClass = createEClass(PROPAGATION);
 		createEAttribute(propagationEClass, PROPAGATION__PROB);
@@ -922,6 +951,7 @@ public class DependableComponentPackageImpl extends EPackageImpl implements Depe
 		UMLPackage theUMLPackage = (UMLPackage)EPackage.Registry.INSTANCE.getEPackage(UMLPackage.eNS_URI);
 		FailurePropagationPackage theFailurePropagationPackage = (FailurePropagationPackage)EPackage.Registry.INSTANCE.getEPackage(FailurePropagationPackage.eNS_URI);
 		ThreatsPropagationPackage theThreatsPropagationPackage = (ThreatsPropagationPackage)EPackage.Registry.INSTANCE.getEPackage(ThreatsPropagationPackage.eNS_URI);
+		ComponentsPackage theComponentsPackage = (ComponentsPackage)EPackage.Registry.INSTANCE.getEPackage(ComponentsPackage.eNS_URI);
 		TypesPackage theTypesPackage = (TypesPackage)EPackage.Registry.INSTANCE.getEPackage(TypesPackage.eNS_URI);
 		MARTE_PrimitivesTypesPackage theMARTE_PrimitivesTypesPackage = (MARTE_PrimitivesTypesPackage)EPackage.Registry.INSTANCE.getEPackage(MARTE_PrimitivesTypesPackage.eNS_URI);
 		GQAMPackage theGQAMPackage = (GQAMPackage)EPackage.Registry.INSTANCE.getEPackage(GQAMPackage.eNS_URI);
@@ -953,6 +983,7 @@ public class DependableComponentPackageImpl extends EPackageImpl implements Depe
 		initEReference(getErrorModelBehavior_Base_InstanceSpecification(), theUMLPackage.getInstanceSpecification(), null, "base_InstanceSpecification", null, 1, 1, ErrorModelBehavior.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEReference(getErrorModelBehavior_Base_Property(), theUMLPackage.getProperty(), null, "base_Property", null, 1, 1, ErrorModelBehavior.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEReference(getErrorModelBehavior_Base_Connector(), theUMLPackage.getConnector(), null, "base_Connector", null, 1, 1, ErrorModelBehavior.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEReference(getErrorModelBehavior_CaftModels(), theComponentsPackage.getCAFTComponent(), null, "caftModels", null, 0, -1, ErrorModelBehavior.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		initEClass(propagationEClass, Propagation.class, "Propagation", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getPropagation_Prob(), theTypesPackage.getReal(), "prob", null, 1, 1, Propagation.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);

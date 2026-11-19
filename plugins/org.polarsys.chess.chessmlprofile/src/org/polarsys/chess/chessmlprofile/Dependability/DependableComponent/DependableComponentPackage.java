@@ -241,13 +241,22 @@ public interface DependableComponentPackage extends EPackage {
 	int ERROR_MODEL_BEHAVIOR__BASE_CONNECTOR = 4;
 
 	/**
+	 * The feature id for the '<em><b>Caft Models</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ERROR_MODEL_BEHAVIOR__CAFT_MODELS = 5;
+
+	/**
 	 * The number of structural features of the '<em>Error Model Behavior</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ERROR_MODEL_BEHAVIOR_FEATURE_COUNT = 5;
+	int ERROR_MODEL_BEHAVIOR_FEATURE_COUNT = 6;
 
 	/**
 	 * The number of operations of the '<em>Error Model Behavior</em>' class.
@@ -755,6 +764,17 @@ public interface DependableComponentPackage extends EPackage {
 	EReference getErrorModelBehavior_Base_Connector();
 
 	/**
+	 * Returns the meta object for the reference list '{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.ErrorModelBehavior#getCaftModels <em>Caft Models</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference list '<em>Caft Models</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.ErrorModelBehavior#getCaftModels()
+	 * @see #getErrorModelBehavior()
+	 * @generated
+	 */
+	EReference getErrorModelBehavior_CaftModels();
+
+	/**
 	 * Returns the meta object for class '{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.Propagation <em>Propagation</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1222,6 +1242,14 @@ public interface DependableComponentPackage extends EPackage {
 		 * @generated
 		 */
 		EReference ERROR_MODEL_BEHAVIOR__BASE_CONNECTOR = eINSTANCE.getErrorModelBehavior_Base_Connector();
+
+		/**
+		 * The meta object literal for the '<em><b>Caft Models</b></em>' reference list feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference ERROR_MODEL_BEHAVIOR__CAFT_MODELS = eINSTANCE.getErrorModelBehavior_CaftModels();
 
 		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.impl.PropagationImpl <em>Propagation</em>}' class.

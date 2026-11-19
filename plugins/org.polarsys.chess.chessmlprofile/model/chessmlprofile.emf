@@ -294,8 +294,7 @@ See also FLABehavior and SimpleStochasticBehavior.")
 			!ordered ref uml.InstanceSpecification[1] base_InstanceSpecification;
 			!ordered ref uml.Property[1] base_Property;
 			!ordered ref uml.Connector[1] base_Connector;
-			// CAFT [fase 2] (depende de CAFT.Components.CAFTComponent):
-			// !ordered ref CAFT.Components.CAFTComponent[*] caftModels;
+			!ordered ref CAFT.Components.CAFTComponent[*] caftModels;
 		}
 
 		class Propagation {
@@ -1096,6 +1095,26 @@ package CAFT {
 			ATTACK_POTENTIAL = 0;
 			CVSS = 1;
 			ATTACK_VECTOR = 2;
+		}
+
+	}
+
+	@namespace(uri="http://CHESS/CAFT/Components", prefix="Components")
+	package Components {
+		class CAFTComponent extends ComponentModel.ComponentImplementation {
+			!ordered ref Dependability.DependableComponent.FailureMode hazard;
+			!ordered val CAFT.Levels.ASIL requiredSafetyLevel;
+			!ordered val CAFT.Levels.CAL requiredSecurityLevel;
+		}
+
+		class CAFTPort extends MARTE.MARTE_DesignModel.GCM.FlowPort, CAFT.Tree.Event {
+			!ordered ref uml.Port mappedPort;
+		}
+
+		class Item {
+			!ordered ref uml.Component[1] base_Component;
+			!ordered ref CAFTComponent[*] components;
+			!ordered ref CAFT.Security.Asset[*] assets;
 		}
 
 	}
