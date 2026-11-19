@@ -33,6 +33,12 @@ import org.eclipse.uml2.uml.UMLPackage;
 
 import org.eclipse.uml2.uml.profile.standard.StandardPackage;
 
+import org.polarsys.chess.chessmlprofile.Core.CHESSViews.CHESSViewsPackage;
+import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.DependableComponentPackage;
+import org.polarsys.chess.chessmlprofile.Dependability.FailurePropagation.FailurePropagationDataTypes.FailurePropagationDataTypesPackage;
+import org.polarsys.chess.chessmlprofile.Dependability.FailurePropagation.FailurePropagationPackage;
+import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage;
+import org.polarsys.chess.chessmlprofile.ParameterizedArchitecture.ParameterizedArchitecturePackage;
 import org.polarsys.chess.contracts.profile.chesscontract.CHESSContractFactory;
 import org.polarsys.chess.contracts.profile.chesscontract.CHESSContractPackage;
 import org.polarsys.chess.contracts.profile.chesscontract.CHESSRequirement;
@@ -205,6 +211,12 @@ public class CHESSContractPackageImpl extends EPackageImpl implements CHESSContr
 		SysMLPackage.eINSTANCE.eClass();
 		TypesPackage.eINSTANCE.eClass();
 		UMLPackage.eINSTANCE.eClass();
+		CHESSViewsPackage.eINSTANCE.eClass();
+		DependableComponentPackage.eINSTANCE.eClass();
+		FailurePropagationPackage.eINSTANCE.eClass();
+		ThreatsPropagationPackage.eINSTANCE.eClass();
+		ParameterizedArchitecturePackage.eINSTANCE.eClass();
+		FailurePropagationDataTypesPackage.eINSTANCE.eClass();
 
 		// Obtain or create and register interdependencies
 		Object registeredPackage = EPackage.Registry.INSTANCE.getEPackage(DataTypesPackage.eNS_URI);
@@ -264,6 +276,16 @@ public class CHESSContractPackageImpl extends EPackageImpl implements CHESSContr
 	@Override
 	public EReference getComponentInstance_Base_InstanceSpecification() {
 		return (EReference)componentInstanceEClass.getEStructuralFeatures().get(2);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EReference getComponentInstance_PrefRV() {
+		return (EReference)componentInstanceEClass.getEStructuralFeatures().get(3);
 	}
 
 	/**
@@ -729,6 +751,7 @@ public class CHESSContractPackageImpl extends EPackageImpl implements CHESSContr
 		createEReference(componentInstanceEClass, COMPONENT_INSTANCE__BASE_PROPERTY);
 		createEReference(componentInstanceEClass, COMPONENT_INSTANCE__WEAK_GUARANTEES);
 		createEReference(componentInstanceEClass, COMPONENT_INSTANCE__BASE_INSTANCE_SPECIFICATION);
+		createEReference(componentInstanceEClass, COMPONENT_INSTANCE__PREF_RV);
 
 		contractPropertyEClass = createEClass(CONTRACT_PROPERTY);
 		createEReference(contractPropertyEClass, CONTRACT_PROPERTY__REFINED_BY);
@@ -811,6 +834,7 @@ public class CHESSContractPackageImpl extends EPackageImpl implements CHESSContr
 		// Obtain other dependent packages
 		DataTypesPackage theDataTypesPackage = (DataTypesPackage)EPackage.Registry.INSTANCE.getEPackage(DataTypesPackage.eNS_URI);
 		UMLPackage theUMLPackage = (UMLPackage)EPackage.Registry.INSTANCE.getEPackage(UMLPackage.eNS_URI);
+		CHESSViewsPackage theCHESSViewsPackage = (CHESSViewsPackage)EPackage.Registry.INSTANCE.getEPackage(CHESSViewsPackage.eNS_URI);
 		TypesPackage theTypesPackage = (TypesPackage)EPackage.Registry.INSTANCE.getEPackage(TypesPackage.eNS_URI);
 		RequirementsPackage theRequirementsPackage = (RequirementsPackage)EPackage.Registry.INSTANCE.getEPackage(RequirementsPackage.eNS_URI);
 		GQAMPackage theGQAMPackage = (GQAMPackage)EPackage.Registry.INSTANCE.getEPackage(GQAMPackage.eNS_URI);
@@ -835,6 +859,7 @@ public class CHESSContractPackageImpl extends EPackageImpl implements CHESSContr
 		initEReference(getComponentInstance_Base_Property(), theUMLPackage.getProperty(), null, "base_Property", null, 1, 1, ComponentInstance.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEReference(getComponentInstance_WeakGuarantees(), this.getContractProperty(), null, "WeakGuarantees", null, 0, -1, ComponentInstance.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEReference(getComponentInstance_Base_InstanceSpecification(), theUMLPackage.getInstanceSpecification(), null, "base_InstanceSpecification", null, 1, 1, ComponentInstance.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEReference(getComponentInstance_PrefRV(), theCHESSViewsPackage.getCAFTRealizationView(), null, "prefRV", null, 0, 1, ComponentInstance.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		initEClass(contractPropertyEClass, ContractProperty.class, "ContractProperty", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getContractProperty_RefinedBy(), this.getContractRefinement(), null, "RefinedBy", null, 0, -1, ContractProperty.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);

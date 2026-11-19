@@ -63,6 +63,7 @@ public class CHESSViewsFactoryImpl extends EFactoryImpl implements CHESSViewsFac
 			case CHESSViewsPackage.REQUIREMENT_VIEW: return createRequirementView();
 			case CHESSViewsPackage.COMPONENT_VIEW: return createComponentView();
 			case CHESSViewsPackage.DEPENDABILITY_ANALYSIS_VIEW: return createDependabilityAnalysisView();
+			case CHESSViewsPackage.CAFT_REALIZATION_VIEW: return createCAFTRealizationView();
 			case CHESSViewsPackage.SYSTEM_VIEW: return createSystemView();
 			case CHESSViewsPackage.PSM_VIEW: return createPSMView();
 			case CHESSViewsPackage.ANALYSIS_VIEW: return createAnalysisView();
@@ -146,6 +147,17 @@ public class CHESSViewsFactoryImpl extends EFactoryImpl implements CHESSViewsFac
 	public DependabilityAnalysisView createDependabilityAnalysisView() {
 		DependabilityAnalysisViewImpl dependabilityAnalysisView = new DependabilityAnalysisViewImpl();
 		return dependabilityAnalysisView;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public CAFTRealizationView createCAFTRealizationView() {
+		CAFTRealizationViewImpl caftRealizationView = new CAFTRealizationViewImpl();
+		return caftRealizationView;
 	}
 
 	/**

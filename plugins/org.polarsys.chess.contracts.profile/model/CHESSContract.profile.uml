@@ -1172,6 +1172,11 @@ Instance and instanceSpec attribute are mutually exclusive</body>
       <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_HvPIIaA1EeKdpNE52fDl9w" name="extension_ContractRefinement" type="_EXS78KA1EeKdpNE52fDl9w" aggregation="composite" association="_HvPIIKA1EeKdpNE52fDl9w"/>
     </packagedElement>
     <packagedElement xmi:type="uml:Stereotype" xmi:id="_8cdYoEI5EeSWCts2w9ZXDw" name="ComponentInstance">
+      <ownedAttribute xmi:id="_CAFTa249930ae5bd43a7a585b4105f14a9a0" name="prefRV">
+        <type xmi:type="uml:Stereotype" href="pathmap://CHESSML_PROFILE/CHESS.profile.uml#_LLfYwN-lEfGitdeFsP4Gtw"/>
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFT7b738fb057ee4d3d9a47499ae13859be"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT6678c70a821d49ff8f6f39bb6e9242a2" value="1"/>
+      </ownedAttribute>
       <ownedAttribute xmi:type="uml:Property" xmi:id="_-t3akEI5EeSWCts2w9ZXDw" name="base_Property" association="_-t4osEI5EeSWCts2w9ZXDw">
         <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Property"/>
       </ownedAttribute>

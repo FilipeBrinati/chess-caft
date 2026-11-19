@@ -19,6 +19,7 @@ import org.eclipse.emf.ecore.util.EObjectResolvingEList;
 import org.eclipse.uml2.uml.InstanceSpecification;
 import org.eclipse.uml2.uml.Property;
 
+import org.polarsys.chess.chessmlprofile.Core.CHESSViews.CAFTRealizationView;
 import org.polarsys.chess.contracts.profile.chesscontract.CHESSContractPackage;
 import org.polarsys.chess.contracts.profile.chesscontract.ComponentInstance;
 import org.polarsys.chess.contracts.profile.chesscontract.ContractProperty;
@@ -34,6 +35,7 @@ import org.polarsys.chess.contracts.profile.chesscontract.ContractProperty;
  *   <li>{@link org.polarsys.chess.contracts.profile.chesscontract.impl.ComponentInstanceImpl#getBase_Property <em>Base Property</em>}</li>
  *   <li>{@link org.polarsys.chess.contracts.profile.chesscontract.impl.ComponentInstanceImpl#getWeakGuarantees <em>Weak Guarantees</em>}</li>
  *   <li>{@link org.polarsys.chess.contracts.profile.chesscontract.impl.ComponentInstanceImpl#getBase_InstanceSpecification <em>Base Instance Specification</em>}</li>
+ *   <li>{@link org.polarsys.chess.contracts.profile.chesscontract.impl.ComponentInstanceImpl#getPrefRV <em>Pref RV</em>}</li>
  * </ul>
  *
  * @generated
@@ -68,6 +70,16 @@ public class ComponentInstanceImpl extends MinimalEObjectImpl.Container implemen
 	 * @ordered
 	 */
 	protected InstanceSpecification base_InstanceSpecification;
+
+	/**
+	 * The cached value of the '{@link #getPrefRV() <em>Pref RV</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getPrefRV()
+	 * @generated
+	 * @ordered
+	 */
+	protected CAFTRealizationView prefRV;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -187,6 +199,46 @@ public class ComponentInstanceImpl extends MinimalEObjectImpl.Container implemen
 	 * @generated
 	 */
 	@Override
+	public CAFTRealizationView getPrefRV() {
+		if (prefRV != null && prefRV.eIsProxy()) {
+			InternalEObject oldPrefRV = (InternalEObject)prefRV;
+			prefRV = (CAFTRealizationView)eResolveProxy(oldPrefRV);
+			if (prefRV != oldPrefRV) {
+				if (eNotificationRequired())
+					eNotify(new ENotificationImpl(this, Notification.RESOLVE, CHESSContractPackage.COMPONENT_INSTANCE__PREF_RV, oldPrefRV, prefRV));
+			}
+		}
+		return prefRV;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public CAFTRealizationView basicGetPrefRV() {
+		return prefRV;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setPrefRV(CAFTRealizationView newPrefRV) {
+		CAFTRealizationView oldPrefRV = prefRV;
+		prefRV = newPrefRV;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, CHESSContractPackage.COMPONENT_INSTANCE__PREF_RV, oldPrefRV, prefRV));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 			case CHESSContractPackage.COMPONENT_INSTANCE__BASE_PROPERTY:
@@ -197,6 +249,9 @@ public class ComponentInstanceImpl extends MinimalEObjectImpl.Container implemen
 			case CHESSContractPackage.COMPONENT_INSTANCE__BASE_INSTANCE_SPECIFICATION:
 				if (resolve) return getBase_InstanceSpecification();
 				return basicGetBase_InstanceSpecification();
+			case CHESSContractPackage.COMPONENT_INSTANCE__PREF_RV:
+				if (resolve) return getPrefRV();
+				return basicGetPrefRV();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -220,6 +275,9 @@ public class ComponentInstanceImpl extends MinimalEObjectImpl.Container implemen
 			case CHESSContractPackage.COMPONENT_INSTANCE__BASE_INSTANCE_SPECIFICATION:
 				setBase_InstanceSpecification((InstanceSpecification)newValue);
 				return;
+			case CHESSContractPackage.COMPONENT_INSTANCE__PREF_RV:
+				setPrefRV((CAFTRealizationView)newValue);
+				return;
 		}
 		super.eSet(featureID, newValue);
 	}
@@ -241,6 +299,9 @@ public class ComponentInstanceImpl extends MinimalEObjectImpl.Container implemen
 			case CHESSContractPackage.COMPONENT_INSTANCE__BASE_INSTANCE_SPECIFICATION:
 				setBase_InstanceSpecification((InstanceSpecification)null);
 				return;
+			case CHESSContractPackage.COMPONENT_INSTANCE__PREF_RV:
+				setPrefRV((CAFTRealizationView)null);
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -259,6 +320,8 @@ public class ComponentInstanceImpl extends MinimalEObjectImpl.Container implemen
 				return weakGuarantees != null && !weakGuarantees.isEmpty();
 			case CHESSContractPackage.COMPONENT_INSTANCE__BASE_INSTANCE_SPECIFICATION:
 				return base_InstanceSpecification != null;
+			case CHESSContractPackage.COMPONENT_INSTANCE__PREF_RV:
+				return prefRV != null;
 		}
 		return super.eIsSet(featureID);
 	}

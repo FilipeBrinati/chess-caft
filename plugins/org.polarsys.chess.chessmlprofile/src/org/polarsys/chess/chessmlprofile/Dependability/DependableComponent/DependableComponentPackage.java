@@ -241,13 +241,22 @@ public interface DependableComponentPackage extends EPackage {
 	int ERROR_MODEL_BEHAVIOR__BASE_CONNECTOR = 4;
 
 	/**
+	 * The feature id for the '<em><b>Caft Models</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ERROR_MODEL_BEHAVIOR__CAFT_MODELS = 5;
+
+	/**
 	 * The number of structural features of the '<em>Error Model Behavior</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ERROR_MODEL_BEHAVIOR_FEATURE_COUNT = 5;
+	int ERROR_MODEL_BEHAVIOR_FEATURE_COUNT = 6;
 
 	/**
 	 * The number of operations of the '<em>Error Model Behavior</em>' class.
@@ -505,13 +514,31 @@ public interface DependableComponentPackage extends EPackage {
 	int FAILURE_MODE__LIKELIHOOD = 5;
 
 	/**
+	 * The feature id for the '<em><b>Risk Parameters</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FAILURE_MODE__RISK_PARAMETERS = 6;
+
+	/**
+	 * The feature id for the '<em><b>Safety Assurance Level</b></em>' containment reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FAILURE_MODE__SAFETY_ASSURANCE_LEVEL = 7;
+
+	/**
 	 * The number of structural features of the '<em>Failure Mode</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE_MODE_FEATURE_COUNT = 6;
+	int FAILURE_MODE_FEATURE_COUNT = 8;
 
 	/**
 	 * The number of operations of the '<em>Failure Mode</em>' class.
@@ -735,6 +762,17 @@ public interface DependableComponentPackage extends EPackage {
 	 * @generated
 	 */
 	EReference getErrorModelBehavior_Base_Connector();
+
+	/**
+	 * Returns the meta object for the reference list '{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.ErrorModelBehavior#getCaftModels <em>Caft Models</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference list '<em>Caft Models</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.ErrorModelBehavior#getCaftModels()
+	 * @see #getErrorModelBehavior()
+	 * @generated
+	 */
+	EReference getErrorModelBehavior_CaftModels();
 
 	/**
 	 * Returns the meta object for class '{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.Propagation <em>Propagation</em>}'.
@@ -987,6 +1025,28 @@ public interface DependableComponentPackage extends EPackage {
 	EAttribute getFailureMode_Likelihood();
 
 	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.FailureMode#getRiskParameters <em>Risk Parameters</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Risk Parameters</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.FailureMode#getRiskParameters()
+	 * @see #getFailureMode()
+	 * @generated
+	 */
+	EAttribute getFailureMode_RiskParameters();
+
+	/**
+	 * Returns the meta object for the containment reference '{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.FailureMode#getSafetyAssuranceLevel <em>Safety Assurance Level</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the containment reference '<em>Safety Assurance Level</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.FailureMode#getSafetyAssuranceLevel()
+	 * @see #getFailureMode()
+	 * @generated
+	 */
+	EReference getFailureMode_SafetyAssuranceLevel();
+
+	/**
 	 * Returns the meta object for enum '{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.AttackType <em>Attack Type</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1184,6 +1244,14 @@ public interface DependableComponentPackage extends EPackage {
 		EReference ERROR_MODEL_BEHAVIOR__BASE_CONNECTOR = eINSTANCE.getErrorModelBehavior_Base_Connector();
 
 		/**
+		 * The meta object literal for the '<em><b>Caft Models</b></em>' reference list feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference ERROR_MODEL_BEHAVIOR__CAFT_MODELS = eINSTANCE.getErrorModelBehavior_CaftModels();
+
+		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.impl.PropagationImpl <em>Propagation</em>}' class.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
@@ -1372,6 +1440,22 @@ public interface DependableComponentPackage extends EPackage {
 		 * @generated
 		 */
 		EAttribute FAILURE_MODE__LIKELIHOOD = eINSTANCE.getFailureMode_Likelihood();
+
+		/**
+		 * The meta object literal for the '<em><b>Risk Parameters</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute FAILURE_MODE__RISK_PARAMETERS = eINSTANCE.getFailureMode_RiskParameters();
+
+		/**
+		 * The meta object literal for the '<em><b>Safety Assurance Level</b></em>' containment reference feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference FAILURE_MODE__SAFETY_ASSURANCE_LEVEL = eINSTANCE.getFailureMode_SafetyAssuranceLevel();
 
 		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.AttackType <em>Attack Type</em>}' enum.

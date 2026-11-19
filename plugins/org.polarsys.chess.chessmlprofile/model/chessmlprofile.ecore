@@ -51,7 +51,7 @@
           lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Slot"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="Dummy">
-      <eOperations name="dummyOperation" ordered="false" lowerBound="1"/>
+      <eOperations name="dummyOperation" ordered="false"/>
     </eClassifiers>
     <eSubpackages name="CHESSViews" nsURI="http://CHESS/Core/Views" nsPrefix="CHESSViews">
       <eClassifiers xsi:type="ecore:EClass" name="ExtraFunctionalView">
@@ -87,6 +87,14 @@
         <eStructuralFeatures xsi:type="ecore:EReference" name="base_Package" ordered="false"
             lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Package"/>
       </eClassifiers>
+      <eClassifiers xsi:type="ecore:EClass" name="CAFTRealizationView" eSuperTypes="#//Core/CHESSViews/DependabilityAnalysisView">
+        <eStructuralFeatures xsi:type="ecore:EReference" name="hazard" ordered="false"
+            lowerBound="1" eType="#//Dependability/DependableComponent/FailureMode"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="exposedInstances" ordered="false"
+            upperBound="-1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Property"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="exposedEvents" ordered="false"
+            upperBound="-1" eType="#//CAFT/Tree/Event"/>
+      </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="SystemView">
         <eStructuralFeatures xsi:type="ecore:EReference" name="base_Package" ordered="false"
             lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Package"/>
@@ -110,7 +118,7 @@
         nsPrefix="FailurePropagation">
       <eClassifiers xsi:type="ecore:EClass" name="FPTCSpecification">
         <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
-          <details key="documentation" value="this allows to work with FPTC at instance level by using composite diagrams. It allows to decorate ports of the parts.&#xD;&#xA;attribute 'failure' is deprecated, use 'failureModes'"/>
+          <details key="documentation" value="this allows to work with FPTC at instance level by using composite diagrams. It allows to decorate ports of the parts.&#xA;attribute 'failure' is deprecated, use 'failureModes'"/>
         </eAnnotations>
         <eStructuralFeatures xsi:type="ecore:EReference" name="base_Comment" ordered="false"
             lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Comment"/>
@@ -134,7 +142,7 @@
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="FPTC" eSuperTypes="#//Dependability/DependableComponent/DependableComponent">
         <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
-          <details key="documentation" value="deprecated, use FLABehavior instead&#xD;&#xA;"/>
+          <details key="documentation" value="deprecated, use FLABehavior instead&#xA;"/>
         </eAnnotations>
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="fptc" ordered="false"
             lowerBound="1" eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//String"/>
@@ -304,7 +312,7 @@
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="ErrorModelBehavior">
         <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
-          <details key="documentation" value="This stereotype is used to attach a user defined error model to an architectural element. It replaces the DependableComponent.&#xD;&#xA;See also FLABehavior and SimpleStochasticBehavior."/>
+          <details key="documentation" value="This stereotype is used to attach a user defined error model to an architectural element. It replaces the DependableComponent.&#xA;See also FLABehavior and SimpleStochasticBehavior."/>
         </eAnnotations>
         <eStructuralFeatures xsi:type="ecore:EReference" name="errorModel" ordered="false"
             upperBound="-1" eType="#//Dependability/ThreatsPropagation/ErrorModel"/>
@@ -316,6 +324,8 @@
             lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Property"/>
         <eStructuralFeatures xsi:type="ecore:EReference" name="base_Connector" ordered="false"
             lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Connector"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="caftModels" ordered="false"
+            upperBound="-1" eType="#//CAFT/Components/CAFTComponent"/>
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="Propagation">
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="prob" ordered="false"
@@ -380,6 +390,10 @@
             <details key="originalName" value="likelihood "/>
           </eAnnotations>
         </eStructuralFeatures>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="riskParameters" ordered="false"
+            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//String"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="safetyAssuranceLevel"
+            ordered="false" eType="#//CAFT/Levels/ASIL" containment="true"/>
       </eClassifiers>
     </eSubpackages>
     <eSubpackages name="ThreatsPropagation" nsURI="http://CHESS/Dependability/ThreatsPropagation"
@@ -404,7 +418,14 @@
         <eStructuralFeatures xsi:type="ecore:EReference" name="base_State" ordered="false"
             lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//State"/>
       </eClassifiers>
-      <eClassifiers xsi:type="ecore:EClass" name="ErrorState" eSuperTypes="#//Dependability/ThreatsPropagation/ThreatState"/>
+      <eClassifiers xsi:type="ecore:EClass" name="ErrorState" eSuperTypes="#//Dependability/ThreatsPropagation/ThreatState #//CAFT/Tree/DependabilityThreat">
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="latent" ordered="false"
+            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Boolean"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="detected" ordered="false"
+            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Boolean"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="byzantine" ordered="false"
+            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Boolean"/>
+      </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="StuckAt">
         <eStructuralFeatures xsi:type="ecore:EReference" name="property" ordered="false"
             lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Property"/>
@@ -445,7 +466,7 @@
             eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Real"/>
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="NormalOutput" eSuperTypes="#//Dependability/ThreatsPropagation/DepEvent"/>
-      <eClassifiers xsi:type="ecore:EClass" name="Failure">
+      <eClassifiers xsi:type="ecore:EClass" name="Failure" eSuperTypes="#//CAFT/Tree/DependabilityThreat">
         <eStructuralFeatures xsi:type="ecore:EReference" name="base_Transition" ordered="false"
             lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Transition"/>
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="mode" ordered="false"
@@ -454,8 +475,29 @@
             eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Real"/>
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="weight" ordered="false"
             eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Real"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="failureCause" ordered="false"
+            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//String"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="failureClass" ordered="false"
+            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//String"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="failureRate" ordered="false"
+            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Real"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="diagnosticCoverage"
+            ordered="false" eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Real"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="mttf" ordered="false"
+            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Real"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="mttr" ordered="false"
+            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Real"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="mtbf" ordered="false"
+            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Real"
+            changeable="false" volatile="true" transient="true" derived="true"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="origin" ordered="false"
+            eType="#//CAFT/Tree/FailureOrigin"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="failureDistribution"
+            ordered="false" eType="#//CAFT/Tree/ProbDistribution"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="repairDistribution"
+            ordered="false" eType="#//CAFT/Tree/ProbDistribution"/>
       </eClassifiers>
-      <eClassifiers xsi:type="ecore:EClass" name="InternalFault">
+      <eClassifiers xsi:type="ecore:EClass" name="InternalFault" eSuperTypes="#//CAFT/Tree/DependabilityThreat">
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="occurrence" ordered="false"
             eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Real"/>
         <eStructuralFeatures xsi:type="ecore:EReference" name="base_Transition" ordered="false"
@@ -509,7 +551,7 @@
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="weight" ordered="false"
             eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Real"/>
       </eClassifiers>
-      <eClassifiers xsi:type="ecore:EClass" name="Attack" eSuperTypes="#//Dependability/ThreatsPropagation/InternalPropagation">
+      <eClassifiers xsi:type="ecore:EClass" name="Attack" eSuperTypes="#//Dependability/ThreatsPropagation/InternalPropagation #//CAFT/Tree/DependabilityThreat">
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="kind" ordered="false"
             lowerBound="1" eType="#//Dependability/DependableComponent/AttackType"/>
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="severity" ordered="false"
@@ -522,12 +564,30 @@
             lowerBound="1" eType="#//Dependability/DependableComponent/ThreatType"/>
         <eStructuralFeatures xsi:type="ecore:EReference" name="base_Message" ordered="false"
             lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Message"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="capecId" ordered="false"
+            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//String"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="attackSteps" ordered="false"
+            upperBound="-1" eType="#//Dependability/ThreatsPropagation/Attack"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="relatedVulnerabilities"
+            ordered="false" upperBound="-1" eType="#//Dependability/ThreatsPropagation/Vulnerability"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="realizes" ordered="false"
+            upperBound="-1" eType="#//Dependability/ThreatsPropagation/AttackScenario"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="relatedWeaknesses"
+            ordered="false" upperBound="-1" eType="#//CAFT/Security/Weakness"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="feasibilityMethod"
+            ordered="false" eType="#//CAFT/Security/FeasibilityMethod"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="feasibilityRating"
+            ordered="false" eType="#//CAFT/Security/FeasibilityRating"/>
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="Vulnerability" eSuperTypes="#//Dependability/ThreatsPropagation/InternalFault">
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="kind" ordered="false"
             lowerBound="1" eType="#//Dependability/DependableComponent/VulnerabilityType"/>
         <eStructuralFeatures xsi:type="ecore:EReference" name="base_Port" ordered="false"
             lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Port"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="cveId" ordered="false"
+            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//String"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="weaknessEnumeration"
+            ordered="false" upperBound="-1" eType="#//CAFT/Security/Weakness"/>
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="AttackScenario">
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="frequency" ordered="false"
@@ -536,6 +596,18 @@
             lowerBound="1" eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Real"/>
         <eStructuralFeatures xsi:type="ecore:EReference" name="base_Interaction" ordered="false"
             lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Interaction"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="riskValue" ordered="false"
+            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Integer"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="threatCategory" ordered="false"
+            eType="#//CAFT/Security/Stride"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="violatedProperty" ordered="false"
+            eType="#//CAFT/Security/CybersecurityProperty"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="impactCategory" ordered="false"
+            eType="#//CAFT/Security/ImpactCategory"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="impactRating" ordered="false"
+            eType="#//CAFT/Security/ImpactRating"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="feasibilityRating"
+            ordered="false" eType="#//CAFT/Security/FeasibilityRating"/>
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="ErrorModel">
         <eStructuralFeatures xsi:type="ecore:EReference" name="base_StateMachine"
@@ -604,7 +676,7 @@
           <eStructuralFeatures xsi:type="ecore:EAttribute" name="initialTransient"
               ordered="false" lowerBound="1" eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//String"/>
           <eStructuralFeatures xsi:type="ecore:EAttribute" name="batchSize" ordered="false"
-              lowerBound="1" eType="ecore:EDataType ../../org.eclipse.emf.ecore/model/Ecore.ecore#//EString"/>
+              lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
         </eClassifiers>
         <eClassifiers xsi:type="ecore:EClass" name="Availability" eSuperTypes="#//Dependability/StateBased/StateBasedDataTypes/DependabilityMeasure">
           <eStructuralFeatures xsi:type="ecore:EReference" name="evaluation" ordered="false"
@@ -837,7 +909,7 @@
         nsPrefix="RTComponentModel">
       <eClassifiers xsi:type="ecore:EClass" name="CHRtSpecification">
         <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
-          <details key="documentation" value="The following attributes are deprecated:&#xD;&#xA;-respT&#xD;&#xA;-blockT&#xD;&#xA;operationReqForSporadicOcc: the list of operations that need to be invoked to allow the sporadic occurrence of the &quot;context&quot; operation.&#xD;&#xA;&#xD;&#xA;Constraints:&#xD;&#xA;Only for sporadic occurrence kind.&#xD;&#xA;The operations in the list must be owned by the Component which owns the 'context' operation.&#xD;&#xA;If the list is not empty the &quot;context&quot; operation must have private visibility and it cannot be invoked directly by other operations.&#xD;&#xA;If the list is empty the &quot;context&quot; operation must be invoked directly by other operations.&#xD;&#xA;&#xD;&#xA;CHRtSpecification extends MARTE RtSpecification"/>
+          <details key="documentation" value="The following attributes are deprecated:&#xA;-respT&#xA;-blockT&#xA;operationReqForSporadicOcc: the list of operations that need to be invoked to allow the sporadic occurrence of the &quot;context&quot; operation.&#xA;&#xA;Constraints:&#xA;Only for sporadic occurrence kind.&#xA;The operations in the list must be owned by the Component which owns the 'context' operation.&#xA;If the list is not empty the &quot;context&quot; operation must have private visibility and it cannot be invoked directly by other operations.&#xA;If the list is empty the &quot;context&quot; operation must be invoked directly by other operations.&#xA;&#xA;CHRtSpecification extends MARTE RtSpecification"/>
         </eAnnotations>
         <eStructuralFeatures xsi:type="ecore:EReference" name="partWithPort" ordered="false"
             unique="false" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Property"/>
@@ -876,7 +948,7 @@
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="CHRtPortSlot">
         <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
-          <details key="documentation" value="To be renamed with CHRtFeature, as extension of the MARTE RtFeature&#xD;&#xA;"/>
+          <details key="documentation" value="To be renamed with CHRtFeature, as extension of the MARTE RtFeature&#xA;"/>
         </eAnnotations>
         <eStructuralFeatures xsi:type="ecore:EReference" name="base_Slot" ordered="false"
             lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Slot"/>
@@ -1015,7 +1087,7 @@
   <eSubpackages name="Safety" nsURI="http://CHESS/Safety" nsPrefix="Safety">
     <eClassifiers xsi:type="ecore:EClass" name="CriticalityInterfaceSpecification">
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
-        <details key="documentation" value="Allows for a given provided port of a component instance to constrains the criticality level that a given component isntance must have in order to be able to access the port.&#xD;&#xA;In case of base Constraint, the constrained element must refer a provided port+ instance or a slot, the latter as instance of a provided port.&#xD;&#xA;In case of base Comment, its usage is the same of the CHRTSpecification."/>
+        <details key="documentation" value="Allows for a given provided port of a component instance to constrains the criticality level that a given component isntance must have in order to be able to access the port.&#xA;In case of base Constraint, the constrained element must refer a provided port+ instance or a slot, the latter as instance of a provided port.&#xA;In case of base Comment, its usage is the same of the CHRTSpecification."/>
       </eAnnotations>
       <eStructuralFeatures xsi:type="ecore:EReference" name="base_Constraint" ordered="false"
           lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Constraint"/>
@@ -1056,5 +1128,177 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="base_Transition" ordered="false"
           eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Transition"/>
     </eClassifiers>
+  </eSubpackages>
+  <eSubpackages name="CAFT" nsURI="http://CHESS/CAFT" nsPrefix="CAFT">
+    <eSubpackages name="Tree" nsURI="http://CHESS/CAFT/Tree" nsPrefix="Tree">
+      <eClassifiers xsi:type="ecore:EClass" name="Event" abstract="true">
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="isCCE" ordered="false"
+            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Boolean"
+            defaultValueLiteral="false"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="ccEvents" ordered="false"
+            upperBound="-1" eType="#//CAFT/Tree/Event"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EClass" name="DependabilityThreat" abstract="true"
+          eSuperTypes="#//CAFT/Tree/Event"/>
+      <eClassifiers xsi:type="ecore:EClass" name="Cause">
+        <eStructuralFeatures xsi:type="ecore:EReference" name="base_Class" ordered="false"
+            lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Class"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" ordered="false"
+            lowerBound="1" eType="#//CAFT/Tree/CauseType"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="event" ordered="false"
+            lowerBound="1" eType="#//CAFT/Tree/Event"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EClass" name="Gate" eSuperTypes="#//CAFT/Tree/Cause">
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="gateType" ordered="false"
+            lowerBound="1" eType="#//CAFT/Tree/GateType"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="k" ordered="false"
+            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Integer"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="causes" ordered="false"
+            upperBound="-1" eType="#//CAFT/Tree/Cause"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EClass" name="ProbDistribution" eSuperTypes="../../org.eclipse.papyrus.sysml16/resources/profile/SysML.profile.ecore#//blocks/DistributedProperty">
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="kind" ordered="false"
+            lowerBound="1" eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//String"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="parameters" ordered="false"
+            upperBound="-1" eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Real"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="CauseType">
+        <eLiterals name="INPUT_EVENT"/>
+        <eLiterals name="OUTPUT_EVENT" value="1"/>
+        <eLiterals name="BASIC_EVENT" value="2"/>
+        <eLiterals name="GATE" value="3"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="GateType">
+        <eLiterals name="AND"/>
+        <eLiterals name="OR" value="1"/>
+        <eLiterals name="XOR" value="2"/>
+        <eLiterals name="NOT" value="3"/>
+        <eLiterals name="VOTE" value="4"/>
+        <eLiterals name="PAND" value="5"/>
+        <eLiterals name="POR" value="6"/>
+        <eLiterals name="SAND" value="7"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="FailureOrigin">
+        <eLiterals name="INPUT"/>
+        <eLiterals name="OUTPUT" value="1"/>
+        <eLiterals name="INTERNAL" value="2"/>
+      </eClassifiers>
+    </eSubpackages>
+    <eSubpackages name="Security" nsURI="http://CHESS/CAFT/Security" nsPrefix="Security">
+      <eClassifiers xsi:type="ecore:EClass" name="CybersecurityEvent" eSuperTypes="#//CAFT/Tree/Event">
+        <eStructuralFeatures xsi:type="ecore:EReference" name="base_Class" ordered="false"
+            lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Class"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="threatScenario" ordered="false"
+            eType="#//Dependability/ThreatsPropagation/AttackScenario"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="damageScenario" ordered="false"
+            eType="#//CAFT/Security/DamageScenario"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EClass" name="Weakness" eSuperTypes="#//Dependability/ThreatsPropagation/InternalFault">
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="cweId" ordered="false"
+            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//String"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EClass" name="DamageScenario">
+        <eStructuralFeatures xsi:type="ecore:EReference" name="base_Class" ordered="false"
+            lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Class"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="safetyImpact" ordered="false"
+            eType="#//CAFT/Security/ImpactRating"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="financialImpact" ordered="false"
+            eType="#//CAFT/Security/ImpactRating"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="operationalImpact"
+            ordered="false" eType="#//CAFT/Security/ImpactRating"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="privacyImpact" ordered="false"
+            eType="#//CAFT/Security/ImpactRating"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EClass" name="Asset">
+        <eStructuralFeatures xsi:type="ecore:EReference" name="base_Component" ordered="false"
+            lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Component"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="base_Port" ordered="false"
+            lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Port"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="cybersecurityProperties"
+            ordered="false" upperBound="-1" eType="#//CAFT/Security/CybersecurityProperty"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="Stride">
+        <eLiterals name="SPOOFING"/>
+        <eLiterals name="TAMPERING" value="1"/>
+        <eLiterals name="REPUDIATION" value="2"/>
+        <eLiterals name="INFORMATION_DISCLOSURE" value="3"/>
+        <eLiterals name="DENIAL_OF_SERVICE" value="4"/>
+        <eLiterals name="ELEVATION_OF_PRIVILEGE" value="5"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="CybersecurityProperty">
+        <eLiterals name="CONFIDENTIALITY"/>
+        <eLiterals name="INTEGRITY" value="1"/>
+        <eLiterals name="AVAILABILITY" value="2"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="ImpactCategory">
+        <eLiterals name="SAFETY"/>
+        <eLiterals name="FINANCIAL" value="1"/>
+        <eLiterals name="OPERATIONAL" value="2"/>
+        <eLiterals name="PRIVACY" value="3"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="ImpactRating">
+        <eLiterals name="NEGLIGIBLE"/>
+        <eLiterals name="MODERATE" value="1"/>
+        <eLiterals name="MAJOR" value="2"/>
+        <eLiterals name="SEVERE" value="3"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="FeasibilityRating">
+        <eLiterals name="VERY_LOW"/>
+        <eLiterals name="LOW" value="1"/>
+        <eLiterals name="MEDIUM" value="2"/>
+        <eLiterals name="HIGH" value="3"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="FeasibilityMethod">
+        <eLiterals name="ATTACK_POTENTIAL"/>
+        <eLiterals name="CVSS" value="1"/>
+        <eLiterals name="ATTACK_VECTOR" value="2"/>
+      </eClassifiers>
+    </eSubpackages>
+    <eSubpackages name="Components" nsURI="http://CHESS/CAFT/Components" nsPrefix="Components">
+      <eClassifiers xsi:type="ecore:EClass" name="CAFTComponent" eSuperTypes="#//ComponentModel/ComponentImplementation">
+        <eStructuralFeatures xsi:type="ecore:EReference" name="hazard" ordered="false"
+            eType="#//Dependability/DependableComponent/FailureMode"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="requiredSafetyLevel"
+            ordered="false" eType="#//CAFT/Levels/ASIL" containment="true"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="requiredSecurityLevel"
+            ordered="false" eType="#//CAFT/Levels/CAL" containment="true"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EClass" name="CAFTPort" eSuperTypes="../../org.eclipse.papyrus.marte.static.profile/resources/MARTE.ecore#//MARTE_DesignModel/GCM/FlowPort #//CAFT/Tree/Event">
+        <eStructuralFeatures xsi:type="ecore:EReference" name="mappedPort" ordered="false"
+            eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Port"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EClass" name="Item">
+        <eStructuralFeatures xsi:type="ecore:EReference" name="base_Component" ordered="false"
+            lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Component"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="components" ordered="false"
+            upperBound="-1" eType="#//CAFT/Components/CAFTComponent"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="assets" ordered="false"
+            upperBound="-1" eType="#//CAFT/Security/Asset"/>
+      </eClassifiers>
+    </eSubpackages>
+    <eSubpackages name="Levels" nsURI="http://CHESS/CAFT/Levels" nsPrefix="Levels">
+      <eClassifiers xsi:type="ecore:EClass" name="AssuranceLevel" abstract="true"/>
+      <eClassifiers xsi:type="ecore:EClass" name="ASIL" eSuperTypes="#//CAFT/Levels/AssuranceLevel">
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="value" ordered="false"
+            eType="#//CAFT/Levels/ASILKind"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EClass" name="CAL" eSuperTypes="#//CAFT/Levels/AssuranceLevel">
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="value" ordered="false"
+            eType="#//CAFT/Levels/CALKind"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="ASILKind">
+        <eLiterals name="QM"/>
+        <eLiterals name="A" value="1"/>
+        <eLiterals name="B" value="2"/>
+        <eLiterals name="C" value="3"/>
+        <eLiterals name="D" value="4"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="CALKind">
+        <eLiterals name="CAL1"/>
+        <eLiterals name="CAL2" value="1"/>
+        <eLiterals name="CAL3" value="2"/>
+        <eLiterals name="CAL4" value="3"/>
+      </eClassifiers>
+    </eSubpackages>
   </eSubpackages>
 </ecore:EPackage>

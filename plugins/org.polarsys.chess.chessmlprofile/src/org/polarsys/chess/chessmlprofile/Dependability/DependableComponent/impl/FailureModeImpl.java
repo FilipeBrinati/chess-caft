@@ -4,12 +4,14 @@ package org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.impl
 
 import org.eclipse.emf.common.notify.Notification;
 
+import org.eclipse.emf.common.notify.NotificationChain;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
 
+import org.polarsys.chess.chessmlprofile.CAFT.Levels.ASIL;
 import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.DependableComponentPackage;
 import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.FailureMode;
 
@@ -27,6 +29,8 @@ import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.Failu
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.impl.FailureModeImpl#getExposure <em>Exposure</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.impl.FailureModeImpl#getControllability <em>Controllability</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.impl.FailureModeImpl#getLikelihood <em>Likelihood</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.impl.FailureModeImpl#getRiskParameters <em>Risk Parameters</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.impl.FailureModeImpl#getSafetyAssuranceLevel <em>Safety Assurance Level</em>}</li>
  * </ul>
  *
  * @generated
@@ -141,6 +145,36 @@ public class FailureModeImpl extends MinimalEObjectImpl.Container implements Fai
 	 * @ordered
 	 */
 	protected String likelihood = LIKELIHOOD_EDEFAULT;
+
+	/**
+	 * The default value of the '{@link #getRiskParameters() <em>Risk Parameters</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getRiskParameters()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final String RISK_PARAMETERS_EDEFAULT = null;
+
+	/**
+	 * The cached value of the '{@link #getRiskParameters() <em>Risk Parameters</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getRiskParameters()
+	 * @generated
+	 * @ordered
+	 */
+	protected String riskParameters = RISK_PARAMETERS_EDEFAULT;
+
+	/**
+	 * The cached value of the '{@link #getSafetyAssuranceLevel() <em>Safety Assurance Level</em>}' containment reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getSafetyAssuranceLevel()
+	 * @generated
+	 * @ordered
+	 */
+	protected ASIL safetyAssuranceLevel;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -322,6 +356,88 @@ public class FailureModeImpl extends MinimalEObjectImpl.Container implements Fai
 	 * @generated
 	 */
 	@Override
+	public String getRiskParameters() {
+		return riskParameters;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setRiskParameters(String newRiskParameters) {
+		String oldRiskParameters = riskParameters;
+		riskParameters = newRiskParameters;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, DependableComponentPackage.FAILURE_MODE__RISK_PARAMETERS, oldRiskParameters, riskParameters));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public ASIL getSafetyAssuranceLevel() {
+		return safetyAssuranceLevel;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public NotificationChain basicSetSafetyAssuranceLevel(ASIL newSafetyAssuranceLevel, NotificationChain msgs) {
+		ASIL oldSafetyAssuranceLevel = safetyAssuranceLevel;
+		safetyAssuranceLevel = newSafetyAssuranceLevel;
+		if (eNotificationRequired()) {
+			ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DependableComponentPackage.FAILURE_MODE__SAFETY_ASSURANCE_LEVEL, oldSafetyAssuranceLevel, newSafetyAssuranceLevel);
+			if (msgs == null) msgs = notification; else msgs.add(notification);
+		}
+		return msgs;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setSafetyAssuranceLevel(ASIL newSafetyAssuranceLevel) {
+		if (newSafetyAssuranceLevel != safetyAssuranceLevel) {
+			NotificationChain msgs = null;
+			if (safetyAssuranceLevel != null)
+				msgs = ((InternalEObject)safetyAssuranceLevel).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DependableComponentPackage.FAILURE_MODE__SAFETY_ASSURANCE_LEVEL, null, msgs);
+			if (newSafetyAssuranceLevel != null)
+				msgs = ((InternalEObject)newSafetyAssuranceLevel).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DependableComponentPackage.FAILURE_MODE__SAFETY_ASSURANCE_LEVEL, null, msgs);
+			msgs = basicSetSafetyAssuranceLevel(newSafetyAssuranceLevel, msgs);
+			if (msgs != null) msgs.dispatch();
+		}
+		else if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, DependableComponentPackage.FAILURE_MODE__SAFETY_ASSURANCE_LEVEL, newSafetyAssuranceLevel, newSafetyAssuranceLevel));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
+		switch (featureID) {
+			case DependableComponentPackage.FAILURE_MODE__SAFETY_ASSURANCE_LEVEL:
+				return basicSetSafetyAssuranceLevel(null, msgs);
+		}
+		return super.eInverseRemove(otherEnd, featureID, msgs);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 			case DependableComponentPackage.FAILURE_MODE__BASE_CLASS:
@@ -337,6 +453,10 @@ public class FailureModeImpl extends MinimalEObjectImpl.Container implements Fai
 				return getControllability();
 			case DependableComponentPackage.FAILURE_MODE__LIKELIHOOD:
 				return getLikelihood();
+			case DependableComponentPackage.FAILURE_MODE__RISK_PARAMETERS:
+				return getRiskParameters();
+			case DependableComponentPackage.FAILURE_MODE__SAFETY_ASSURANCE_LEVEL:
+				return getSafetyAssuranceLevel();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -366,6 +486,12 @@ public class FailureModeImpl extends MinimalEObjectImpl.Container implements Fai
 				return;
 			case DependableComponentPackage.FAILURE_MODE__LIKELIHOOD:
 				setLikelihood((String)newValue);
+				return;
+			case DependableComponentPackage.FAILURE_MODE__RISK_PARAMETERS:
+				setRiskParameters((String)newValue);
+				return;
+			case DependableComponentPackage.FAILURE_MODE__SAFETY_ASSURANCE_LEVEL:
+				setSafetyAssuranceLevel((ASIL)newValue);
 				return;
 		}
 		super.eSet(featureID, newValue);
@@ -397,6 +523,12 @@ public class FailureModeImpl extends MinimalEObjectImpl.Container implements Fai
 			case DependableComponentPackage.FAILURE_MODE__LIKELIHOOD:
 				setLikelihood(LIKELIHOOD_EDEFAULT);
 				return;
+			case DependableComponentPackage.FAILURE_MODE__RISK_PARAMETERS:
+				setRiskParameters(RISK_PARAMETERS_EDEFAULT);
+				return;
+			case DependableComponentPackage.FAILURE_MODE__SAFETY_ASSURANCE_LEVEL:
+				setSafetyAssuranceLevel((ASIL)null);
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -421,6 +553,10 @@ public class FailureModeImpl extends MinimalEObjectImpl.Container implements Fai
 				return CONTROLLABILITY_EDEFAULT == null ? controllability != null : !CONTROLLABILITY_EDEFAULT.equals(controllability);
 			case DependableComponentPackage.FAILURE_MODE__LIKELIHOOD:
 				return LIKELIHOOD_EDEFAULT == null ? likelihood != null : !LIKELIHOOD_EDEFAULT.equals(likelihood);
+			case DependableComponentPackage.FAILURE_MODE__RISK_PARAMETERS:
+				return RISK_PARAMETERS_EDEFAULT == null ? riskParameters != null : !RISK_PARAMETERS_EDEFAULT.equals(riskParameters);
+			case DependableComponentPackage.FAILURE_MODE__SAFETY_ASSURANCE_LEVEL:
+				return safetyAssuranceLevel != null;
 		}
 		return super.eIsSet(featureID);
 	}
@@ -445,6 +581,8 @@ public class FailureModeImpl extends MinimalEObjectImpl.Container implements Fai
 		result.append(controllability);
 		result.append(", likelihood: ");
 		result.append(likelihood);
+		result.append(", riskParameters: ");
+		result.append(riskParameters);
 		result.append(')');
 		return result.toString();
 	}

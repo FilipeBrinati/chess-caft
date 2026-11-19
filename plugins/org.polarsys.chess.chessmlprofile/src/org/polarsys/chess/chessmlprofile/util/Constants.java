@@ -68,6 +68,7 @@ public class Constants {
 	
 	// CHESS views
 	public static final String DEPENDABILITY_ANALYSIS_VIEW = "CHESS::Core::CHESSViews::DependabilityAnalysisView";
+	public static final String CAFT_REALIZATION_VIEW = "CHESS::Core::CHESSViews::CAFTRealizationView"; // CAFT
 	public static final String RT_ANALYSIS_VIEW = "CHESS::Core::CHESSViews::RTAnalysisView";
 	public static final String COMPONENT_VIEW = "CHESS::Core::CHESSViews::ComponentView";
 	// Added REQUIREMENT_VIEW, SYSTEM_VIEW (20140207)

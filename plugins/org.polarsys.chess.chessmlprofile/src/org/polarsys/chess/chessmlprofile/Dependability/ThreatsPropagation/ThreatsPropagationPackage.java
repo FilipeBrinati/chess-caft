@@ -7,6 +7,7 @@ import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EEnum;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.TreePackage;
 
 /**
  * <!-- begin-user-doc -->
@@ -242,13 +243,58 @@ public interface ThreatsPropagationPackage extends EPackage {
 	int ERROR_STATE__UNIT = THREAT_STATE__UNIT;
 
 	/**
+	 * The feature id for the '<em><b>Is CCE</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ERROR_STATE__IS_CCE = THREAT_STATE_FEATURE_COUNT + 0;
+
+	/**
+	 * The feature id for the '<em><b>Cc Events</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ERROR_STATE__CC_EVENTS = THREAT_STATE_FEATURE_COUNT + 1;
+
+	/**
+	 * The feature id for the '<em><b>Latent</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ERROR_STATE__LATENT = THREAT_STATE_FEATURE_COUNT + 2;
+
+	/**
+	 * The feature id for the '<em><b>Detected</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ERROR_STATE__DETECTED = THREAT_STATE_FEATURE_COUNT + 3;
+
+	/**
+	 * The feature id for the '<em><b>Byzantine</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ERROR_STATE__BYZANTINE = THREAT_STATE_FEATURE_COUNT + 4;
+
+	/**
 	 * The number of structural features of the '<em>Error State</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ERROR_STATE_FEATURE_COUNT = THREAT_STATE_FEATURE_COUNT + 0;
+	int ERROR_STATE_FEATURE_COUNT = THREAT_STATE_FEATURE_COUNT + 5;
 
 	/**
 	 * The number of operations of the '<em>Error State</em>' class.
@@ -646,13 +692,31 @@ public interface ThreatsPropagationPackage extends EPackage {
 	int FAILURE = 11;
 
 	/**
+	 * The feature id for the '<em><b>Is CCE</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FAILURE__IS_CCE = TreePackage.DEPENDABILITY_THREAT__IS_CCE;
+
+	/**
+	 * The feature id for the '<em><b>Cc Events</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FAILURE__CC_EVENTS = TreePackage.DEPENDABILITY_THREAT__CC_EVENTS;
+
+	/**
 	 * The feature id for the '<em><b>Base Transition</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE__BASE_TRANSITION = 0;
+	int FAILURE__BASE_TRANSITION = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Mode</b></em>' attribute list.
@@ -661,7 +725,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE__MODE = 1;
+	int FAILURE__MODE = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Delay</b></em>' attribute.
@@ -670,7 +734,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE__DELAY = 2;
+	int FAILURE__DELAY = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Weight</b></em>' attribute.
@@ -679,7 +743,97 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE__WEIGHT = 3;
+	int FAILURE__WEIGHT = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 3;
+
+	/**
+	 * The feature id for the '<em><b>Failure Cause</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FAILURE__FAILURE_CAUSE = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 4;
+
+	/**
+	 * The feature id for the '<em><b>Failure Class</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FAILURE__FAILURE_CLASS = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 5;
+
+	/**
+	 * The feature id for the '<em><b>Failure Rate</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FAILURE__FAILURE_RATE = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 6;
+
+	/**
+	 * The feature id for the '<em><b>Diagnostic Coverage</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FAILURE__DIAGNOSTIC_COVERAGE = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 7;
+
+	/**
+	 * The feature id for the '<em><b>Mttf</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FAILURE__MTTF = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 8;
+
+	/**
+	 * The feature id for the '<em><b>Mttr</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FAILURE__MTTR = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 9;
+
+	/**
+	 * The feature id for the '<em><b>Mtbf</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FAILURE__MTBF = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 10;
+
+	/**
+	 * The feature id for the '<em><b>Origin</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FAILURE__ORIGIN = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 11;
+
+	/**
+	 * The feature id for the '<em><b>Failure Distribution</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FAILURE__FAILURE_DISTRIBUTION = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 12;
+
+	/**
+	 * The feature id for the '<em><b>Repair Distribution</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FAILURE__REPAIR_DISTRIBUTION = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 13;
 
 	/**
 	 * The number of structural features of the '<em>Failure</em>' class.
@@ -688,7 +842,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE_FEATURE_COUNT = 4;
+	int FAILURE_FEATURE_COUNT = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 14;
 
 	/**
 	 * The number of operations of the '<em>Failure</em>' class.
@@ -697,7 +851,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FAILURE_OPERATION_COUNT = 0;
+	int FAILURE_OPERATION_COUNT = TreePackage.DEPENDABILITY_THREAT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.InternalFaultImpl <em>Internal Fault</em>}' class.
@@ -710,13 +864,31 @@ public interface ThreatsPropagationPackage extends EPackage {
 	int INTERNAL_FAULT = 12;
 
 	/**
+	 * The feature id for the '<em><b>Is CCE</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTERNAL_FAULT__IS_CCE = TreePackage.DEPENDABILITY_THREAT__IS_CCE;
+
+	/**
+	 * The feature id for the '<em><b>Cc Events</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTERNAL_FAULT__CC_EVENTS = TreePackage.DEPENDABILITY_THREAT__CC_EVENTS;
+
+	/**
 	 * The feature id for the '<em><b>Occurrence</b></em>' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int INTERNAL_FAULT__OCCURRENCE = 0;
+	int INTERNAL_FAULT__OCCURRENCE = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Base Transition</b></em>' reference.
@@ -725,7 +897,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int INTERNAL_FAULT__BASE_TRANSITION = 1;
+	int INTERNAL_FAULT__BASE_TRANSITION = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Weight</b></em>' attribute.
@@ -734,7 +906,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int INTERNAL_FAULT__WEIGHT = 2;
+	int INTERNAL_FAULT__WEIGHT = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 2;
 
 	/**
 	 * The number of structural features of the '<em>Internal Fault</em>' class.
@@ -743,7 +915,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int INTERNAL_FAULT_FEATURE_COUNT = 3;
+	int INTERNAL_FAULT_FEATURE_COUNT = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 3;
 
 	/**
 	 * The number of operations of the '<em>Internal Fault</em>' class.
@@ -752,7 +924,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int INTERNAL_FAULT_OPERATION_COUNT = 0;
+	int INTERNAL_FAULT_OPERATION_COUNT = TreePackage.DEPENDABILITY_THREAT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.InternalPropagationImpl <em>Internal Propagation</em>}' class.
@@ -1057,13 +1229,31 @@ public interface ThreatsPropagationPackage extends EPackage {
 	int ATTACK__WEIGHT = INTERNAL_PROPAGATION__WEIGHT;
 
 	/**
+	 * The feature id for the '<em><b>Is CCE</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK__IS_CCE = INTERNAL_PROPAGATION_FEATURE_COUNT + 0;
+
+	/**
+	 * The feature id for the '<em><b>Cc Events</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK__CC_EVENTS = INTERNAL_PROPAGATION_FEATURE_COUNT + 1;
+
+	/**
 	 * The feature id for the '<em><b>Kind</b></em>' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK__KIND = INTERNAL_PROPAGATION_FEATURE_COUNT + 0;
+	int ATTACK__KIND = INTERNAL_PROPAGATION_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Severity</b></em>' attribute.
@@ -1072,7 +1262,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK__SEVERITY = INTERNAL_PROPAGATION_FEATURE_COUNT + 1;
+	int ATTACK__SEVERITY = INTERNAL_PROPAGATION_FEATURE_COUNT + 3;
 
 	/**
 	 * The feature id for the '<em><b>Likelyhood</b></em>' attribute.
@@ -1081,7 +1271,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK__LIKELYHOOD = INTERNAL_PROPAGATION_FEATURE_COUNT + 2;
+	int ATTACK__LIKELYHOOD = INTERNAL_PROPAGATION_FEATURE_COUNT + 4;
 
 	/**
 	 * The feature id for the '<em><b>Vulnerability</b></em>' reference.
@@ -1090,7 +1280,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK__VULNERABILITY = INTERNAL_PROPAGATION_FEATURE_COUNT + 3;
+	int ATTACK__VULNERABILITY = INTERNAL_PROPAGATION_FEATURE_COUNT + 5;
 
 	/**
 	 * The feature id for the '<em><b>Thread</b></em>' attribute.
@@ -1099,7 +1289,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK__THREAD = INTERNAL_PROPAGATION_FEATURE_COUNT + 4;
+	int ATTACK__THREAD = INTERNAL_PROPAGATION_FEATURE_COUNT + 6;
 
 	/**
 	 * The feature id for the '<em><b>Base Message</b></em>' reference.
@@ -1108,7 +1298,70 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK__BASE_MESSAGE = INTERNAL_PROPAGATION_FEATURE_COUNT + 5;
+	int ATTACK__BASE_MESSAGE = INTERNAL_PROPAGATION_FEATURE_COUNT + 7;
+
+	/**
+	 * The feature id for the '<em><b>Capec Id</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK__CAPEC_ID = INTERNAL_PROPAGATION_FEATURE_COUNT + 8;
+
+	/**
+	 * The feature id for the '<em><b>Attack Steps</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK__ATTACK_STEPS = INTERNAL_PROPAGATION_FEATURE_COUNT + 9;
+
+	/**
+	 * The feature id for the '<em><b>Related Vulnerabilities</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK__RELATED_VULNERABILITIES = INTERNAL_PROPAGATION_FEATURE_COUNT + 10;
+
+	/**
+	 * The feature id for the '<em><b>Realizes</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK__REALIZES = INTERNAL_PROPAGATION_FEATURE_COUNT + 11;
+
+	/**
+	 * The feature id for the '<em><b>Related Weaknesses</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK__RELATED_WEAKNESSES = INTERNAL_PROPAGATION_FEATURE_COUNT + 12;
+
+	/**
+	 * The feature id for the '<em><b>Feasibility Method</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK__FEASIBILITY_METHOD = INTERNAL_PROPAGATION_FEATURE_COUNT + 13;
+
+	/**
+	 * The feature id for the '<em><b>Feasibility Rating</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK__FEASIBILITY_RATING = INTERNAL_PROPAGATION_FEATURE_COUNT + 14;
 
 	/**
 	 * The number of structural features of the '<em>Attack</em>' class.
@@ -1117,7 +1370,7 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK_FEATURE_COUNT = INTERNAL_PROPAGATION_FEATURE_COUNT + 6;
+	int ATTACK_FEATURE_COUNT = INTERNAL_PROPAGATION_FEATURE_COUNT + 15;
 
 	/**
 	 * The number of operations of the '<em>Attack</em>' class.
@@ -1137,6 +1390,24 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 */
 	int VULNERABILITY = 18;
+
+	/**
+	 * The feature id for the '<em><b>Is CCE</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int VULNERABILITY__IS_CCE = INTERNAL_FAULT__IS_CCE;
+
+	/**
+	 * The feature id for the '<em><b>Cc Events</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int VULNERABILITY__CC_EVENTS = INTERNAL_FAULT__CC_EVENTS;
 
 	/**
 	 * The feature id for the '<em><b>Occurrence</b></em>' attribute.
@@ -1184,13 +1455,31 @@ public interface ThreatsPropagationPackage extends EPackage {
 	int VULNERABILITY__BASE_PORT = INTERNAL_FAULT_FEATURE_COUNT + 1;
 
 	/**
+	 * The feature id for the '<em><b>Cve Id</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int VULNERABILITY__CVE_ID = INTERNAL_FAULT_FEATURE_COUNT + 2;
+
+	/**
+	 * The feature id for the '<em><b>Weakness Enumeration</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int VULNERABILITY__WEAKNESS_ENUMERATION = INTERNAL_FAULT_FEATURE_COUNT + 3;
+
+	/**
 	 * The number of structural features of the '<em>Vulnerability</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int VULNERABILITY_FEATURE_COUNT = INTERNAL_FAULT_FEATURE_COUNT + 2;
+	int VULNERABILITY_FEATURE_COUNT = INTERNAL_FAULT_FEATURE_COUNT + 4;
 
 	/**
 	 * The number of operations of the '<em>Vulnerability</em>' class.
@@ -1239,13 +1528,67 @@ public interface ThreatsPropagationPackage extends EPackage {
 	int ATTACK_SCENARIO__BASE_INTERACTION = 2;
 
 	/**
+	 * The feature id for the '<em><b>Risk Value</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK_SCENARIO__RISK_VALUE = 3;
+
+	/**
+	 * The feature id for the '<em><b>Threat Category</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK_SCENARIO__THREAT_CATEGORY = 4;
+
+	/**
+	 * The feature id for the '<em><b>Violated Property</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK_SCENARIO__VIOLATED_PROPERTY = 5;
+
+	/**
+	 * The feature id for the '<em><b>Impact Category</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK_SCENARIO__IMPACT_CATEGORY = 6;
+
+	/**
+	 * The feature id for the '<em><b>Impact Rating</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK_SCENARIO__IMPACT_RATING = 7;
+
+	/**
+	 * The feature id for the '<em><b>Feasibility Rating</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK_SCENARIO__FEASIBILITY_RATING = 8;
+
+	/**
 	 * The number of structural features of the '<em>Attack Scenario</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK_SCENARIO_FEATURE_COUNT = 3;
+	int ATTACK_SCENARIO_FEATURE_COUNT = 9;
 
 	/**
 	 * The number of operations of the '<em>Attack Scenario</em>' class.
@@ -1387,6 +1730,39 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 */
 	EClass getErrorState();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ErrorState#isLatent <em>Latent</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Latent</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ErrorState#isLatent()
+	 * @see #getErrorState()
+	 * @generated
+	 */
+	EAttribute getErrorState_Latent();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ErrorState#isDetected <em>Detected</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Detected</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ErrorState#isDetected()
+	 * @see #getErrorState()
+	 * @generated
+	 */
+	EAttribute getErrorState_Detected();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ErrorState#isByzantine <em>Byzantine</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Byzantine</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ErrorState#isByzantine()
+	 * @see #getErrorState()
+	 * @generated
+	 */
+	EAttribute getErrorState_Byzantine();
 
 	/**
 	 * Returns the meta object for class '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.StuckAt <em>Stuck At</em>}'.
@@ -1665,6 +2041,116 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 */
 	EAttribute getFailure_Weight();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getFailureCause <em>Failure Cause</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Failure Cause</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getFailureCause()
+	 * @see #getFailure()
+	 * @generated
+	 */
+	EAttribute getFailure_FailureCause();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getFailureClass <em>Failure Class</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Failure Class</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getFailureClass()
+	 * @see #getFailure()
+	 * @generated
+	 */
+	EAttribute getFailure_FailureClass();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getFailureRate <em>Failure Rate</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Failure Rate</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getFailureRate()
+	 * @see #getFailure()
+	 * @generated
+	 */
+	EAttribute getFailure_FailureRate();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getDiagnosticCoverage <em>Diagnostic Coverage</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Diagnostic Coverage</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getDiagnosticCoverage()
+	 * @see #getFailure()
+	 * @generated
+	 */
+	EAttribute getFailure_DiagnosticCoverage();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getMttf <em>Mttf</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Mttf</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getMttf()
+	 * @see #getFailure()
+	 * @generated
+	 */
+	EAttribute getFailure_Mttf();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getMttr <em>Mttr</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Mttr</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getMttr()
+	 * @see #getFailure()
+	 * @generated
+	 */
+	EAttribute getFailure_Mttr();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getMtbf <em>Mtbf</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Mtbf</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getMtbf()
+	 * @see #getFailure()
+	 * @generated
+	 */
+	EAttribute getFailure_Mtbf();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getOrigin <em>Origin</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Origin</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getOrigin()
+	 * @see #getFailure()
+	 * @generated
+	 */
+	EAttribute getFailure_Origin();
+
+	/**
+	 * Returns the meta object for the reference '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getFailureDistribution <em>Failure Distribution</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference '<em>Failure Distribution</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getFailureDistribution()
+	 * @see #getFailure()
+	 * @generated
+	 */
+	EReference getFailure_FailureDistribution();
+
+	/**
+	 * Returns the meta object for the reference '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getRepairDistribution <em>Repair Distribution</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference '<em>Repair Distribution</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getRepairDistribution()
+	 * @see #getFailure()
+	 * @generated
+	 */
+	EReference getFailure_RepairDistribution();
 
 	/**
 	 * Returns the meta object for class '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.InternalFault <em>Internal Fault</em>}'.
@@ -2002,6 +2488,83 @@ public interface ThreatsPropagationPackage extends EPackage {
 	EReference getAttack_Base_Message();
 
 	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getCapecId <em>Capec Id</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Capec Id</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getCapecId()
+	 * @see #getAttack()
+	 * @generated
+	 */
+	EAttribute getAttack_CapecId();
+
+	/**
+	 * Returns the meta object for the reference list '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getAttackSteps <em>Attack Steps</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference list '<em>Attack Steps</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getAttackSteps()
+	 * @see #getAttack()
+	 * @generated
+	 */
+	EReference getAttack_AttackSteps();
+
+	/**
+	 * Returns the meta object for the reference list '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getRelatedVulnerabilities <em>Related Vulnerabilities</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference list '<em>Related Vulnerabilities</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getRelatedVulnerabilities()
+	 * @see #getAttack()
+	 * @generated
+	 */
+	EReference getAttack_RelatedVulnerabilities();
+
+	/**
+	 * Returns the meta object for the reference list '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getRealizes <em>Realizes</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference list '<em>Realizes</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getRealizes()
+	 * @see #getAttack()
+	 * @generated
+	 */
+	EReference getAttack_Realizes();
+
+	/**
+	 * Returns the meta object for the reference list '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getRelatedWeaknesses <em>Related Weaknesses</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference list '<em>Related Weaknesses</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getRelatedWeaknesses()
+	 * @see #getAttack()
+	 * @generated
+	 */
+	EReference getAttack_RelatedWeaknesses();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getFeasibilityMethod <em>Feasibility Method</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Feasibility Method</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getFeasibilityMethod()
+	 * @see #getAttack()
+	 * @generated
+	 */
+	EAttribute getAttack_FeasibilityMethod();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getFeasibilityRating <em>Feasibility Rating</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Feasibility Rating</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getFeasibilityRating()
+	 * @see #getAttack()
+	 * @generated
+	 */
+	EAttribute getAttack_FeasibilityRating();
+
+	/**
 	 * Returns the meta object for class '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Vulnerability <em>Vulnerability</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2032,6 +2595,28 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 */
 	EReference getVulnerability_Base_Port();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Vulnerability#getCveId <em>Cve Id</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Cve Id</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Vulnerability#getCveId()
+	 * @see #getVulnerability()
+	 * @generated
+	 */
+	EAttribute getVulnerability_CveId();
+
+	/**
+	 * Returns the meta object for the reference list '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Vulnerability#getWeaknessEnumeration <em>Weakness Enumeration</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference list '<em>Weakness Enumeration</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Vulnerability#getWeaknessEnumeration()
+	 * @see #getVulnerability()
+	 * @generated
+	 */
+	EReference getVulnerability_WeaknessEnumeration();
 
 	/**
 	 * Returns the meta object for class '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario <em>Attack Scenario</em>}'.
@@ -2075,6 +2660,72 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 */
 	EReference getAttackScenario_Base_Interaction();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getRiskValue <em>Risk Value</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Risk Value</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getRiskValue()
+	 * @see #getAttackScenario()
+	 * @generated
+	 */
+	EAttribute getAttackScenario_RiskValue();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getThreatCategory <em>Threat Category</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Threat Category</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getThreatCategory()
+	 * @see #getAttackScenario()
+	 * @generated
+	 */
+	EAttribute getAttackScenario_ThreatCategory();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getViolatedProperty <em>Violated Property</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Violated Property</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getViolatedProperty()
+	 * @see #getAttackScenario()
+	 * @generated
+	 */
+	EAttribute getAttackScenario_ViolatedProperty();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getImpactCategory <em>Impact Category</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Impact Category</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getImpactCategory()
+	 * @see #getAttackScenario()
+	 * @generated
+	 */
+	EAttribute getAttackScenario_ImpactCategory();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getImpactRating <em>Impact Rating</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Impact Rating</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getImpactRating()
+	 * @see #getAttackScenario()
+	 * @generated
+	 */
+	EAttribute getAttackScenario_ImpactRating();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getFeasibilityRating <em>Feasibility Rating</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Feasibility Rating</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getFeasibilityRating()
+	 * @see #getAttackScenario()
+	 * @generated
+	 */
+	EAttribute getAttackScenario_FeasibilityRating();
 
 	/**
 	 * Returns the meta object for class '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ErrorModel <em>Error Model</em>}'.
@@ -2201,6 +2852,30 @@ public interface ThreatsPropagationPackage extends EPackage {
 		 * @generated
 		 */
 		EClass ERROR_STATE = eINSTANCE.getErrorState();
+
+		/**
+		 * The meta object literal for the '<em><b>Latent</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ERROR_STATE__LATENT = eINSTANCE.getErrorState_Latent();
+
+		/**
+		 * The meta object literal for the '<em><b>Detected</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ERROR_STATE__DETECTED = eINSTANCE.getErrorState_Detected();
+
+		/**
+		 * The meta object literal for the '<em><b>Byzantine</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ERROR_STATE__BYZANTINE = eINSTANCE.getErrorState_Byzantine();
 
 		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.StuckAtImpl <em>Stuck At</em>}' class.
@@ -2425,6 +3100,86 @@ public interface ThreatsPropagationPackage extends EPackage {
 		 * @generated
 		 */
 		EAttribute FAILURE__WEIGHT = eINSTANCE.getFailure_Weight();
+
+		/**
+		 * The meta object literal for the '<em><b>Failure Cause</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute FAILURE__FAILURE_CAUSE = eINSTANCE.getFailure_FailureCause();
+
+		/**
+		 * The meta object literal for the '<em><b>Failure Class</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute FAILURE__FAILURE_CLASS = eINSTANCE.getFailure_FailureClass();
+
+		/**
+		 * The meta object literal for the '<em><b>Failure Rate</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute FAILURE__FAILURE_RATE = eINSTANCE.getFailure_FailureRate();
+
+		/**
+		 * The meta object literal for the '<em><b>Diagnostic Coverage</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute FAILURE__DIAGNOSTIC_COVERAGE = eINSTANCE.getFailure_DiagnosticCoverage();
+
+		/**
+		 * The meta object literal for the '<em><b>Mttf</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute FAILURE__MTTF = eINSTANCE.getFailure_Mttf();
+
+		/**
+		 * The meta object literal for the '<em><b>Mttr</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute FAILURE__MTTR = eINSTANCE.getFailure_Mttr();
+
+		/**
+		 * The meta object literal for the '<em><b>Mtbf</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute FAILURE__MTBF = eINSTANCE.getFailure_Mtbf();
+
+		/**
+		 * The meta object literal for the '<em><b>Origin</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute FAILURE__ORIGIN = eINSTANCE.getFailure_Origin();
+
+		/**
+		 * The meta object literal for the '<em><b>Failure Distribution</b></em>' reference feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference FAILURE__FAILURE_DISTRIBUTION = eINSTANCE.getFailure_FailureDistribution();
+
+		/**
+		 * The meta object literal for the '<em><b>Repair Distribution</b></em>' reference feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference FAILURE__REPAIR_DISTRIBUTION = eINSTANCE.getFailure_RepairDistribution();
 
 		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.InternalFaultImpl <em>Internal Fault</em>}' class.
@@ -2687,6 +3442,62 @@ public interface ThreatsPropagationPackage extends EPackage {
 		EReference ATTACK__BASE_MESSAGE = eINSTANCE.getAttack_Base_Message();
 
 		/**
+		 * The meta object literal for the '<em><b>Capec Id</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ATTACK__CAPEC_ID = eINSTANCE.getAttack_CapecId();
+
+		/**
+		 * The meta object literal for the '<em><b>Attack Steps</b></em>' reference list feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference ATTACK__ATTACK_STEPS = eINSTANCE.getAttack_AttackSteps();
+
+		/**
+		 * The meta object literal for the '<em><b>Related Vulnerabilities</b></em>' reference list feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference ATTACK__RELATED_VULNERABILITIES = eINSTANCE.getAttack_RelatedVulnerabilities();
+
+		/**
+		 * The meta object literal for the '<em><b>Realizes</b></em>' reference list feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference ATTACK__REALIZES = eINSTANCE.getAttack_Realizes();
+
+		/**
+		 * The meta object literal for the '<em><b>Related Weaknesses</b></em>' reference list feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference ATTACK__RELATED_WEAKNESSES = eINSTANCE.getAttack_RelatedWeaknesses();
+
+		/**
+		 * The meta object literal for the '<em><b>Feasibility Method</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ATTACK__FEASIBILITY_METHOD = eINSTANCE.getAttack_FeasibilityMethod();
+
+		/**
+		 * The meta object literal for the '<em><b>Feasibility Rating</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ATTACK__FEASIBILITY_RATING = eINSTANCE.getAttack_FeasibilityRating();
+
+		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.VulnerabilityImpl <em>Vulnerability</em>}' class.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
@@ -2711,6 +3522,22 @@ public interface ThreatsPropagationPackage extends EPackage {
 		 * @generated
 		 */
 		EReference VULNERABILITY__BASE_PORT = eINSTANCE.getVulnerability_Base_Port();
+
+		/**
+		 * The meta object literal for the '<em><b>Cve Id</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute VULNERABILITY__CVE_ID = eINSTANCE.getVulnerability_CveId();
+
+		/**
+		 * The meta object literal for the '<em><b>Weakness Enumeration</b></em>' reference list feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference VULNERABILITY__WEAKNESS_ENUMERATION = eINSTANCE.getVulnerability_WeaknessEnumeration();
 
 		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackScenarioImpl <em>Attack Scenario</em>}' class.
@@ -2745,6 +3572,54 @@ public interface ThreatsPropagationPackage extends EPackage {
 		 * @generated
 		 */
 		EReference ATTACK_SCENARIO__BASE_INTERACTION = eINSTANCE.getAttackScenario_Base_Interaction();
+
+		/**
+		 * The meta object literal for the '<em><b>Risk Value</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ATTACK_SCENARIO__RISK_VALUE = eINSTANCE.getAttackScenario_RiskValue();
+
+		/**
+		 * The meta object literal for the '<em><b>Threat Category</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ATTACK_SCENARIO__THREAT_CATEGORY = eINSTANCE.getAttackScenario_ThreatCategory();
+
+		/**
+		 * The meta object literal for the '<em><b>Violated Property</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ATTACK_SCENARIO__VIOLATED_PROPERTY = eINSTANCE.getAttackScenario_ViolatedProperty();
+
+		/**
+		 * The meta object literal for the '<em><b>Impact Category</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ATTACK_SCENARIO__IMPACT_CATEGORY = eINSTANCE.getAttackScenario_ImpactCategory();
+
+		/**
+		 * The meta object literal for the '<em><b>Impact Rating</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ATTACK_SCENARIO__IMPACT_RATING = eINSTANCE.getAttackScenario_ImpactRating();
+
+		/**
+		 * The meta object literal for the '<em><b>Feasibility Rating</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ATTACK_SCENARIO__FEASIBILITY_RATING = eINSTANCE.getAttackScenario_FeasibilityRating();
 
 		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.ErrorModelImpl <em>Error Model</em>}' class.

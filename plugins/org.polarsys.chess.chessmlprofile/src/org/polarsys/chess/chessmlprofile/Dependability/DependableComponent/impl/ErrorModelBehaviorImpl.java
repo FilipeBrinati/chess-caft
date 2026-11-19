@@ -20,6 +20,7 @@ import org.eclipse.uml2.uml.Connector;
 import org.eclipse.uml2.uml.InstanceSpecification;
 import org.eclipse.uml2.uml.Property;
 
+import org.polarsys.chess.chessmlprofile.CAFT.Components.CAFTComponent;
 import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.DependableComponentPackage;
 import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.ErrorModelBehavior;
 
@@ -38,6 +39,7 @@ import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ErrorM
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.impl.ErrorModelBehaviorImpl#getBase_InstanceSpecification <em>Base Instance Specification</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.impl.ErrorModelBehaviorImpl#getBase_Property <em>Base Property</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.impl.ErrorModelBehaviorImpl#getBase_Connector <em>Base Connector</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.impl.ErrorModelBehaviorImpl#getCaftModels <em>Caft Models</em>}</li>
  * </ul>
  *
  * @generated
@@ -92,6 +94,16 @@ public class ErrorModelBehaviorImpl extends MinimalEObjectImpl.Container impleme
 	 * @ordered
 	 */
 	protected Connector base_Connector;
+
+	/**
+	 * The cached value of the '{@link #getCaftModels() <em>Caft Models</em>}' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getCaftModels()
+	 * @generated
+	 * @ordered
+	 */
+	protected EList<CAFTComponent> caftModels;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -291,6 +303,19 @@ public class ErrorModelBehaviorImpl extends MinimalEObjectImpl.Container impleme
 	 * @generated
 	 */
 	@Override
+	public EList<CAFTComponent> getCaftModels() {
+		if (caftModels == null) {
+			caftModels = new EObjectResolvingEList<CAFTComponent>(CAFTComponent.class, this, DependableComponentPackage.ERROR_MODEL_BEHAVIOR__CAFT_MODELS);
+		}
+		return caftModels;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 			case DependableComponentPackage.ERROR_MODEL_BEHAVIOR__ERROR_MODEL:
@@ -307,6 +332,8 @@ public class ErrorModelBehaviorImpl extends MinimalEObjectImpl.Container impleme
 			case DependableComponentPackage.ERROR_MODEL_BEHAVIOR__BASE_CONNECTOR:
 				if (resolve) return getBase_Connector();
 				return basicGetBase_Connector();
+			case DependableComponentPackage.ERROR_MODEL_BEHAVIOR__CAFT_MODELS:
+				return getCaftModels();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -336,6 +363,10 @@ public class ErrorModelBehaviorImpl extends MinimalEObjectImpl.Container impleme
 			case DependableComponentPackage.ERROR_MODEL_BEHAVIOR__BASE_CONNECTOR:
 				setBase_Connector((Connector)newValue);
 				return;
+			case DependableComponentPackage.ERROR_MODEL_BEHAVIOR__CAFT_MODELS:
+				getCaftModels().clear();
+				getCaftModels().addAll((Collection<? extends CAFTComponent>)newValue);
+				return;
 		}
 		super.eSet(featureID, newValue);
 	}
@@ -363,6 +394,9 @@ public class ErrorModelBehaviorImpl extends MinimalEObjectImpl.Container impleme
 			case DependableComponentPackage.ERROR_MODEL_BEHAVIOR__BASE_CONNECTOR:
 				setBase_Connector((Connector)null);
 				return;
+			case DependableComponentPackage.ERROR_MODEL_BEHAVIOR__CAFT_MODELS:
+				getCaftModels().clear();
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -385,6 +419,8 @@ public class ErrorModelBehaviorImpl extends MinimalEObjectImpl.Container impleme
 				return base_Property != null;
 			case DependableComponentPackage.ERROR_MODEL_BEHAVIOR__BASE_CONNECTOR:
 				return base_Connector != null;
+			case DependableComponentPackage.ERROR_MODEL_BEHAVIOR__CAFT_MODELS:
+				return caftModels != null && !caftModels.isEmpty();
 		}
 		return super.eIsSet(featureID);
 	}

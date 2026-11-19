@@ -10,6 +10,7 @@ import org.eclipse.uml2.uml.Connector;
 import org.eclipse.uml2.uml.InstanceSpecification;
 import org.eclipse.uml2.uml.Property;
 
+import org.polarsys.chess.chessmlprofile.CAFT.Components.CAFTComponent;
 import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ErrorModel;
 
 /**
@@ -31,6 +32,7 @@ import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ErrorM
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.ErrorModelBehavior#getBase_InstanceSpecification <em>Base Instance Specification</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.ErrorModelBehavior#getBase_Property <em>Base Property</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.ErrorModelBehavior#getBase_Connector <em>Base Connector</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.ErrorModelBehavior#getCaftModels <em>Caft Models</em>}</li>
  * </ul>
  *
  * @see org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.DependableComponentPackage#getErrorModelBehavior()
@@ -157,5 +159,21 @@ public interface ErrorModelBehavior extends EObject {
 	 * @generated
 	 */
 	void setBase_Connector(Connector value);
+
+	/**
+	 * Returns the value of the '<em><b>Caft Models</b></em>' reference list.
+	 * The list contents are of type {@link org.polarsys.chess.chessmlprofile.CAFT.Components.CAFTComponent}.
+	 * <!-- begin-user-doc -->
+	 * <p>
+	 * If the meaning of the '<em>Caft Models</em>' reference list isn't clear,
+	 * there really should be more of a description here...
+	 * </p>
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Caft Models</em>' reference list.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.DependableComponentPackage#getErrorModelBehavior_CaftModels()
+	 * @model ordered="false"
+	 * @generated
+	 */
+	EList<CAFTComponent> getCaftModels();
 
 } // ErrorModelBehavior

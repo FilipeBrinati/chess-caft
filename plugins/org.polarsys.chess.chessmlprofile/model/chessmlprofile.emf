@@ -1,0 +1,1153 @@
+@"http://www.eclipse.org/uml2/2.0.0/UML"(originalName="CHESS")
+@namespace(uri="http://CHESS", prefix="CHESS")
+package chessmlprofile;
+
+import "platform:/resource/org.eclipse.uml2.types/model/Types.ecore";
+import "platform:/resource/org.eclipse.papyrus.marte.static.profile/resources/MARTE.ecore";
+import "platform:/resource/org.eclipse.papyrus.marte.static.profile/resources/MARTE_Library.ecore";
+import "platform:/resource/org.eclipse.emf.ecore/model/Ecore.ecore";
+import "platform:/resource/org.eclipse.papyrus.sysml16/resources/profile/SysML.profile.ecore";
+import "platform:/resource/org.eclipse.uml2.uml/model/UML.ecore";
+
+@namespace(uri="http://CHESS/Core", prefix="Core")
+package Core {
+	class CHESS {
+		!unique !ordered ref uml.Model[1] base_Model;
+		!ordered val CHESSViews.AnalysisView[1] analysisView;
+		!ordered val CHESSViews.DeploymentView[1] deploymentView;
+		!ordered val CHESSViews.RequirementView[1] requirementView;
+		!ordered val CHESSViews.ComponentView[1] componentView;
+		!ordered val CHESSViews.SystemView[1] systemView;
+		!ordered ref CHESSViews.PSMView[1] psmView;
+		!ordered attr Domain[1] domain;
+	}
+
+	enum Domain {
+		cross_domain = 0;
+		avionics = 1;
+		automotive = 2;
+		telecom = 3;
+		space = 4;
+		medical = 5;
+		petroleum = 6;
+	}
+
+	class CHGaResourcePlatform extends MARTE.MARTE_AnalysisModel.GQAM.GaResourcesPlatform {
+		!ordered ref uml.InstanceSpecification[1] base_InstanceSpecification;
+		!ordered ref uml.Package[1] base_Package;
+	}
+
+	class PSMPackage {
+		!ordered ref uml.Package[1] base_Package;
+		!ordered ref MARTE.MARTE_AnalysisModel.SAM.SaAnalysisContext[1] AnalysisContext;
+	}
+
+	class IdentifSlot {
+		!ordered attr types.Integer[1] ~id;
+		!ordered ref uml.Slot[1] base_slot;
+	}
+
+	class Dummy {
+		!ordered op void dummyOperation();
+	}
+
+	@namespace(uri="http://CHESS/Core/Views", prefix="CHESSViews")
+	package CHESSViews {
+		class ExtraFunctionalView {
+			!ordered ref uml.Package[1] base_Package;
+			!ordered val TimingDataFlowView[1] timingdataflowview;
+		}
+
+		class TimingDataFlowView {
+			!ordered ref uml.Package[1] base_Package;
+		}
+
+		class RTAnalysisView {
+			!ordered ref uml.Package[1] base_Package;
+		}
+
+		class DeploymentView {
+			!ordered ref uml.Package[1] base_Package;
+			!ordered ref uml.Comment[*] AssignList;
+		}
+
+		class RequirementView {
+			!ordered ref uml.Package[1] base_Package;
+		}
+
+		class ComponentView {
+			!ordered ref uml.Package[1] base_Package;
+		}
+
+		class DependabilityAnalysisView {
+			!ordered ref uml.Package[1] base_Package;
+		}
+
+		// CAFT [fase 1]: visão de realização de um hazard (CAFTRealizationView do artigo).
+		// Pacote estereotipado, criado dentro da visão de dependabilidade do modelo.
+		class CAFTRealizationView extends DependabilityAnalysisView {
+			!ordered ref Dependability.DependableComponent.FailureMode[1] hazard;    // CAFT [fase 1]
+			!ordered ref uml.Property[*] exposedInstances;                          // CAFT [fase 1]
+			!ordered ref CAFT.Tree.Event[*] exposedEvents;
+		}
+
+		class SystemView {
+			!ordered ref uml.Package[1] base_Package;
+		}
+
+		class PSMView {
+			!ordered ref uml.Package[1] base_Package;
+		}
+
+		class AnalysisView {
+			!ordered ref uml.Package[1] base_Package;
+			!ordered val RTAnalysisView[1] rtanalysisview;
+			!ordered ref DependabilityAnalysisView[1] depanalysisview;
+		}
+
+	}
+
+}
+
+@namespace(uri="http:///CHESS/Dependability.ecore", prefix="CHESS.Dependability")
+package Dependability {
+	@namespace(uri="http://CHESS/Dependability/FailurePropagation", prefix="FailurePropagation")
+	package FailurePropagation {
+		@GenModel(documentation="this allows to work with FPTC at instance level by using composite diagrams. It allows to decorate ports of the parts.
+attribute 'failure' is deprecated, use 'failureModes'")
+		class FPTCSpecification {
+			!ordered ref uml.Comment[1] base_Comment;
+			!ordered attr FailurePropagationDataTypes.FailureType[*] failure;
+			!ordered ref uml.Property[1] partWithPort;
+			!ordered ref DependableComponent.FailureMode[*] failureMode;
+		}
+
+		@GenModel(documentation="deprecated, use FailureModes")
+		class FPTCPortSlot {
+			!ordered ref FPTCSpecification[1] FPTCSpecification;
+			!ordered ref uml.Slot[1] base_Slot;
+			!ordered attr FailurePropagationDataTypes.FailureType[*] failure;
+		}
+
+		@GenModel(documentation="deprecated, use FLABehavior instead
+")
+		class FPTC extends DependableComponent.DependableComponent {
+			!ordered attr types.String[1] fptc;
+			!ordered ref uml.Comment[1] base_Comment;
+			!ordered ref uml.Connector[1] base_Connector;
+		}
+
+		@GenModel(documentation="replace the old FPTC stereotype")
+		class FLABehavior {
+			!ordered ref uml.Constraint[1] base_Constraint;
+			!ordered ref uml.Class[1] base_Class;
+			!ordered attr types.String[1] fptc;
+			!ordered ref uml.InstanceSpecification[1] base_InstanceSpecification;
+			!ordered ref uml.Property[1] base_Property;
+			!ordered ref uml.Connector[1] base_Connector;
+		}
+
+		class FailurePropagationAnalysis extends MARTE.MARTE_AnalysisModel.GQAM.GaAnalysisContext {
+		}
+
+		class FI4FA extends DependableComponent.DependableComponent {
+			!ordered attr types.String[1] fi4fa;
+			!ordered ref uml.Connector[1] base_Connector;
+		}
+
+		class FI4FASpecification extends FPTCSpecification {
+		}
+
+		class ACIDAvoidable {
+			!ordered attr FailurePropagationDataTypes.A_avoidable a;
+			!ordered attr FailurePropagationDataTypes.C_avoidable c;
+			!ordered ref uml.Comment[1] base_Comment;
+			!ordered attr FailurePropagationDataTypes.I_avoidable i;
+			!ordered attr FailurePropagationDataTypes.D_avoidable d;
+		}
+
+		@"http://www.eclipse.org/uml2/2.0.0/UML"(originalName="ACIDMitigation ")
+		class ACIDMitigation {
+			!ordered ref uml.Comment[1] base_Comment;
+			!ordered attr FailurePropagationDataTypes.A_mitigation a;
+			!ordered attr FailurePropagationDataTypes.C_mitigation c;
+			!ordered attr FailurePropagationDataTypes.I_mitigation i;
+			!ordered attr FailurePropagationDataTypes.D_mitigation d;
+		}
+
+		class FI4FAAnalysis extends MARTE.MARTE_AnalysisModel.GQAM.GaAnalysisContext {
+		}
+
+		@namespace(uri="http:///CHESS/Dependability/FailurePropagation/FailurePropagationDataTypes.ecore", prefix="CHESS.Dependability.FailurePropagation.FailurePropagationDataTypes")
+		package FailurePropagationDataTypes {
+			enum D_avoidable {
+				unspecified = 0;
+				impermanence = 1;
+				none = 2;
+			}
+
+			enum I_avoidable {
+				unspecified = 0;
+				interference = 1;
+				none = 2;
+			}
+
+			enum C_avoidable {
+				unspecified = 0;
+				inconsistency = 1;
+				none = 2;
+			}
+
+			enum A_avoidable {
+				unspecified = 0;
+				incompletion = 1;
+				none = 2;
+			}
+
+			enum A_mitigation {
+				unspecified = 0;
+				all_or_nothing = 1;
+				all_or_compensation = 2;
+				none = 3;
+			}
+
+			enum C_mitigation {
+				unspecified = 0;
+				full_consistency = 1;
+				range_violation_allowed = 2;
+				none = 3;
+			}
+
+			enum I_mitigation {
+				unspecified = 0;
+				portable_level = 1;
+				serializable = 2;
+				none = 3;
+			}
+
+			enum D_mitigation {
+				unspecified = 0;
+				no_loss = 1;
+				partial_loss_allowed = 2;
+				none = 3;
+			}
+
+			@GenModel(documentation="deprecated, use FailureMode")
+			enum FailureType {
+				late = 0;
+				early = 1;
+				valueSubtle = 2;
+				valueCoarse = 3;
+				omission = 4;
+				commission = 5;
+				noFailure = 6;
+				variable = 7;
+				wildcard = 8;
+			}
+
+		}
+
+	}
+
+	@namespace(uri="http://CHESS/Dependability/DependableComponent", prefix="DependableComponent")
+	package DependableComponent {
+		@GenModel(documentation="allows to decorate a port\instance with information regarding the failureModes possibly affecting the port\instance itself")
+		class FailureModes {
+			!ordered ref uml.Slot[1] base_Slot;
+			!ordered ref uml.Port[1] base_Port;
+			!ordered ref FailureMode[+] failureMode;
+			!ordered ref FailurePropagation.FPTCSpecification FPTCSpecification;
+		}
+
+		@GenModel(documentation="obsolete, use ErrorModelBehavior")
+		class DependableComponent {
+			!ordered ref uml.Component[1] base_Component;
+			!ordered ref ThreatsPropagation.ErrorModel[*] errorModel;
+			!ordered ref uml.Property[1] base_Property;
+			!ordered ref uml.InstanceSpecification[1] base_InstanceSpecification;
+		}
+
+		enum AttackType {
+			masqueradeAttack = 0;
+			denialOfServiceAttack = 1;
+			bruteForceAttack = 2;
+			dataSpoofingAttack = 3;
+		}
+
+		enum VulnerabilityType {
+			missingDataIntegritySchemes = 0;
+			inadequateEncryptionStrength = 1;
+			resourceAllocationWithoutLimits = 2;
+		}
+
+		enum ThreatType {
+			unauthorizedAccessOfService = 0;
+			unauthorizedModificationOfService = 1;
+			unauthorizedDenialOfService = 2;
+		}
+
+		@GenModel(documentation="This stereotype is used to attach a user defined error model to an architectural element. It replaces the DependableComponent.
+See also FLABehavior and SimpleStochasticBehavior.")
+		class ErrorModelBehavior {
+			!ordered ref ThreatsPropagation.ErrorModel[*] errorModel;
+			!ordered ref uml.Class[1] base_Class;
+			!ordered ref uml.InstanceSpecification[1] base_InstanceSpecification;
+			!ordered ref uml.Property[1] base_Property;
+			!ordered ref uml.Connector[1] base_Connector;
+			!ordered ref CAFT.Components.CAFTComponent[*] caftModels;
+		}
+
+		class Propagation {
+			!ordered attr types.Real[1] prob;
+			!ordered attr types.Real delay;
+			!ordered ref uml.Connector[1] base_Connector;
+			!ordered ref uml.InstanceSpecification[1] base_InstanceSpecification;
+			!ordered ref uml.Comment[1] base_Comment;
+		}
+
+		class AnalysisContextElement {
+			!ordered attr Analysis[1] type;
+			!ordered attr MARTE_Library.MARTE_PrimitivesTypes.DateTime[1] date;
+			!ordered attr types.String[*] conditions;
+			!ordered attr types.Boolean[1] valid;
+			!ordered attr types.String[1] result;
+			!ordered ref uml.Class[1] root;
+			!ordered ref MARTE.MARTE_AnalysisModel.GQAM.GaAnalysisContext[1] contextAnalysis;
+			!ordered ref ParameterizedArchitecture.InstantiatedArchitectureConfiguration[1] instantiatedArchitecture;
+			!ordered ref uml.Component base_Component;
+		}
+
+		enum Analysis {
+			FMEA_ANALYSIS = 0;
+			FTA_ANALYSIS = 1;
+			CONTRACT_BASED_FTA_ANALYSIS = 2;
+			CONTRACT_REFINEMENT_ANALYSIS = 3;
+			CONTRACT_IMPLEMENTATION_ANALYSIS = 4;
+			PROPERTY_VALIDATION_ANALYSIS = 5;
+			CONTRACT_PROPERTY_VALIDATION_ANALYSIS = 6;
+			MODEL_CHECKING_ANALYSIS = 7;
+			CONTRACT_COMPOSITE_IMPLEMENTATION_ANALYSIS = 8;
+		}
+
+		@GenModel(documentation="UMLConstraints can be attached to FailureMode to specify compliance between them (to be confirmed). FailureModes can appear in generalization relationships; in this case the compatibility between FailureMmodes follows the UML generalization semantics.")
+		class FailureMode {
+			!ordered ref uml.Class[1] base_Class;
+			!ordered attr types.String description;
+			!ordered attr types.String severity;
+			!ordered attr types.String exposure;
+			!ordered attr types.String controllability;
+
+			@"http://www.eclipse.org/uml2/2.0.0/UML"(originalName="likelihood ")
+			!ordered attr types.String likelihood;
+			!ordered attr types.String riskParameters;                              // CAFT [fase 1]: Hazard - parâmetros de risco
+			!ordered val CAFT.Levels.ASIL safetyAssuranceLevel;
+		}
+
+	}
+
+	@namespace(uri="http://CHESS/Dependability/ThreatsPropagation", prefix="ThreatsPropagation")
+	package ThreatsPropagation {
+		@GenModel(documentation="New Dep profile")
+		class DegradedState extends ThreatState {
+		}
+
+		class ThreatState {
+			!ordered ref uml.State[1] base_State;
+			!ordered attr types.Real[1] probability;
+			!ordered attr types.String unit;
+		}
+
+		@GenModel(documentation="New Dep profile")
+		class NormalState {
+			!ordered ref uml.State[1] base_State;
+		}
+
+		class ErrorState extends ThreatState, CAFT.Tree.DependabilityThreat {
+			!ordered attr types.Boolean latent;                                     // CAFT [fase 1]
+			!ordered attr types.Boolean detected;                                   // CAFT [fase 1]
+			!ordered attr types.Boolean byzantine;                                  // CAFT [fase 1]
+		}
+
+		class StuckAt {
+			!ordered ref uml.Property[1] property;
+			!ordered attr types.String[1] value;
+			!ordered ref uml.State[1] base_State;
+		}
+
+		class StuckAtFixed {
+			!ordered ref uml.State[1] base_State;
+			!ordered ref uml.Property[1] property;
+		}
+
+		class Inverted {
+			!ordered ref uml.State[1] base_State;
+			!ordered ref uml.Property[1] property;
+		}
+
+		class RampDown {
+			!ordered ref uml.State[1] base_State;
+			!ordered ref uml.Property[1] property;
+			!ordered attr types.String[1] decr;
+			!ordered attr types.String[1] endValue;
+		}
+
+		class NormalInput extends DepEvent {
+		}
+
+		abstract class DepEvent {
+			!ordered ref uml.Property port;
+			!ordered ref uml.Transition[1] base_Transition;
+			!ordered attr types.Real weight;
+		}
+
+		class NormalOutput extends DepEvent {
+		}
+
+		class Failure extends CAFT.Tree.DependabilityThreat {
+			!ordered ref uml.Transition[1] base_Transition;
+			!ordered attr types.String[+] mode;
+			!ordered attr types.Real delay;
+			!ordered attr types.Real weight;
+			!ordered attr types.String failureCause;                                // CAFT [fase 1]
+			!ordered attr types.String failureClass;                                // CAFT [fase 1]
+			!ordered attr types.Real failureRate;                                   // CAFT [fase 1]
+			!ordered attr types.Real diagnosticCoverage;                            // CAFT [fase 1]
+			!ordered attr types.Real mttf;                                          // CAFT [fase 1]
+			!ordered attr types.Real mttr;                                          // CAFT [fase 1]
+			readonly volatile transient derived !ordered attr types.Real mtbf;      // CAFT [fase 1]: derivado; implementar getMtbf() = mttf + mttr (@generated NOT)
+			!ordered attr CAFT.Tree.FailureOrigin origin;
+			!ordered ref CAFT.Tree.ProbDistribution failureDistribution;
+			!ordered ref CAFT.Tree.ProbDistribution repairDistribution;
+		}
+
+		class InternalFault extends CAFT.Tree.DependabilityThreat {
+			!ordered attr types.Real occurrence;
+			!ordered ref uml.Transition[1] base_Transition;
+			!ordered attr types.Real weight;
+		}
+
+		class InternalPropagation {
+			!ordered ref uml.Transition[1] base_Transition;
+			!ordered attr types.String[1] externalFaults;
+			!ordered attr types.Real delay;
+			!ordered attr types.Real weight;
+		}
+
+		enum RecoveryKind {
+			Repair = 0;
+			Compensation = 1;
+			ErrorDetection = 2;
+			Reconfiguration = 3;
+		}
+
+		class ErrorDetection {
+			!ordered ref uml.Transition[1] base_Transition;
+			!ordered attr types.Real delay;
+			!ordered attr types.Real successProbability;
+			!ordered attr types.Real weight;
+		}
+
+		class ErrorHandling {
+			!ordered ref uml.Transition[1] base_Transition;
+			!ordered attr types.Real delay;
+			!ordered attr types.Real successProbability;
+			!ordered attr types.Real weight;
+		}
+
+		class FaultHandling {
+			!ordered ref uml.Transition[1] base_Transition;
+			!ordered attr types.Real delay;
+			!ordered attr types.Real successProbability;
+			!ordered attr types.Real weight;
+		}
+
+		class Attack extends InternalPropagation, CAFT.Tree.DependabilityThreat {
+			!ordered attr DependableComponent.AttackType[1] kind;
+			!ordered attr types.String[1] severity;
+			!ordered attr types.String[1] likelyhood;
+			!ordered ref Vulnerability[1] vulnerability;
+			!ordered attr DependableComponent.ThreatType[1] thread;
+			!ordered ref uml.Message[1] base_Message;
+			!ordered attr types.String capecId;                                     // CAFT [fase 1]: identificador CAPEC
+			!ordered ref Attack[*] attackSteps;                                     // CAFT [fase 1]
+			!ordered ref Vulnerability[*] relatedVulnerabilities;                   // CAFT [fase 1]
+			!ordered ref AttackScenario[*] realizes;                                // CAFT [fase 1]: cenários de ameaça realizados
+			!ordered ref CAFT.Security.Weakness[*] relatedWeaknesses;
+			!ordered attr CAFT.Security.FeasibilityMethod feasibilityMethod;
+			!ordered attr CAFT.Security.FeasibilityRating feasibilityRating;
+		}
+
+		class Vulnerability extends InternalFault {
+			!ordered attr DependableComponent.VulnerabilityType[1] kind;
+			!ordered ref uml.Port[1] base_Port;
+			!ordered attr types.String cveId;                                       // CAFT [fase 1]: identificador CVE
+			!ordered ref CAFT.Security.Weakness[*] weaknessEnumeration;
+		}
+
+		class AttackScenario {
+			!ordered attr types.Real[1] frequency;
+			!ordered attr types.Real[1] probSuccess;
+			!ordered ref uml.Interaction[1] base_Interaction;
+			!ordered attr types.Integer riskValue;                                  // CAFT [fase 1]: TARA
+			!ordered attr CAFT.Security.Stride threatCategory;
+			!ordered attr CAFT.Security.CybersecurityProperty violatedProperty;
+			!ordered attr CAFT.Security.ImpactCategory impactCategory;
+			!ordered attr CAFT.Security.ImpactRating impactRating;
+			!ordered attr CAFT.Security.FeasibilityRating feasibilityRating;
+		}
+
+		class ErrorModel {
+			!ordered ref uml.StateMachine[1] base_StateMachine;
+		}
+
+	}
+
+	@namespace(uri="http://CHESS/Dependability/StateBased", prefix="StateBased")
+	package StateBased {
+		@namespace(uri="http:///CHESS/Dependability/StateBased/StateBasedDataTypes.ecore", prefix="CHESS.Dependability.StateBased.StateBasedDataTypes")
+		package StateBasedDataTypes {
+			enum RedundancyKind {
+				TMR = 0;
+				Recovery = 1;
+			}
+
+			class DependabilityMeasure {
+				!ordered val EvaluationMethod[1] evalProperties;
+				!ordered attr types.String[1] requiredMin;
+				!ordered attr types.String[1] requiredMax;
+			}
+
+			class EvaluationMethod {
+				!ordered val EvaluationBySimulation[1] simulation;
+				!ordered val EvaluationAnalytical[1] analytical;
+			}
+
+			class EvaluationBySimulation extends EvaluationMethod {
+				!ordered attr types.String[1] confidenceInterval;
+				!ordered attr types.String[1] confidenceLevel;
+				!ordered attr ConfidenceKind[1] kind;
+				!ordered attr types.Integer[1] maxBatches;
+			}
+
+			enum ConfidenceKind {
+				relative = 0;
+				absolute = 1;
+			}
+
+			class EvaluationAnalytical extends EvaluationMethod {
+				!ordered attr types.String[1] accuracy;
+				!ordered attr types.Integer[1] maxIteration;
+			}
+
+			class Reliability extends DependabilityMeasure {
+				!ordered attr types.String[1] instantOfTime;
+			}
+
+			class EvaluationType {
+				!ordered val SteadyState[1] steady;
+				!ordered attr types.String[1] instantOfTime;
+				!ordered attr types.String[1] intervalOfTime;
+			}
+
+			class SteadyState {
+				!ordered attr types.String[1] initialTransient;
+				!ordered attr ecore.EString[1] batchSize;
+			}
+
+			class Availability extends DependabilityMeasure {
+				!ordered val EvaluationType[1] evaluation;
+			}
+
+			class MTTF extends DependabilityMeasure {
+			}
+
+		}
+
+		@namespace(uri="http://CHESS/Dependability/StateBased/StateBasedComponents", prefix="StateBasedComponents")
+		package StateBasedComponents {
+			@GenModel(documentation="to be removed???")
+			class StochasticFailureBehaviour extends DependableComponent.DependableComponent {
+				!ordered attr types.Real[1] failureDistribution;
+				!ordered attr types.Real[1] repairDistribution;
+				!ordered attr types.String[1] modes;
+			}
+
+			@GenModel(documentation="obsolete, see SimpleStochasticBehaviour")
+			class StatefulHardware extends DependableComponent.DependableComponent {
+				!ordered attr types.Real[1] probPermFault;
+				!ordered attr types.Real[1] errorLatency;
+				!ordered attr types.Real[1] repairDelay;
+				!ordered attr types.Real faultOcc;
+			}
+
+			@GenModel(documentation="obsolete, see SimpleStochasticBehaviour")
+			class StatelessSoftware extends DependableComponent.DependableComponent {
+				!ordered attr types.Real faultOcc;
+			}
+
+			@GenModel(documentation="obsolete, see SimpleStochasticBehaviour")
+			class StatelessHardware extends DependableComponent.DependableComponent {
+				!ordered attr types.Real[1] probPermFault;
+				!ordered attr types.Real[1] repairDelay;
+				!ordered attr types.Real faultOcc;
+			}
+
+			@GenModel(documentation="obsolete, see SimpleStochasticBehaviour")
+			class StatefulSoftware extends DependableComponent.DependableComponent {
+				!ordered attr types.Real[1] errorLatency;
+				!ordered attr types.Real[1] repairDelay;
+				!ordered attr types.Real faultOcc;
+			}
+
+			class SimpleStochasticBehavior {
+				!ordered ref uml.Class[1] base_Class;
+				!ordered ref uml.Connector[1] base_Connector;
+				!ordered ref uml.InstanceSpecification[1] base_InstanceSpecification;
+
+				@"http://www.eclipse.org/uml2/2.0.0/UML"(originalName="failureOccurrence ")
+				!ordered attr types.Real[1] failureOccurrence;
+				!ordered attr types.Real repairDelay;
+				!ordered attr types.String failureModesDistribution;
+				!ordered ref uml.Property[1] base_Property;
+			}
+
+		}
+
+		@namespace(uri="http://CHESS/Dependability/StateBased/FaultTolerance", prefix="FaultTolerance")
+		package FaultTolerance {
+			class FaultTolerant {
+				!ordered ref uml.Component[1] base_Component;
+				!ordered attr StateBasedDataTypes.RedundancyKind[1] scheme;
+				!ordered ref uml.OpaqueExpression[1] schemeAttrs;
+			}
+
+			class RedundancyManager {
+				!ordered ref uml.Component[1] base_Component;
+				!ordered attr StateBasedDataTypes.RedundancyKind[1] scheme;
+			}
+
+			class Variant {
+				!ordered ref uml.Component[1] base_Component;
+			}
+
+			class Adjudicator {
+				!ordered ref uml.Component[1] base_Component;
+				!ordered attr MARTE_Library.MARTE_PrimitivesTypes.Real[1] coverage;
+			}
+
+		}
+
+		@namespace(uri="http://CHESS/Dependability/StateBased/MaintenanceMonitoring", prefix="MaintenanceMonitoring")
+		package MaintenanceMonitoring {
+			class MMActivities {
+				!ordered ref uml.Activity[1] base_Activity;
+				!ordered attr types.String when;
+				!ordered attr types.Real[1] duration;
+				!ordered attr types.Real[1] probSuccess;
+				!ordered ref uml.Activity[*] onCompletion;
+				!ordered ref uml.Activity[*] onSuccessfulCompletion;
+				!ordered ref uml.Activity[*] onFailedCompletion;
+				!ordered ref uml.Action[1] base_Action;
+			}
+
+			class Repair extends MMActivities {
+				!ordered ref uml.Property[+] targets;
+			}
+
+			class Replace extends MMActivities {
+				!ordered ref uml.Property[+] targets;
+				!ordered ref uml.Activity[1] replacement;
+			}
+
+			class ErrorDetection extends MMActivities {
+				!ordered ref uml.Property[1] targets;
+				!ordered attr types.Real[1] correctionProbability;
+			}
+
+			class FailureDetection extends MMActivities {
+				!ordered ref uml.Activity[+] onDetection;
+			}
+
+		}
+
+		@namespace(uri="http://CHESS/Dependability/StateBased/StateBasedAnalysis", prefix="StateBasedAnalysis")
+		package StateBasedAnalysis {
+			class StateBasedAnalysis extends MARTE.MARTE_AnalysisModel.GQAM.GaAnalysisContext {
+				!ordered attr types.String[1] measure;
+				!ordered attr types.String measureEvaluationResult;
+				!ordered attr types.String evalMethod;
+				!ordered attr types.String[*] targetFailureMode;
+				!ordered ref uml.InstanceSpecification[*] targetDepComponent;
+				!ordered ref uml.Slot[*] targetPort;
+				!ordered ref SBAInitialConditions[*] initialConditions;
+			}
+
+			class SBAInitialConditions {
+				!ordered ref uml.Class[1] base_Class;
+				!ordered ref uml.InstanceSpecification[1] targetInstance;
+				!ordered attr types.String[1] setup;
+			}
+
+			class SANAnalysis extends MARTE.MARTE_AnalysisModel.GQAM.GaAnalysisContext {
+				!ordered attr types.String[1] condition;
+			}
+
+		}
+
+	}
+
+	@namespace(uri="http://CHESS.Dependability/MitigationMeans", prefix="MitigationMeans")
+	package MitigationMeans {
+		class TransmissionWithProtocol {
+			!ordered ref uml.Connector[1] base_Connector;
+			!ordered attr types.String[1] CRC;
+			!ordered attr types.Boolean[1] UseSeqID;
+		}
+
+	}
+
+}
+
+@namespace(uri="http:///CHESS/ParameterizedArchitecture.ecore", prefix="CHESS.ParameterizedArchitecture")
+package ParameterizedArchitecture {
+	class InstantiatedArchitectureConfiguration {
+		!ordered attr types.String[*] ParameterList;
+		!ordered ref uml.Property[1] base_Property;
+		!ordered ref uml.Class InstantiatedRootComponent;
+	}
+
+}
+
+@namespace(uri="http:///CHESS/Predictability.ecore", prefix="CHESS.Predictability")
+package Predictability {
+	@namespace(uri="http://CHESS/Predictability/DeploymentConfiguration", prefix="DeploymentConfiguration")
+	package DeploymentConfiguration {
+		@namespace(uri="http://CHESS/Predictability/DeploymentConfiguration/HardwareBaseline", prefix="HardwareBaseline")
+		package HardwareBaseline {
+			@GenModel(documentation="to be reviewed")
+			class CH_HwBus extends MARTE.MARTE_DesignModel.HRM.HwLogical.HwCommunication.HwBus {
+				!ordered attr types.Real utilization;
+			}
+
+			@GenModel(documentation="to be reviewed")
+			class CH_HwComputingResource extends MARTE.MARTE_DesignModel.HRM.HwLogical.HwComputing.HwComputingResource {
+				!ordered attr types.Real utilization;
+			}
+
+		}
+
+	}
+
+	@namespace(uri="http://CHESS/Predictability/RTComponentModel", prefix="RTComponentModel")
+	package RTComponentModel {
+		@GenModel(documentation="The following attributes are deprecated:
+-respT
+-blockT
+operationReqForSporadicOcc: the list of operations that need to be invoked to allow the sporadic occurrence of the \"context\" operation.
+
+Constraints:
+Only for sporadic occurrence kind.
+The operations in the list must be owned by the Component which owns the 'context' operation.
+If the list is not empty the \"context\" operation must have private visibility and it cannot be invoked directly by other operations.
+If the list is empty the \"context\" operation must be invoked directly by other operations.
+
+CHRtSpecification extends MARTE RtSpecification")
+		class CHRtSpecification {
+			!unique !ordered ref uml.Property partWithPort;
+			!ordered attr types.Real[1] WCET;
+			!ordered attr types.Real localWCET;
+			!ordered attr types.Integer relativePriority;
+			!ordered attr types.Integer ceiling;
+			!ordered attr types.Real memorySizeFootprint;
+			!ordered attr types.Real stackSize;
+			!ordered attr types.Real heapSize;
+			!ordered ref uml.Slot slot;
+			!ordered ref uml.Comment[1] base_Comment;
+			!ordered attr types.String occKind;
+			!ordered attr MARTE.MARTE_DesignModel.HLAM.CallConcurrencyKind protection;
+			!ordered attr types.Real rlDl;
+			!ordered ref uml.BehavioralFeature[1] context;
+			!ordered attr types.Real[*] respT;
+			!ordered attr types.Real[*] blockT;
+			!ordered ref uml.Operation[*] operationReqForSporadicOcc;
+		}
+
+		@GenModel(documentation="To be renamed with CHRtFeature, as extension of the MARTE RtFeature
+")
+		class CHRtPortSlot {
+			!ordered ref uml.Slot[1] base_Slot;
+			!ordered ref CHRtSpecification[*] cH_RtSpecification;
+			!ordered ref uml.InstanceSpecification[1] base_InstanceSpecification;
+		}
+
+		class RunTimeSupport {
+			!ordered attr types.Boolean[1] monitoring;
+			!ordered attr types.Boolean[1] verification;
+			!ordered ref uml.Comment[1] base_Comment;
+		}
+
+	}
+
+	@namespace(uri="http://CHESS/Predictability/ARINCComponentModel", prefix="ARINCComponentModel")
+	package ARINCComponentModel {
+		class ARINCComponentImpl {
+			!ordered ref uml.Component[1] base_Component;
+		}
+
+		class ARINCProcess {
+			!ordered ref uml.Operation[1] base_Operation;
+			!ordered ref uml.Comment[1] base_Comment;
+			!ordered attr types.String operationsGroups;
+		}
+
+		class ARINCFunction {
+			!ordered ref uml.Operation[1] base_Operation;
+			!ordered ref uml.Comment[1] base_Comment;
+			!ordered ref uml.Operation[*] followedBy;
+			!ordered attr types.Integer rateDivider = "1";
+		}
+
+	}
+
+}
+
+@namespace(uri="http://CHESS/ComponentModel", prefix="ComponentModel")
+package ComponentModel {
+	@GenModel(documentation="Avioncs IMA concept")
+	class FunctionalPartition {
+		!ordered attr types.Real utilization;
+		!ordered ref uml.Component[1] base_Component;
+		!ordered attr types.Integer[1] MAF;
+		!ordered attr types.Integer[1] MIF;
+		!ordered attr types.String[1] SchedulingTable;
+	}
+
+	@GenModel(documentation="represents a SW interface for a given HW component; to hide hardware properties from higher software layers")
+	class HwAbstractionComponentImpl {
+		!ordered ref MARTE.MARTE_DesignModel.HRM.HwGeneral.HwResource[1] hwRes;
+		!ordered ref uml.Component[1] base_Component;
+	}
+
+	class ComponentType {
+		!ordered ref uml.Component[1] base_Component;
+	}
+
+	class ComponentImplementation {
+		!ordered ref uml.Component[1] base_Component;
+		!ordered attr types.String language;
+		!ordered attr types.String OS;
+		!ordered attr types.String[*] sourceCodeLocation;
+	}
+
+}
+
+@namespace(uri="http:///CHESS/SystemModel.ecore", prefix="CHESS.SystemModel")
+package SystemModel {
+	@namespace(uri="http://CHESS/SystemModel/STS", prefix="STS")
+	package STS {
+		@GenModel(documentation="Human structured classes can be decomposed in HumanActuatorUnits")
+		class Human {
+			!ordered ref uml.Class[1] base_Class;
+		}
+
+		@GenModel(documentation="Organization structured classes can be decompsosed in OrganizationUnits")
+		class Organization {
+			!ordered ref uml.Class[1] base_Class;
+		}
+
+		abstract class OrganizationUnit {
+			!ordered ref uml.Class[1] base_Class;
+		}
+
+		class Technological {
+			!ordered ref uml.Class[1] base_Class;
+		}
+
+		class TimePressure extends OrganizationUnit {
+		}
+
+		class OUMissionManagement extends OrganizationUnit {
+		}
+
+		class OURulesRegulationManagement extends OrganizationUnit {
+		}
+
+		class OUClimateManagement extends OrganizationUnit {
+		}
+
+		class OUOversightManagement extends OrganizationUnit {
+		}
+
+		class OUProcessManagement extends OrganizationUnit {
+		}
+
+		class OUResourceManagement extends OrganizationUnit {
+		}
+
+		class HSAttention extends HumanSensorUnit {
+		}
+
+		class HumanSensorUnit {
+			!ordered ref uml.Class[1] base_Class;
+		}
+
+		class HSPerception extends HumanSensorUnit {
+		}
+
+		class HSKnowledgePerception extends HumanSensorUnit {
+		}
+
+		class HSSensory extends HumanSensorUnit {
+		}
+
+		class HAFeedback extends HumanActuatorUnit {
+		}
+
+		abstract class HumanActuatorUnit {
+			!ordered ref uml.Class[1] base_Class;
+		}
+
+		class HAIntent extends HumanActuatorUnit {
+		}
+
+		class HACommunication extends HumanActuatorUnit {
+		}
+
+		class HATimeManagement extends HumanActuatorUnit {
+		}
+
+		class HASelection extends HumanActuatorUnit {
+		}
+
+		class HAResponse extends HumanActuatorUnit {
+		}
+
+		class HAKnowledgeDecision extends HumanActuatorUnit {
+		}
+
+	}
+
+}
+
+@namespace(uri="http://CHESS/Safety", prefix="Safety")
+package Safety {
+	@GenModel(documentation="Allows for a given provided port of a component instance to constrains the criticality level that a given component isntance must have in order to be able to access the port.
+In case of base Constraint, the constrained element must refer a provided port+ instance or a slot, the latter as instance of a provided port.
+In case of base Comment, its usage is the same of the CHRTSpecification.")
+	class CriticalityInterfaceSpecification {
+		!ordered ref uml.Constraint[1] base_Constraint;
+		!ordered ref CriticalityLevel[*] acceptedCriticalityForClients;
+	}
+
+	class CriticalityLevel {
+		!ordered ref uml.Constraint[1] base_Constraint;
+		!ordered ref CriticalityLevel[*] isHigherThan;
+		!ordered ref CriticalityLevel[*] mapsTo;
+	}
+
+	class CriticalitySpecification {
+		!ordered ref uml.Constraint[1] base_Constraint;
+		!ordered ref CriticalityLevel[1] criticalityLevel;
+	}
+
+}
+
+@namespace(uri="http:///CHESS/AsyncCommunication.ecore", prefix="CHESS.AsyncCommunication")
+package AsyncCommunication {
+	@namespace(uri="http://CHESS/AsyncCommunication", prefix="AsyncCommunication")
+	package AsyncCommunication {
+		class FunctionTriggerEvent {
+			!ordered ref uml.Event base_Event;
+			!ordered ref sysml.blocks.Block[1] triggeredBlock;
+		}
+
+	}
+
+}
+
+@namespace(uri="http://CHESS/StateMachines", prefix="StateMachines")
+package StateMachines {
+	class PrioritizedTransition {
+		!ordered attr types.Integer[1] priority;
+		!ordered ref uml.Transition base_Transition;
+	}
+
+}
+
+@namespace(uri="http://CHESS/CAFT", prefix="CAFT")
+package CAFT {
+	@namespace(uri="http://CHESS/CAFT/Tree", prefix="Tree")
+	package Tree {
+		abstract class Event {
+			!ordered attr types.Boolean isCCE = "false";
+			!ordered ref Event[*] ccEvents;
+		}
+
+		abstract class DependabilityThreat extends Event {
+		}
+
+		class Cause {
+			!ordered ref uml.Class[1] base_Class;
+			!ordered attr CauseType[1] type;
+			!ordered ref Event[1] event;
+		}
+
+		class Gate extends Cause {
+			!ordered attr GateType[1] gateType;
+			!ordered attr types.Integer k;
+			!ordered ref Cause[*] causes;
+		}
+
+		class ProbDistribution extends sysml.blocks.DistributedProperty {
+			!ordered attr types.String[1] kind;
+			!ordered attr types.Real[*] parameters;
+		}
+
+		enum CauseType {
+			INPUT_EVENT = 0;
+			OUTPUT_EVENT = 1;
+			BASIC_EVENT = 2;
+			GATE = 3;
+		}
+
+		enum GateType {
+			AND = 0;
+			OR = 1;
+			XOR = 2;
+			NOT = 3;
+			VOTE = 4;
+			PAND = 5;
+			POR = 6;
+			SAND = 7;
+		}
+
+		enum FailureOrigin {
+			INPUT = 0;
+			OUTPUT = 1;
+			INTERNAL = 2;
+		}
+
+	}
+
+	@namespace(uri="http://CHESS/CAFT/Security", prefix="Security")
+	package Security {
+		class CybersecurityEvent extends CAFT.Tree.Event {
+			!ordered ref uml.Class[1] base_Class;
+			!ordered ref Dependability.ThreatsPropagation.AttackScenario threatScenario;
+			!ordered ref DamageScenario damageScenario;
+		}
+
+		class Weakness extends Dependability.ThreatsPropagation.InternalFault {
+			!ordered attr types.String cweId;
+		}
+
+		class DamageScenario {
+			!ordered ref uml.Class[1] base_Class;
+			!ordered attr ImpactRating safetyImpact;
+			!ordered attr ImpactRating financialImpact;
+			!ordered attr ImpactRating operationalImpact;
+			!ordered attr ImpactRating privacyImpact;
+		}
+
+		class Asset {
+			!ordered ref uml.Component[1] base_Component;
+			!ordered ref uml.Port[1] base_Port;
+			!ordered attr CybersecurityProperty[*] cybersecurityProperties;
+		}
+
+		enum Stride {
+			SPOOFING = 0;
+			TAMPERING = 1;
+			REPUDIATION = 2;
+			INFORMATION_DISCLOSURE = 3;
+			DENIAL_OF_SERVICE = 4;
+			ELEVATION_OF_PRIVILEGE = 5;
+		}
+
+		enum CybersecurityProperty {
+			CONFIDENTIALITY = 0;
+			INTEGRITY = 1;
+			AVAILABILITY = 2;
+		}
+
+		enum ImpactCategory {
+			SAFETY = 0;
+			FINANCIAL = 1;
+			OPERATIONAL = 2;
+			PRIVACY = 3;
+		}
+
+		enum ImpactRating {
+			NEGLIGIBLE = 0;
+			MODERATE = 1;
+			MAJOR = 2;
+			SEVERE = 3;
+		}
+
+		enum FeasibilityRating {
+			VERY_LOW = 0;
+			LOW = 1;
+			MEDIUM = 2;
+			HIGH = 3;
+		}
+
+		enum FeasibilityMethod {
+			ATTACK_POTENTIAL = 0;
+			CVSS = 1;
+			ATTACK_VECTOR = 2;
+		}
+
+	}
+
+	@namespace(uri="http://CHESS/CAFT/Components", prefix="Components")
+	package Components {
+		class CAFTComponent extends ComponentModel.ComponentImplementation {
+			!ordered ref Dependability.DependableComponent.FailureMode hazard;
+			!ordered val CAFT.Levels.ASIL requiredSafetyLevel;
+			!ordered val CAFT.Levels.CAL requiredSecurityLevel;
+		}
+
+		class CAFTPort extends MARTE.MARTE_DesignModel.GCM.FlowPort, CAFT.Tree.Event {
+			!ordered ref uml.Port mappedPort;
+		}
+
+		class Item {
+			!ordered ref uml.Component[1] base_Component;
+			!ordered ref CAFTComponent[*] components;
+			!ordered ref CAFT.Security.Asset[*] assets;
+		}
+
+	}
+
+	@namespace(uri="http://CHESS/CAFT/Levels", prefix="Levels")
+	package Levels {
+		abstract class AssuranceLevel {
+		}
+
+		class ASIL extends AssuranceLevel {
+			!ordered attr ASILKind value;
+		}
+
+		class CAL extends AssuranceLevel {
+			!ordered attr CALKind value;
+		}
+
+		enum ASILKind {
+			QM = 0;
+			A = 1;
+			B = 2;
+			C = 3;
+			D = 4;
+		}
+
+		enum CALKind {
+			CAL1 = 0;
+			CAL2 = 1;
+			CAL3 = 2;
+			CAL4 = 3;
+		}
+
+	}
+
+}
+

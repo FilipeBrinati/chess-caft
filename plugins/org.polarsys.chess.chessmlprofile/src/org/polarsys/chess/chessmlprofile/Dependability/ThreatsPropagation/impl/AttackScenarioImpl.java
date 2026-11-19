@@ -12,6 +12,11 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
 
 import org.eclipse.uml2.uml.Interaction;
 
+import org.polarsys.chess.chessmlprofile.CAFT.Security.CybersecurityProperty;
+import org.polarsys.chess.chessmlprofile.CAFT.Security.FeasibilityRating;
+import org.polarsys.chess.chessmlprofile.CAFT.Security.ImpactCategory;
+import org.polarsys.chess.chessmlprofile.CAFT.Security.ImpactRating;
+import org.polarsys.chess.chessmlprofile.CAFT.Security.Stride;
 import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario;
 import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage;
 
@@ -26,6 +31,12 @@ import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Threat
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackScenarioImpl#getFrequency <em>Frequency</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackScenarioImpl#getProbSuccess <em>Prob Success</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackScenarioImpl#getBase_Interaction <em>Base Interaction</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackScenarioImpl#getRiskValue <em>Risk Value</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackScenarioImpl#getThreatCategory <em>Threat Category</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackScenarioImpl#getViolatedProperty <em>Violated Property</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackScenarioImpl#getImpactCategory <em>Impact Category</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackScenarioImpl#getImpactRating <em>Impact Rating</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackScenarioImpl#getFeasibilityRating <em>Feasibility Rating</em>}</li>
  * </ul>
  *
  * @generated
@@ -80,6 +91,126 @@ public class AttackScenarioImpl extends MinimalEObjectImpl.Container implements 
 	 * @ordered
 	 */
 	protected Interaction base_Interaction;
+
+	/**
+	 * The default value of the '{@link #getRiskValue() <em>Risk Value</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getRiskValue()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final int RISK_VALUE_EDEFAULT = 0;
+
+	/**
+	 * The cached value of the '{@link #getRiskValue() <em>Risk Value</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getRiskValue()
+	 * @generated
+	 * @ordered
+	 */
+	protected int riskValue = RISK_VALUE_EDEFAULT;
+
+	/**
+	 * The default value of the '{@link #getThreatCategory() <em>Threat Category</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getThreatCategory()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final Stride THREAT_CATEGORY_EDEFAULT = Stride.SPOOFING;
+
+	/**
+	 * The cached value of the '{@link #getThreatCategory() <em>Threat Category</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getThreatCategory()
+	 * @generated
+	 * @ordered
+	 */
+	protected Stride threatCategory = THREAT_CATEGORY_EDEFAULT;
+
+	/**
+	 * The default value of the '{@link #getViolatedProperty() <em>Violated Property</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getViolatedProperty()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final CybersecurityProperty VIOLATED_PROPERTY_EDEFAULT = CybersecurityProperty.CONFIDENTIALITY;
+
+	/**
+	 * The cached value of the '{@link #getViolatedProperty() <em>Violated Property</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getViolatedProperty()
+	 * @generated
+	 * @ordered
+	 */
+	protected CybersecurityProperty violatedProperty = VIOLATED_PROPERTY_EDEFAULT;
+
+	/**
+	 * The default value of the '{@link #getImpactCategory() <em>Impact Category</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getImpactCategory()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final ImpactCategory IMPACT_CATEGORY_EDEFAULT = ImpactCategory.SAFETY;
+
+	/**
+	 * The cached value of the '{@link #getImpactCategory() <em>Impact Category</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getImpactCategory()
+	 * @generated
+	 * @ordered
+	 */
+	protected ImpactCategory impactCategory = IMPACT_CATEGORY_EDEFAULT;
+
+	/**
+	 * The default value of the '{@link #getImpactRating() <em>Impact Rating</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getImpactRating()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final ImpactRating IMPACT_RATING_EDEFAULT = ImpactRating.NEGLIGIBLE;
+
+	/**
+	 * The cached value of the '{@link #getImpactRating() <em>Impact Rating</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getImpactRating()
+	 * @generated
+	 * @ordered
+	 */
+	protected ImpactRating impactRating = IMPACT_RATING_EDEFAULT;
+
+	/**
+	 * The default value of the '{@link #getFeasibilityRating() <em>Feasibility Rating</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getFeasibilityRating()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final FeasibilityRating FEASIBILITY_RATING_EDEFAULT = FeasibilityRating.VERY_LOW;
+
+	/**
+	 * The cached value of the '{@link #getFeasibilityRating() <em>Feasibility Rating</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getFeasibilityRating()
+	 * @generated
+	 * @ordered
+	 */
+	protected FeasibilityRating feasibilityRating = FEASIBILITY_RATING_EDEFAULT;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -192,6 +323,144 @@ public class AttackScenarioImpl extends MinimalEObjectImpl.Container implements 
 	 * @generated
 	 */
 	@Override
+	public int getRiskValue() {
+		return riskValue;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setRiskValue(int newRiskValue) {
+		int oldRiskValue = riskValue;
+		riskValue = newRiskValue;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, ThreatsPropagationPackage.ATTACK_SCENARIO__RISK_VALUE, oldRiskValue, riskValue));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public Stride getThreatCategory() {
+		return threatCategory;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setThreatCategory(Stride newThreatCategory) {
+		Stride oldThreatCategory = threatCategory;
+		threatCategory = newThreatCategory == null ? THREAT_CATEGORY_EDEFAULT : newThreatCategory;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, ThreatsPropagationPackage.ATTACK_SCENARIO__THREAT_CATEGORY, oldThreatCategory, threatCategory));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public CybersecurityProperty getViolatedProperty() {
+		return violatedProperty;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setViolatedProperty(CybersecurityProperty newViolatedProperty) {
+		CybersecurityProperty oldViolatedProperty = violatedProperty;
+		violatedProperty = newViolatedProperty == null ? VIOLATED_PROPERTY_EDEFAULT : newViolatedProperty;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, ThreatsPropagationPackage.ATTACK_SCENARIO__VIOLATED_PROPERTY, oldViolatedProperty, violatedProperty));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public ImpactCategory getImpactCategory() {
+		return impactCategory;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setImpactCategory(ImpactCategory newImpactCategory) {
+		ImpactCategory oldImpactCategory = impactCategory;
+		impactCategory = newImpactCategory == null ? IMPACT_CATEGORY_EDEFAULT : newImpactCategory;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, ThreatsPropagationPackage.ATTACK_SCENARIO__IMPACT_CATEGORY, oldImpactCategory, impactCategory));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public ImpactRating getImpactRating() {
+		return impactRating;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setImpactRating(ImpactRating newImpactRating) {
+		ImpactRating oldImpactRating = impactRating;
+		impactRating = newImpactRating == null ? IMPACT_RATING_EDEFAULT : newImpactRating;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, ThreatsPropagationPackage.ATTACK_SCENARIO__IMPACT_RATING, oldImpactRating, impactRating));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public FeasibilityRating getFeasibilityRating() {
+		return feasibilityRating;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setFeasibilityRating(FeasibilityRating newFeasibilityRating) {
+		FeasibilityRating oldFeasibilityRating = feasibilityRating;
+		feasibilityRating = newFeasibilityRating == null ? FEASIBILITY_RATING_EDEFAULT : newFeasibilityRating;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, ThreatsPropagationPackage.ATTACK_SCENARIO__FEASIBILITY_RATING, oldFeasibilityRating, feasibilityRating));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 			case ThreatsPropagationPackage.ATTACK_SCENARIO__FREQUENCY:
@@ -201,6 +470,18 @@ public class AttackScenarioImpl extends MinimalEObjectImpl.Container implements 
 			case ThreatsPropagationPackage.ATTACK_SCENARIO__BASE_INTERACTION:
 				if (resolve) return getBase_Interaction();
 				return basicGetBase_Interaction();
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__RISK_VALUE:
+				return getRiskValue();
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__THREAT_CATEGORY:
+				return getThreatCategory();
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__VIOLATED_PROPERTY:
+				return getViolatedProperty();
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__IMPACT_CATEGORY:
+				return getImpactCategory();
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__IMPACT_RATING:
+				return getImpactRating();
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__FEASIBILITY_RATING:
+				return getFeasibilityRating();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -221,6 +502,24 @@ public class AttackScenarioImpl extends MinimalEObjectImpl.Container implements 
 				return;
 			case ThreatsPropagationPackage.ATTACK_SCENARIO__BASE_INTERACTION:
 				setBase_Interaction((Interaction)newValue);
+				return;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__RISK_VALUE:
+				setRiskValue((Integer)newValue);
+				return;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__THREAT_CATEGORY:
+				setThreatCategory((Stride)newValue);
+				return;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__VIOLATED_PROPERTY:
+				setViolatedProperty((CybersecurityProperty)newValue);
+				return;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__IMPACT_CATEGORY:
+				setImpactCategory((ImpactCategory)newValue);
+				return;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__IMPACT_RATING:
+				setImpactRating((ImpactRating)newValue);
+				return;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__FEASIBILITY_RATING:
+				setFeasibilityRating((FeasibilityRating)newValue);
 				return;
 		}
 		super.eSet(featureID, newValue);
@@ -243,6 +542,24 @@ public class AttackScenarioImpl extends MinimalEObjectImpl.Container implements 
 			case ThreatsPropagationPackage.ATTACK_SCENARIO__BASE_INTERACTION:
 				setBase_Interaction((Interaction)null);
 				return;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__RISK_VALUE:
+				setRiskValue(RISK_VALUE_EDEFAULT);
+				return;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__THREAT_CATEGORY:
+				setThreatCategory(THREAT_CATEGORY_EDEFAULT);
+				return;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__VIOLATED_PROPERTY:
+				setViolatedProperty(VIOLATED_PROPERTY_EDEFAULT);
+				return;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__IMPACT_CATEGORY:
+				setImpactCategory(IMPACT_CATEGORY_EDEFAULT);
+				return;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__IMPACT_RATING:
+				setImpactRating(IMPACT_RATING_EDEFAULT);
+				return;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__FEASIBILITY_RATING:
+				setFeasibilityRating(FEASIBILITY_RATING_EDEFAULT);
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -261,6 +578,18 @@ public class AttackScenarioImpl extends MinimalEObjectImpl.Container implements 
 				return probSuccess != PROB_SUCCESS_EDEFAULT;
 			case ThreatsPropagationPackage.ATTACK_SCENARIO__BASE_INTERACTION:
 				return base_Interaction != null;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__RISK_VALUE:
+				return riskValue != RISK_VALUE_EDEFAULT;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__THREAT_CATEGORY:
+				return threatCategory != THREAT_CATEGORY_EDEFAULT;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__VIOLATED_PROPERTY:
+				return violatedProperty != VIOLATED_PROPERTY_EDEFAULT;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__IMPACT_CATEGORY:
+				return impactCategory != IMPACT_CATEGORY_EDEFAULT;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__IMPACT_RATING:
+				return impactRating != IMPACT_RATING_EDEFAULT;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__FEASIBILITY_RATING:
+				return feasibilityRating != FEASIBILITY_RATING_EDEFAULT;
 		}
 		return super.eIsSet(featureID);
 	}
@@ -279,6 +608,18 @@ public class AttackScenarioImpl extends MinimalEObjectImpl.Container implements 
 		result.append(frequency);
 		result.append(", probSuccess: ");
 		result.append(probSuccess);
+		result.append(", riskValue: ");
+		result.append(riskValue);
+		result.append(", threatCategory: ");
+		result.append(threatCategory);
+		result.append(", violatedProperty: ");
+		result.append(violatedProperty);
+		result.append(", impactCategory: ");
+		result.append(impactCategory);
+		result.append(", impactRating: ");
+		result.append(impactRating);
+		result.append(", feasibilityRating: ");
+		result.append(feasibilityRating);
 		result.append(')');
 		return result.toString();
 	}

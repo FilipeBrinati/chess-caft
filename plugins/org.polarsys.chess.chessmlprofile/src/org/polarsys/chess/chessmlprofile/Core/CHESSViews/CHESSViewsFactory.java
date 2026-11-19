@@ -85,6 +85,15 @@ public interface CHESSViewsFactory extends EFactory {
 	DependabilityAnalysisView createDependabilityAnalysisView();
 
 	/**
+	 * Returns a new object of class '<em>CAFT Realization View</em>'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return a new object of class '<em>CAFT Realization View</em>'.
+	 * @generated
+	 */
+	CAFTRealizationView createCAFTRealizationView();
+
+	/**
 	 * Returns a new object of class '<em>System View</em>'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->

@@ -8,6 +8,7 @@ import org.eclipse.emf.ecore.EObject;
 
 import org.eclipse.uml2.uml.InstanceSpecification;
 import org.eclipse.uml2.uml.Property;
+import org.polarsys.chess.chessmlprofile.Core.CHESSViews.CAFTRealizationView;
 
 /**
  * <!-- begin-user-doc -->
@@ -26,6 +27,7 @@ import org.eclipse.uml2.uml.Property;
  *   <li>{@link org.polarsys.chess.contracts.profile.chesscontract.ComponentInstance#getBase_Property <em>Base Property</em>}</li>
  *   <li>{@link org.polarsys.chess.contracts.profile.chesscontract.ComponentInstance#getWeakGuarantees <em>Weak Guarantees</em>}</li>
  *   <li>{@link org.polarsys.chess.contracts.profile.chesscontract.ComponentInstance#getBase_InstanceSpecification <em>Base Instance Specification</em>}</li>
+ *   <li>{@link org.polarsys.chess.contracts.profile.chesscontract.ComponentInstance#getPrefRV <em>Pref RV</em>}</li>
  * </ul>
  *
  * @see org.polarsys.chess.contracts.profile.chesscontract.CHESSContractPackage#getComponentInstance()
@@ -88,5 +90,31 @@ public interface ComponentInstance extends EObject {
 	 * @generated
 	 */
 	void setBase_InstanceSpecification(InstanceSpecification value);
+
+	/**
+	 * Returns the value of the '<em><b>Pref RV</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <p>
+	 * If the meaning of the '<em>Pref RV</em>' reference isn't clear,
+	 * there really should be more of a description here...
+	 * </p>
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Pref RV</em>' reference.
+	 * @see #setPrefRV(CAFTRealizationView)
+	 * @see org.polarsys.chess.contracts.profile.chesscontract.CHESSContractPackage#getComponentInstance_PrefRV()
+	 * @model ordered="false"
+	 * @generated
+	 */
+	CAFTRealizationView getPrefRV();
+
+	/**
+	 * Sets the value of the '{@link org.polarsys.chess.contracts.profile.chesscontract.ComponentInstance#getPrefRV <em>Pref RV</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Pref RV</em>' reference.
+	 * @see #getPrefRV()
+	 * @generated
+	 */
+	void setPrefRV(CAFTRealizationView value);
 
 } // ComponentInstance

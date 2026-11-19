@@ -8,10 +8,9 @@ import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.uml2.uml.Transition;
 
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.DependabilityThreatImpl;
 import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.InternalFault;
 import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage;
 
@@ -30,7 +29,7 @@ import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Threat
  *
  * @generated
  */
-public class InternalFaultImpl extends MinimalEObjectImpl.Container implements InternalFault {
+public class InternalFaultImpl extends DependabilityThreatImpl implements InternalFault {
 	/**
 	 * The default value of the '{@link #getOccurrence() <em>Occurrence</em>}' attribute.
 	 * <!-- begin-user-doc -->

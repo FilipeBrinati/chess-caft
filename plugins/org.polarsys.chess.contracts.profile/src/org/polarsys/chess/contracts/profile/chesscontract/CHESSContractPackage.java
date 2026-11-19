@@ -99,13 +99,22 @@ public interface CHESSContractPackage extends EPackage {
 	int COMPONENT_INSTANCE__BASE_INSTANCE_SPECIFICATION = 2;
 
 	/**
+	 * The feature id for the '<em><b>Pref RV</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int COMPONENT_INSTANCE__PREF_RV = 3;
+
+	/**
 	 * The number of structural features of the '<em>Component Instance</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int COMPONENT_INSTANCE_FEATURE_COUNT = 3;
+	int COMPONENT_INSTANCE_FEATURE_COUNT = 4;
 
 	/**
 	 * The number of operations of the '<em>Component Instance</em>' class.
@@ -439,6 +448,24 @@ public interface CHESSContractPackage extends EPackage {
 	int CONTRACT_REFINEMENT_ANALYSIS_CONTEXT_FEATURE_COUNT = GQAMPackage.GA_ANALYSIS_CONTEXT_FEATURE_COUNT + 1;
 
 	
+	/**
+	 * The number of operations of the '<em>Contract Refinement Analysis Context</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated NOT
+	 * @ordered
+	 */
+	//int CONTRACT_REFINEMENT_ANALYSIS_CONTEXT_OPERATION_COUNT = GQAMPackage.GA_ANALYSIS_CONTEXT_OPERATION_COUNT + 0;
+	//The original version started showing errors for some reason with the GA in specific:
+	/*
+	 GA_ANALYSIS_CONTEXT_OPERATION_COUNT cannot be resolved or is not a field	
+	 CHESSContractPackage.java	
+	 /org.polarsys.chess.contracts.profile/src/org/polarsys/chess/contracts/profile/chesscontract	
+	 line 458	
+	 Java Problem
+	 */
+	int CONTRACT_REFINEMENT_ANALYSIS_CONTEXT_OPERATION_COUNT = 0;
+
 	/**
 	 * The number of operations of the '<em>Contract Refinement Analysis Context</em>' class.
 	 * <!-- begin-user-doc -->
@@ -981,6 +1008,17 @@ public interface CHESSContractPackage extends EPackage {
 	EReference getComponentInstance_Base_InstanceSpecification();
 
 	/**
+	 * Returns the meta object for the reference '{@link org.polarsys.chess.contracts.profile.chesscontract.ComponentInstance#getPrefRV <em>Pref RV</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference '<em>Pref RV</em>'.
+	 * @see org.polarsys.chess.contracts.profile.chesscontract.ComponentInstance#getPrefRV()
+	 * @see #getComponentInstance()
+	 * @generated
+	 */
+	EReference getComponentInstance_PrefRV();
+
+	/**
 	 * Returns the meta object for class '{@link org.polarsys.chess.contracts.profile.chesscontract.ContractProperty <em>Contract Property</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1498,6 +1536,14 @@ public interface CHESSContractPackage extends EPackage {
 		 * @generated
 		 */
 		EReference COMPONENT_INSTANCE__BASE_INSTANCE_SPECIFICATION = eINSTANCE.getComponentInstance_Base_InstanceSpecification();
+
+		/**
+		 * The meta object literal for the '<em><b>Pref RV</b></em>' reference feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference COMPONENT_INSTANCE__PREF_RV = eINSTANCE.getComponentInstance_PrefRV();
 
 		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.contracts.profile.chesscontract.impl.ContractPropertyImpl <em>Contract Property</em>}' class.

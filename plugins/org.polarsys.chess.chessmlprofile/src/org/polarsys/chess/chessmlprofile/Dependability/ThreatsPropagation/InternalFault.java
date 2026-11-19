@@ -2,9 +2,8 @@
  */
 package org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation;
 
-import org.eclipse.emf.ecore.EObject;
-
 import org.eclipse.uml2.uml.Transition;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.DependabilityThreat;
 
 /**
  * <!-- begin-user-doc -->
@@ -24,7 +23,7 @@ import org.eclipse.uml2.uml.Transition;
  * @model
  * @generated
  */
-public interface InternalFault extends EObject {
+public interface InternalFault extends DependabilityThreat {
 	/**
 	 * Returns the value of the '<em><b>Occurrence</b></em>' attribute.
 	 * <!-- begin-user-doc -->
