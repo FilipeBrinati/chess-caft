@@ -4398,7 +4398,7 @@ See also FLABehavior and SimpleStochasticBehavior.</body>
           <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_eojho6kzEey3VMHRlTVEnA" name="unauthorizedDenialOfService"/>
         </packagedElement>
       </packagedElement>
-      <packagedElement xmi:type="uml:Profile" xmi:id="_5g4wEDQ3EeC0ueejuetpgA" name="ThreatsPropagation" URI="http://CHESS/Dependability/ThreatsPropagation" metaclassReference="_AGLpEDQ4EeC0ueejuetpgA _EsXKADQ4EeC0ueejuetpgA _YOEPEDQ4EeC0ueejuetpgA _T6fIcMvmEeSajLw6mg2A8Q _-JLxoM2NEeSrt5YehnIlig">
+      <packagedElement xmi:type="uml:Profile" xmi:id="_5g4wEDQ3EeC0ueejuetpgA" name="ThreatsPropagation" URI="http://CHESS/Dependability/ThreatsPropagation" metaclassReference="_AGLpEDQ4EeC0ueejuetpgA _EsXKADQ4EeC0ueejuetpgA _YOEPEDQ4EeC0ueejuetpgA _T6fIcMvmEeSajLw6mg2A8Q _-JLxoM2NEeSrt5YehnIlig _CAFT77c495de2f484ac9992c996043d9e2ee">
         <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_ljHn0DQ8EeC0ueejuetpgA" source="http://www.eclipse.org/uml2/2.0.0/UML">
           <contents xmi:type="ecore:EPackage" xmi:id="_aeBTcI5vEeOjpOW2pJw89Q" name="ThreatsPropagation" nsURI="http://CHESS/Dependability/ThreatsPropagation" nsPrefix="ThreatsPropagation">
             <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_ai3-QI5vEeOjpOW2pJw89Q" source="PapyrusVersion">
@@ -6276,7 +6276,7 @@ See also FLABehavior and SimpleStochasticBehavior.</body>
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT8b0a0ff6df024823b7c8ace78219840e" value="*"/>
           </ownedAttribute>
         </packagedElement>
-        <packagedElement xmi:type="uml:Class" xmi:id="_gKLl0KnKEey3VMHRlTVEnA" name="AttackScenario">
+        <packagedElement xmi:type="uml:Stereotype" xmi:id="_gKLl0KnKEey3VMHRlTVEnA" name="AttackScenario">
           <ownedAttribute xmi:type="uml:Property" xmi:id="_CAFTc95768ca01224ed38297851d2b574056" name="riskValue">
             <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
             <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFTc0aee3c5f4d5416ba6a5d32bab09b4f1"/>
@@ -6288,7 +6288,7 @@ See also FLABehavior and SimpleStochasticBehavior.</body>
           <ownedAttribute xmi:type="uml:Property" xmi:id="_i7kvYKnKEey3VMHRlTVEnA" name="probSuccess">
             <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
           </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="_ptRssKnKEey3VMHRlTVEnA" name="base_Interaction">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_ptRssKnKEey3VMHRlTVEnA" name="base_Interaction" association="_CAFT94e2ebb417254526a93b4181858ff668">
             <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Interaction"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="_CAFTe0df38de78ff4921bc2c2cddb2c6ae66" name="threatCategory" type="_CAFTedd390af97d3499c81e25dc7417c32c2">
@@ -6312,6 +6312,12 @@ See also FLABehavior and SimpleStochasticBehavior.</body>
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFTc17c46c2a0734d978619bbc2e6338b75" value="1"/>
           </ownedAttribute>
         </packagedElement>
+        <packagedElement xmi:type="uml:Extension" xmi:id="_CAFT94e2ebb417254526a93b4181858ff668" name="E_AttackScenario_Interaction1" memberEnd="_CAFT4cf4340705ea42bea3cabf226657a78b _ptRssKnKEey3VMHRlTVEnA">
+          <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_CAFT4cf4340705ea42bea3cabf226657a78b" name="extension_AttackScenario" type="_gKLl0KnKEey3VMHRlTVEnA" aggregation="composite" association="_CAFT94e2ebb417254526a93b4181858ff668"/>
+        </packagedElement>
+        <elementImport xmi:id="_CAFT77c495de2f484ac9992c996043d9e2ee" alias="Interaction">
+          <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Interaction"/>
+        </elementImport>
       </packagedElement>
       <packagedElement xmi:type="uml:Profile" xmi:id="_kJICMFiIEeGbwa2cK55fPQ" name="MitigationMeans" URI="http://CHESS.Dependability/MitigationMeans" metaclassReference="_YoYtcFiJEeG7ipvuc3Lqcg">
         <elementImport xmi:type="uml:ElementImport" xmi:id="_YoYtcFiJEeG7ipvuc3Lqcg" alias="Connector">
