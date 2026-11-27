@@ -1118,6 +1118,7 @@
         <genClasses xsi:type="genmodel:GenClass" ecoreClass="chessmlprofile.ecore#//CAFT/Components/CAFTPort">
           <genFeatures xsi:type="genmodel:GenFeature" notify="false" createChild="false"
               propertySortChoices="true" ecoreFeature="ecore:EReference chessmlprofile.ecore#//CAFT/Components/CAFTPort/mappedPort"/>
+          <genFeatures xsi:type="genmodel:GenFeature" createChild="false" ecoreFeature="ecore:EAttribute chessmlprofile.ecore#//CAFT/Components/CAFTPort/isBoundary"/>
         </genClasses>
         <genClasses xsi:type="genmodel:GenClass" ecoreClass="chessmlprofile.ecore#//CAFT/Components/Item">
           <genFeatures xsi:type="genmodel:GenFeature" notify="false" createChild="false"

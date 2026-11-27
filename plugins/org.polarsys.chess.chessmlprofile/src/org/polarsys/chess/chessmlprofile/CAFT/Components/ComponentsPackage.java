@@ -2,6 +2,7 @@
  */
 package org.polarsys.chess.chessmlprofile.CAFT.Components;
 
+import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
@@ -233,13 +234,22 @@ public interface ComponentsPackage extends EPackage {
 	int CAFT_PORT__MAPPED_PORT = GCMPackage.FLOW_PORT_FEATURE_COUNT + 2;
 
 	/**
+	 * The feature id for the '<em><b>Is Boundary</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CAFT_PORT__IS_BOUNDARY = GCMPackage.FLOW_PORT_FEATURE_COUNT + 3;
+
+	/**
 	 * The number of structural features of the '<em>CAFT Port</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CAFT_PORT_FEATURE_COUNT = GCMPackage.FLOW_PORT_FEATURE_COUNT + 3;
+	int CAFT_PORT_FEATURE_COUNT = GCMPackage.FLOW_PORT_FEATURE_COUNT + 4;
 
 	/**
 	 * The number of operations of the '<em>CAFT Port</em>' class.
@@ -393,6 +403,17 @@ public interface ComponentsPackage extends EPackage {
 	EReference getCAFTPort_MappedPort();
 
 	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.CAFT.Components.CAFTPort#isBoundary <em>Is Boundary</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Is Boundary</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Components.CAFTPort#isBoundary()
+	 * @see #getCAFTPort()
+	 * @generated
+	 */
+	EAttribute getCAFTPort_IsBoundary();
+
+	/**
 	 * Returns the meta object for class '{@link org.polarsys.chess.chessmlprofile.CAFT.Components.Item <em>Item</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -525,6 +546,14 @@ public interface ComponentsPackage extends EPackage {
 		 * @generated
 		 */
 		EReference CAFT_PORT__MAPPED_PORT = eINSTANCE.getCAFTPort_MappedPort();
+
+		/**
+		 * The meta object literal for the '<em><b>Is Boundary</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute CAFT_PORT__IS_BOUNDARY = eINSTANCE.getCAFTPort_IsBoundary();
 
 		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.CAFT.Components.impl.ItemImpl <em>Item</em>}' class.

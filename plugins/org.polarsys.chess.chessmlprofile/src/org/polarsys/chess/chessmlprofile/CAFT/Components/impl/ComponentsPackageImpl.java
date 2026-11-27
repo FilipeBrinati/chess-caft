@@ -2,6 +2,7 @@
  */
 package org.polarsys.chess.chessmlprofile.CAFT.Components.impl;
 
+import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
@@ -428,6 +429,16 @@ public class ComponentsPackageImpl extends EPackageImpl implements ComponentsPac
 	 * @generated
 	 */
 	@Override
+	public EAttribute getCAFTPort_IsBoundary() {
+		return (EAttribute)caftPortEClass.getEStructuralFeatures().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public EClass getItem() {
 		return itemEClass;
 	}
@@ -500,6 +511,7 @@ public class ComponentsPackageImpl extends EPackageImpl implements ComponentsPac
 
 		caftPortEClass = createEClass(CAFT_PORT);
 		createEReference(caftPortEClass, CAFT_PORT__MAPPED_PORT);
+		createEAttribute(caftPortEClass, CAFT_PORT__IS_BOUNDARY);
 
 		itemEClass = createEClass(ITEM);
 		createEReference(itemEClass, ITEM__BASE_COMPONENT);
@@ -538,6 +550,7 @@ public class ComponentsPackageImpl extends EPackageImpl implements ComponentsPac
 		GCMPackage theGCMPackage = (GCMPackage)EPackage.Registry.INSTANCE.getEPackage(GCMPackage.eNS_URI);
 		TreePackage theTreePackage = (TreePackage)EPackage.Registry.INSTANCE.getEPackage(TreePackage.eNS_URI);
 		UMLPackage theUMLPackage = (UMLPackage)EPackage.Registry.INSTANCE.getEPackage(UMLPackage.eNS_URI);
+		TypesPackage theTypesPackage = (TypesPackage)EPackage.Registry.INSTANCE.getEPackage(TypesPackage.eNS_URI);
 		SecurityPackage theSecurityPackage = (SecurityPackage)EPackage.Registry.INSTANCE.getEPackage(SecurityPackage.eNS_URI);
 
 		// Create type parameters
@@ -559,6 +572,7 @@ public class ComponentsPackageImpl extends EPackageImpl implements ComponentsPac
 
 		initEClass(caftPortEClass, CAFTPort.class, "CAFTPort", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getCAFTPort_MappedPort(), theUMLPackage.getPort(), null, "mappedPort", null, 0, 1, CAFTPort.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getCAFTPort_IsBoundary(), theTypesPackage.getBoolean(), "isBoundary", "false", 0, 1, CAFTPort.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		initEClass(itemEClass, Item.class, "Item", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getItem_Base_Component(), theUMLPackage.getComponent(), null, "base_Component", null, 1, 1, Item.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);

@@ -9909,6 +9909,12 @@ In case of base Comment, its usage is the same of the CHRTSpecification.</body>
             <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFTbe6ab5ca54b141bb8925eb5069e4d443"/>
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT9616621ba9bc43ed928d409f2419dcba" value="1"/>
           </ownedAttribute>
+          <ownedAttribute xmi:id="_CAFT62efc48c0b6f439f916c35652e730005" name="isBoundary">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFTb1717289916f4d8ba34decb9a7ca8c39"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT551d2dd9bd8b4d289ac9963745fbbfed" value="1"/>
+            <defaultValue xmi:type="uml:LiteralBoolean" xmi:id="_CAFT415acd506821425b8825eb312a3835ac"/>
+          </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:type="uml:Stereotype" xmi:id="_CAFT409189ca11244a649f639bb7087dcdd5" name="Item">
           <ownedAttribute xmi:id="_CAFTa09101b981974c3cb5581c2fa862359a" name="base_Component" association="_CAFTe388850e79454e5eab3c8cd722b30a40">

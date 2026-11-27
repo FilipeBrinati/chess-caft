@@ -36,6 +36,7 @@ import org.polarsys.chess.chessmlprofile.CAFT.Tree.TreePackage;
  *   <li>{@link org.polarsys.chess.chessmlprofile.CAFT.Components.impl.CAFTPortImpl#isCCE <em>Is CCE</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.CAFT.Components.impl.CAFTPortImpl#getCcEvents <em>Cc Events</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.CAFT.Components.impl.CAFTPortImpl#getMappedPort <em>Mapped Port</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.CAFT.Components.impl.CAFTPortImpl#isBoundary <em>Is Boundary</em>}</li>
  * </ul>
  *
  * @generated
@@ -80,6 +81,26 @@ public class CAFTPortImpl extends FlowPortImpl implements CAFTPort {
 	 * @ordered
 	 */
 	protected Port mappedPort;
+
+	/**
+	 * The default value of the '{@link #isBoundary() <em>Is Boundary</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #isBoundary()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final boolean IS_BOUNDARY_EDEFAULT = false;
+
+	/**
+	 * The cached value of the '{@link #isBoundary() <em>Is Boundary</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #isBoundary()
+	 * @generated
+	 * @ordered
+	 */
+	protected boolean isBoundary = IS_BOUNDARY_EDEFAULT;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -182,6 +203,29 @@ public class CAFTPortImpl extends FlowPortImpl implements CAFTPort {
 	 * @generated
 	 */
 	@Override
+	public boolean isBoundary() {
+		return isBoundary;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setIsBoundary(boolean newIsBoundary) {
+		boolean oldIsBoundary = isBoundary;
+		isBoundary = newIsBoundary;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, ComponentsPackage.CAFT_PORT__IS_BOUNDARY, oldIsBoundary, isBoundary));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 			case ComponentsPackage.CAFT_PORT__IS_CCE:
@@ -191,6 +235,8 @@ public class CAFTPortImpl extends FlowPortImpl implements CAFTPort {
 			case ComponentsPackage.CAFT_PORT__MAPPED_PORT:
 				if (resolve) return getMappedPort();
 				return basicGetMappedPort();
+			case ComponentsPackage.CAFT_PORT__IS_BOUNDARY:
+				return isBoundary();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -214,6 +260,9 @@ public class CAFTPortImpl extends FlowPortImpl implements CAFTPort {
 			case ComponentsPackage.CAFT_PORT__MAPPED_PORT:
 				setMappedPort((Port)newValue);
 				return;
+			case ComponentsPackage.CAFT_PORT__IS_BOUNDARY:
+				setIsBoundary((Boolean)newValue);
+				return;
 		}
 		super.eSet(featureID, newValue);
 	}
@@ -235,6 +284,9 @@ public class CAFTPortImpl extends FlowPortImpl implements CAFTPort {
 			case ComponentsPackage.CAFT_PORT__MAPPED_PORT:
 				setMappedPort((Port)null);
 				return;
+			case ComponentsPackage.CAFT_PORT__IS_BOUNDARY:
+				setIsBoundary(IS_BOUNDARY_EDEFAULT);
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -253,6 +305,8 @@ public class CAFTPortImpl extends FlowPortImpl implements CAFTPort {
 				return ccEvents != null && !ccEvents.isEmpty();
 			case ComponentsPackage.CAFT_PORT__MAPPED_PORT:
 				return mappedPort != null;
+			case ComponentsPackage.CAFT_PORT__IS_BOUNDARY:
+				return isBoundary != IS_BOUNDARY_EDEFAULT;
 		}
 		return super.eIsSet(featureID);
 	}
@@ -303,6 +357,8 @@ public class CAFTPortImpl extends FlowPortImpl implements CAFTPort {
 		StringBuilder result = new StringBuilder(super.toString());
 		result.append(" (isCCE: ");
 		result.append(isCCE);
+		result.append(", isBoundary: ");
+		result.append(isBoundary);
 		result.append(')');
 		return result.toString();
 	}

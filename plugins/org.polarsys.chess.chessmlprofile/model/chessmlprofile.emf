@@ -1164,6 +1164,7 @@ package CAFT {
 
 		class CAFTPort extends MARTE.MARTE_DesignModel.GCM.FlowPort, CAFT.Tree.Event {
 			!ordered ref uml.Port mappedPort;
+			!ordered attr types.Boolean isBoundary = "false";
 		}
 
 		class Item {
