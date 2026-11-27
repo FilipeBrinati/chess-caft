@@ -2,14 +2,17 @@
  */
 package org.polarsys.chess.chessmlprofile.CAFT.Components.impl;
 
+import java.util.Collection;
 import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.notify.NotificationChain;
 
+import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 
+import org.eclipse.emf.ecore.util.EObjectResolvingEList;
 import org.polarsys.chess.chessmlprofile.CAFT.Components.CAFTComponent;
 import org.polarsys.chess.chessmlprofile.CAFT.Components.ComponentsPackage;
 
@@ -18,6 +21,7 @@ import org.polarsys.chess.chessmlprofile.CAFT.Levels.CAL;
 
 import org.polarsys.chess.chessmlprofile.ComponentModel.impl.ComponentImplementationImpl;
 
+import org.polarsys.chess.chessmlprofile.Core.CHESSViews.CAFTRealizationView;
 import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.FailureMode;
 
 /**
@@ -31,6 +35,8 @@ import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.Failu
  *   <li>{@link org.polarsys.chess.chessmlprofile.CAFT.Components.impl.CAFTComponentImpl#getHazard <em>Hazard</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.CAFT.Components.impl.CAFTComponentImpl#getRequiredSafetyLevel <em>Required Safety Level</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.CAFT.Components.impl.CAFTComponentImpl#getRequiredSecurityLevel <em>Required Security Level</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.CAFT.Components.impl.CAFTComponentImpl#getRealizationViews <em>Realization Views</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.CAFT.Components.impl.CAFTComponentImpl#getPreferredRV <em>Preferred RV</em>}</li>
  * </ul>
  *
  * @generated
@@ -65,6 +71,26 @@ public class CAFTComponentImpl extends ComponentImplementationImpl implements CA
 	 * @ordered
 	 */
 	protected CAL requiredSecurityLevel;
+
+	/**
+	 * The cached value of the '{@link #getRealizationViews() <em>Realization Views</em>}' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getRealizationViews()
+	 * @generated
+	 * @ordered
+	 */
+	protected EList<CAFTRealizationView> realizationViews;
+
+	/**
+	 * The cached value of the '{@link #getPreferredRV() <em>Preferred RV</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getPreferredRV()
+	 * @generated
+	 * @ordered
+	 */
+	protected CAFTRealizationView preferredRV;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -221,6 +247,59 @@ public class CAFTComponentImpl extends ComponentImplementationImpl implements CA
 	 * @generated
 	 */
 	@Override
+	public EList<CAFTRealizationView> getRealizationViews() {
+		if (realizationViews == null) {
+			realizationViews = new EObjectResolvingEList<CAFTRealizationView>(CAFTRealizationView.class, this, ComponentsPackage.CAFT_COMPONENT__REALIZATION_VIEWS);
+		}
+		return realizationViews;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public CAFTRealizationView getPreferredRV() {
+		if (preferredRV != null && preferredRV.eIsProxy()) {
+			InternalEObject oldPreferredRV = (InternalEObject)preferredRV;
+			preferredRV = (CAFTRealizationView)eResolveProxy(oldPreferredRV);
+			if (preferredRV != oldPreferredRV) {
+				if (eNotificationRequired())
+					eNotify(new ENotificationImpl(this, Notification.RESOLVE, ComponentsPackage.CAFT_COMPONENT__PREFERRED_RV, oldPreferredRV, preferredRV));
+			}
+		}
+		return preferredRV;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public CAFTRealizationView basicGetPreferredRV() {
+		return preferredRV;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setPreferredRV(CAFTRealizationView newPreferredRV) {
+		CAFTRealizationView oldPreferredRV = preferredRV;
+		preferredRV = newPreferredRV;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, ComponentsPackage.CAFT_COMPONENT__PREFERRED_RV, oldPreferredRV, preferredRV));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
 		switch (featureID) {
 			case ComponentsPackage.CAFT_COMPONENT__REQUIRED_SAFETY_LEVEL:
@@ -246,6 +325,11 @@ public class CAFTComponentImpl extends ComponentImplementationImpl implements CA
 				return getRequiredSafetyLevel();
 			case ComponentsPackage.CAFT_COMPONENT__REQUIRED_SECURITY_LEVEL:
 				return getRequiredSecurityLevel();
+			case ComponentsPackage.CAFT_COMPONENT__REALIZATION_VIEWS:
+				return getRealizationViews();
+			case ComponentsPackage.CAFT_COMPONENT__PREFERRED_RV:
+				if (resolve) return getPreferredRV();
+				return basicGetPreferredRV();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -255,6 +339,7 @@ public class CAFTComponentImpl extends ComponentImplementationImpl implements CA
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	@SuppressWarnings("unchecked")
 	@Override
 	public void eSet(int featureID, Object newValue) {
 		switch (featureID) {
@@ -266,6 +351,13 @@ public class CAFTComponentImpl extends ComponentImplementationImpl implements CA
 				return;
 			case ComponentsPackage.CAFT_COMPONENT__REQUIRED_SECURITY_LEVEL:
 				setRequiredSecurityLevel((CAL)newValue);
+				return;
+			case ComponentsPackage.CAFT_COMPONENT__REALIZATION_VIEWS:
+				getRealizationViews().clear();
+				getRealizationViews().addAll((Collection<? extends CAFTRealizationView>)newValue);
+				return;
+			case ComponentsPackage.CAFT_COMPONENT__PREFERRED_RV:
+				setPreferredRV((CAFTRealizationView)newValue);
 				return;
 		}
 		super.eSet(featureID, newValue);
@@ -288,6 +380,12 @@ public class CAFTComponentImpl extends ComponentImplementationImpl implements CA
 			case ComponentsPackage.CAFT_COMPONENT__REQUIRED_SECURITY_LEVEL:
 				setRequiredSecurityLevel((CAL)null);
 				return;
+			case ComponentsPackage.CAFT_COMPONENT__REALIZATION_VIEWS:
+				getRealizationViews().clear();
+				return;
+			case ComponentsPackage.CAFT_COMPONENT__PREFERRED_RV:
+				setPreferredRV((CAFTRealizationView)null);
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -306,6 +404,10 @@ public class CAFTComponentImpl extends ComponentImplementationImpl implements CA
 				return requiredSafetyLevel != null;
 			case ComponentsPackage.CAFT_COMPONENT__REQUIRED_SECURITY_LEVEL:
 				return requiredSecurityLevel != null;
+			case ComponentsPackage.CAFT_COMPONENT__REALIZATION_VIEWS:
+				return realizationViews != null && !realizationViews.isEmpty();
+			case ComponentsPackage.CAFT_COMPONENT__PREFERRED_RV:
+				return preferredRV != null;
 		}
 		return super.eIsSet(featureID);
 	}

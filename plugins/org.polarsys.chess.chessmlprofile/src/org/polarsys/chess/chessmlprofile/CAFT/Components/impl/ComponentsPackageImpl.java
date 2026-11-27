@@ -388,6 +388,26 @@ public class ComponentsPackageImpl extends EPackageImpl implements ComponentsPac
 	 * @generated
 	 */
 	@Override
+	public EReference getCAFTComponent_RealizationViews() {
+		return (EReference)caftComponentEClass.getEStructuralFeatures().get(3);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EReference getCAFTComponent_PreferredRV() {
+		return (EReference)caftComponentEClass.getEStructuralFeatures().get(4);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public EClass getCAFTPort() {
 		return caftPortEClass;
 	}
@@ -475,6 +495,8 @@ public class ComponentsPackageImpl extends EPackageImpl implements ComponentsPac
 		createEReference(caftComponentEClass, CAFT_COMPONENT__HAZARD);
 		createEReference(caftComponentEClass, CAFT_COMPONENT__REQUIRED_SAFETY_LEVEL);
 		createEReference(caftComponentEClass, CAFT_COMPONENT__REQUIRED_SECURITY_LEVEL);
+		createEReference(caftComponentEClass, CAFT_COMPONENT__REALIZATION_VIEWS);
+		createEReference(caftComponentEClass, CAFT_COMPONENT__PREFERRED_RV);
 
 		caftPortEClass = createEClass(CAFT_PORT);
 		createEReference(caftPortEClass, CAFT_PORT__MAPPED_PORT);
@@ -512,6 +534,7 @@ public class ComponentsPackageImpl extends EPackageImpl implements ComponentsPac
 		ComponentModelPackage theComponentModelPackage = (ComponentModelPackage)EPackage.Registry.INSTANCE.getEPackage(ComponentModelPackage.eNS_URI);
 		DependableComponentPackage theDependableComponentPackage = (DependableComponentPackage)EPackage.Registry.INSTANCE.getEPackage(DependableComponentPackage.eNS_URI);
 		LevelsPackage theLevelsPackage = (LevelsPackage)EPackage.Registry.INSTANCE.getEPackage(LevelsPackage.eNS_URI);
+		CHESSViewsPackage theCHESSViewsPackage = (CHESSViewsPackage)EPackage.Registry.INSTANCE.getEPackage(CHESSViewsPackage.eNS_URI);
 		GCMPackage theGCMPackage = (GCMPackage)EPackage.Registry.INSTANCE.getEPackage(GCMPackage.eNS_URI);
 		TreePackage theTreePackage = (TreePackage)EPackage.Registry.INSTANCE.getEPackage(TreePackage.eNS_URI);
 		UMLPackage theUMLPackage = (UMLPackage)EPackage.Registry.INSTANCE.getEPackage(UMLPackage.eNS_URI);
@@ -531,6 +554,8 @@ public class ComponentsPackageImpl extends EPackageImpl implements ComponentsPac
 		initEReference(getCAFTComponent_Hazard(), theDependableComponentPackage.getFailureMode(), null, "hazard", null, 0, 1, CAFTComponent.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEReference(getCAFTComponent_RequiredSafetyLevel(), theLevelsPackage.getASIL(), null, "requiredSafetyLevel", null, 0, 1, CAFTComponent.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEReference(getCAFTComponent_RequiredSecurityLevel(), theLevelsPackage.getCAL(), null, "requiredSecurityLevel", null, 0, 1, CAFTComponent.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEReference(getCAFTComponent_RealizationViews(), theCHESSViewsPackage.getCAFTRealizationView(), null, "realizationViews", null, 0, -1, CAFTComponent.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEReference(getCAFTComponent_PreferredRV(), theCHESSViewsPackage.getCAFTRealizationView(), null, "preferredRV", null, 0, 1, CAFTComponent.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		initEClass(caftPortEClass, CAFTPort.class, "CAFTPort", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getCAFTPort_MappedPort(), theUMLPackage.getPort(), null, "mappedPort", null, 0, 1, CAFTPort.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);

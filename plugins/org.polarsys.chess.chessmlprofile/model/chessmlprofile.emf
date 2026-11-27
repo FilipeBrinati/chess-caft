@@ -1158,6 +1158,8 @@ package CAFT {
 			!ordered ref Dependability.DependableComponent.FailureMode hazard;
 			!ordered val CAFT.Levels.ASIL requiredSafetyLevel;
 			!ordered val CAFT.Levels.CAL requiredSecurityLevel;
+			!ordered ref Core.CHESSViews.CAFTRealizationView[*] realizationViews;
+			!ordered ref Core.CHESSViews.CAFTRealizationView preferredRV;
 		}
 
 		class CAFTPort extends MARTE.MARTE_DesignModel.GCM.FlowPort, CAFT.Tree.Event {

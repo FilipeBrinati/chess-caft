@@ -1110,6 +1110,10 @@
               createChild="true" ecoreFeature="ecore:EReference chessmlprofile.ecore#//CAFT/Components/CAFTComponent/requiredSafetyLevel"/>
           <genFeatures xsi:type="genmodel:GenFeature" property="None" children="true"
               createChild="true" ecoreFeature="ecore:EReference chessmlprofile.ecore#//CAFT/Components/CAFTComponent/requiredSecurityLevel"/>
+          <genFeatures xsi:type="genmodel:GenFeature" notify="false" createChild="false"
+              propertySortChoices="true" ecoreFeature="ecore:EReference chessmlprofile.ecore#//CAFT/Components/CAFTComponent/realizationViews"/>
+          <genFeatures xsi:type="genmodel:GenFeature" notify="false" createChild="false"
+              propertySortChoices="true" ecoreFeature="ecore:EReference chessmlprofile.ecore#//CAFT/Components/CAFTComponent/preferredRV"/>
         </genClasses>
         <genClasses xsi:type="genmodel:GenClass" ecoreClass="chessmlprofile.ecore#//CAFT/Components/CAFTPort">
           <genFeatures xsi:type="genmodel:GenFeature" notify="false" createChild="false"

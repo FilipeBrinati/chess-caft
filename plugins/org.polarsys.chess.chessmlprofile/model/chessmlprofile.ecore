@@ -1313,6 +1313,10 @@
             ordered="false" eType="#//CAFT/Levels/ASIL" containment="true"/>
         <eStructuralFeatures xsi:type="ecore:EReference" name="requiredSecurityLevel"
             ordered="false" eType="#//CAFT/Levels/CAL" containment="true"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="realizationViews" ordered="false"
+            upperBound="-1" eType="#//Core/CHESSViews/CAFTRealizationView"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="preferredRV" ordered="false"
+            eType="#//Core/CHESSViews/CAFTRealizationView"/>
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="CAFTPort" eSuperTypes="../../org.eclipse.papyrus.marte.static.profile/resources/MARTE.ecore#//MARTE_DesignModel/GCM/FlowPort #//CAFT/Tree/Event">
         <eStructuralFeatures xsi:type="ecore:EReference" name="mappedPort" ordered="false"

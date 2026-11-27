@@ -9890,6 +9890,14 @@ In case of base Comment, its usage is the same of the CHRTSpecification.</body>
             <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFT61b5cbd797874e5f86a550b9a56ae884"/>
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT1cfb4e4561634f4283feb130e48b0006" value="1"/>
           </ownedAttribute>
+          <ownedAttribute xmi:id="_CAFT9ef7c22df6b94b9cbe94d3839dc2624b" name="realizationViews" type="_LLfYwN-lEfGitdeFsP4Gtw">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFT80564b75163649a0924ea3ac6fcc875e"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT93b1567d70e84113bce3be867a68f4b5" value="*"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="_CAFT13ec7358717f4205a5b1ade847ddf052" name="preferredRV" type="_LLfYwN-lEfGitdeFsP4Gtw">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CAFTdcdb58cd30694c3aab8b3a93afff4ec2"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CAFT3348419ee376468d90ac141bcf9c60bb" value="1"/>
+          </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:type="uml:Stereotype" xmi:id="_CAFT92cb10dcba2e48e68a4f35658c3d2760" name="CAFTPort">
           <generalization xmi:id="_CAFTf1909c577d68487c85f5d8ea9cd5585e">
