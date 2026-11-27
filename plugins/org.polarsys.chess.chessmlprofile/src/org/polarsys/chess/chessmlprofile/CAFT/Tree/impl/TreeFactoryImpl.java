@@ -79,6 +79,12 @@ public class TreeFactoryImpl extends EFactoryImpl implements TreeFactory {
 				return createGateTypeFromString(eDataType, initialValue);
 			case TreePackage.FAILURE_ORIGIN:
 				return createFailureOriginFromString(eDataType, initialValue);
+			case TreePackage.FAILURE_CAUSE:
+				return createFailureCauseFromString(eDataType, initialValue);
+			case TreePackage.FAILURE_CLASS:
+				return createFailureClassFromString(eDataType, initialValue);
+			case TreePackage.FAULT_TYPE:
+				return createFaultTypeFromString(eDataType, initialValue);
 			default:
 				throw new IllegalArgumentException("The datatype '" + eDataType.getName() + "' is not a valid classifier");
 		}
@@ -98,6 +104,12 @@ public class TreeFactoryImpl extends EFactoryImpl implements TreeFactory {
 				return convertGateTypeToString(eDataType, instanceValue);
 			case TreePackage.FAILURE_ORIGIN:
 				return convertFailureOriginToString(eDataType, instanceValue);
+			case TreePackage.FAILURE_CAUSE:
+				return convertFailureCauseToString(eDataType, instanceValue);
+			case TreePackage.FAILURE_CLASS:
+				return convertFailureClassToString(eDataType, instanceValue);
+			case TreePackage.FAULT_TYPE:
+				return convertFaultTypeToString(eDataType, instanceValue);
 			default:
 				throw new IllegalArgumentException("The datatype '" + eDataType.getName() + "' is not a valid classifier");
 		}
@@ -193,6 +205,66 @@ public class TreeFactoryImpl extends EFactoryImpl implements TreeFactory {
 	 * @generated
 	 */
 	public String convertFailureOriginToString(EDataType eDataType, Object instanceValue) {
+		return instanceValue == null ? null : instanceValue.toString();
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public FailureCause createFailureCauseFromString(EDataType eDataType, String initialValue) {
+		FailureCause result = FailureCause.get(initialValue);
+		if (result == null) throw new IllegalArgumentException("The value '" + initialValue + "' is not a valid enumerator of '" + eDataType.getName() + "'");
+		return result;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public String convertFailureCauseToString(EDataType eDataType, Object instanceValue) {
+		return instanceValue == null ? null : instanceValue.toString();
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public FailureClass createFailureClassFromString(EDataType eDataType, String initialValue) {
+		FailureClass result = FailureClass.get(initialValue);
+		if (result == null) throw new IllegalArgumentException("The value '" + initialValue + "' is not a valid enumerator of '" + eDataType.getName() + "'");
+		return result;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public String convertFailureClassToString(EDataType eDataType, Object instanceValue) {
+		return instanceValue == null ? null : instanceValue.toString();
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public FaultType createFaultTypeFromString(EDataType eDataType, String initialValue) {
+		FaultType result = FaultType.get(initialValue);
+		if (result == null) throw new IllegalArgumentException("The value '" + initialValue + "' is not a valid enumerator of '" + eDataType.getName() + "'");
+		return result;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public String convertFaultTypeToString(EDataType eDataType, Object instanceValue) {
 		return instanceValue == null ? null : instanceValue.toString();
 	}
 

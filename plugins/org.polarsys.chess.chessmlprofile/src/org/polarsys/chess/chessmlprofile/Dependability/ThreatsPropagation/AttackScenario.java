@@ -9,6 +9,7 @@ import org.polarsys.chess.chessmlprofile.CAFT.Security.CybersecurityProperty;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.FeasibilityRating;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.ImpactCategory;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.ImpactRating;
+import org.polarsys.chess.chessmlprofile.CAFT.Security.RiskLevel;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.Stride;
 
 /**
@@ -29,6 +30,7 @@ import org.polarsys.chess.chessmlprofile.CAFT.Security.Stride;
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getImpactCategory <em>Impact Category</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getImpactRating <em>Impact Rating</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getFeasibilityRating <em>Feasibility Rating</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getRiskLevel <em>Risk Level</em>}</li>
  * </ul>
  *
  * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage#getAttackScenario()
@@ -284,5 +286,34 @@ public interface AttackScenario extends EObject {
 	 * @generated
 	 */
 	void setFeasibilityRating(FeasibilityRating value);
+
+	/**
+	 * Returns the value of the '<em><b>Risk Level</b></em>' attribute.
+	 * The literals are from the enumeration {@link org.polarsys.chess.chessmlprofile.CAFT.Security.RiskLevel}.
+	 * <!-- begin-user-doc -->
+	 * <p>
+	 * If the meaning of the '<em>Risk Level</em>' attribute isn't clear,
+	 * there really should be more of a description here...
+	 * </p>
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Risk Level</em>' attribute.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Security.RiskLevel
+	 * @see #setRiskLevel(RiskLevel)
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage#getAttackScenario_RiskLevel()
+	 * @model ordered="false"
+	 * @generated
+	 */
+	RiskLevel getRiskLevel();
+
+	/**
+	 * Sets the value of the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getRiskLevel <em>Risk Level</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Risk Level</em>' attribute.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Security.RiskLevel
+	 * @see #getRiskLevel()
+	 * @generated
+	 */
+	void setRiskLevel(RiskLevel value);
 
 } // AttackScenario

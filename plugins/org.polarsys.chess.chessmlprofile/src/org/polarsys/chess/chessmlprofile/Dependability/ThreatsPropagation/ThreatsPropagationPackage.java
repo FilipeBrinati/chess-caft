@@ -909,13 +909,22 @@ public interface ThreatsPropagationPackage extends EPackage {
 	int INTERNAL_FAULT__WEIGHT = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 2;
 
 	/**
+	 * The feature id for the '<em><b>Abstraction</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTERNAL_FAULT__ABSTRACTION = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 3;
+
+	/**
 	 * The number of structural features of the '<em>Internal Fault</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int INTERNAL_FAULT_FEATURE_COUNT = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 3;
+	int INTERNAL_FAULT_FEATURE_COUNT = TreePackage.DEPENDABILITY_THREAT_FEATURE_COUNT + 4;
 
 	/**
 	 * The number of operations of the '<em>Internal Fault</em>' class.
@@ -1364,13 +1373,22 @@ public interface ThreatsPropagationPackage extends EPackage {
 	int ATTACK__FEASIBILITY_RATING = INTERNAL_PROPAGATION_FEATURE_COUNT + 14;
 
 	/**
+	 * The feature id for the '<em><b>Abstraction</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK__ABSTRACTION = INTERNAL_PROPAGATION_FEATURE_COUNT + 15;
+
+	/**
 	 * The number of structural features of the '<em>Attack</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK_FEATURE_COUNT = INTERNAL_PROPAGATION_FEATURE_COUNT + 15;
+	int ATTACK_FEATURE_COUNT = INTERNAL_PROPAGATION_FEATURE_COUNT + 16;
 
 	/**
 	 * The number of operations of the '<em>Attack</em>' class.
@@ -1435,6 +1453,15 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @ordered
 	 */
 	int VULNERABILITY__WEIGHT = INTERNAL_FAULT__WEIGHT;
+
+	/**
+	 * The feature id for the '<em><b>Abstraction</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int VULNERABILITY__ABSTRACTION = INTERNAL_FAULT__ABSTRACTION;
 
 	/**
 	 * The feature id for the '<em><b>Kind</b></em>' attribute.
@@ -1582,13 +1609,22 @@ public interface ThreatsPropagationPackage extends EPackage {
 	int ATTACK_SCENARIO__FEASIBILITY_RATING = 8;
 
 	/**
+	 * The feature id for the '<em><b>Risk Level</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTACK_SCENARIO__RISK_LEVEL = 9;
+
+	/**
 	 * The number of structural features of the '<em>Attack Scenario</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ATTACK_SCENARIO_FEATURE_COUNT = 9;
+	int ATTACK_SCENARIO_FEATURE_COUNT = 10;
 
 	/**
 	 * The number of operations of the '<em>Attack Scenario</em>' class.
@@ -2196,6 +2232,17 @@ public interface ThreatsPropagationPackage extends EPackage {
 	EAttribute getInternalFault_Weight();
 
 	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.InternalFault#getAbstraction <em>Abstraction</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Abstraction</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.InternalFault#getAbstraction()
+	 * @see #getInternalFault()
+	 * @generated
+	 */
+	EAttribute getInternalFault_Abstraction();
+
+	/**
 	 * Returns the meta object for class '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.InternalPropagation <em>Internal Propagation</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2565,6 +2612,17 @@ public interface ThreatsPropagationPackage extends EPackage {
 	EAttribute getAttack_FeasibilityRating();
 
 	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getAbstraction <em>Abstraction</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Abstraction</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getAbstraction()
+	 * @see #getAttack()
+	 * @generated
+	 */
+	EAttribute getAttack_Abstraction();
+
+	/**
 	 * Returns the meta object for class '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Vulnerability <em>Vulnerability</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2726,6 +2784,17 @@ public interface ThreatsPropagationPackage extends EPackage {
 	 * @generated
 	 */
 	EAttribute getAttackScenario_FeasibilityRating();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getRiskLevel <em>Risk Level</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Risk Level</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario#getRiskLevel()
+	 * @see #getAttackScenario()
+	 * @generated
+	 */
+	EAttribute getAttackScenario_RiskLevel();
 
 	/**
 	 * Returns the meta object for class '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ErrorModel <em>Error Model</em>}'.
@@ -3216,6 +3285,14 @@ public interface ThreatsPropagationPackage extends EPackage {
 		EAttribute INTERNAL_FAULT__WEIGHT = eINSTANCE.getInternalFault_Weight();
 
 		/**
+		 * The meta object literal for the '<em><b>Abstraction</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute INTERNAL_FAULT__ABSTRACTION = eINSTANCE.getInternalFault_Abstraction();
+
+		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.InternalPropagationImpl <em>Internal Propagation</em>}' class.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
@@ -3498,6 +3575,14 @@ public interface ThreatsPropagationPackage extends EPackage {
 		EAttribute ATTACK__FEASIBILITY_RATING = eINSTANCE.getAttack_FeasibilityRating();
 
 		/**
+		 * The meta object literal for the '<em><b>Abstraction</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ATTACK__ABSTRACTION = eINSTANCE.getAttack_Abstraction();
+
+		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.VulnerabilityImpl <em>Vulnerability</em>}' class.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
@@ -3620,6 +3705,14 @@ public interface ThreatsPropagationPackage extends EPackage {
 		 * @generated
 		 */
 		EAttribute ATTACK_SCENARIO__FEASIBILITY_RATING = eINSTANCE.getAttackScenario_FeasibilityRating();
+
+		/**
+		 * The meta object literal for the '<em><b>Risk Level</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ATTACK_SCENARIO__RISK_LEVEL = eINSTANCE.getAttackScenario_RiskLevel();
 
 		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.ErrorModelImpl <em>Error Model</em>}' class.

@@ -86,6 +86,20 @@ public class LevelsSwitch<T> extends Switch<T> {
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
+			case LevelsPackage.SIL: {
+				SIL sil = (SIL)theEObject;
+				T result = caseSIL(sil);
+				if (result == null) result = caseAssuranceLevel(sil);
+				if (result == null) result = defaultCase(theEObject);
+				return result;
+			}
+			case LevelsPackage.DAL: {
+				DAL dal = (DAL)theEObject;
+				T result = caseDAL(dal);
+				if (result == null) result = caseAssuranceLevel(dal);
+				if (result == null) result = defaultCase(theEObject);
+				return result;
+			}
 			default: return defaultCase(theEObject);
 		}
 	}
@@ -132,6 +146,36 @@ public class LevelsSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseCAL(CAL object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>SIL</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>SIL</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseSIL(SIL object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>DAL</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>DAL</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseDAL(DAL object) {
 		return null;
 	}
 

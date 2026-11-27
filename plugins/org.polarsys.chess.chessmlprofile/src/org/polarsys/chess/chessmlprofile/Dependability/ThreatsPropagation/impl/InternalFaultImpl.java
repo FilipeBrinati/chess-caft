@@ -10,6 +10,7 @@ import org.eclipse.emf.ecore.InternalEObject;
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 import org.eclipse.uml2.uml.Transition;
 
+import org.polarsys.chess.chessmlprofile.CAFT.Security.CWEAbstraction;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.DependabilityThreatImpl;
 import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.InternalFault;
 import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage;
@@ -25,6 +26,7 @@ import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Threat
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.InternalFaultImpl#getOccurrence <em>Occurrence</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.InternalFaultImpl#getBase_Transition <em>Base Transition</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.InternalFaultImpl#getWeight <em>Weight</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.InternalFaultImpl#getAbstraction <em>Abstraction</em>}</li>
  * </ul>
  *
  * @generated
@@ -79,6 +81,26 @@ public class InternalFaultImpl extends DependabilityThreatImpl implements Intern
 	 * @ordered
 	 */
 	protected double weight = WEIGHT_EDEFAULT;
+
+	/**
+	 * The default value of the '{@link #getAbstraction() <em>Abstraction</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getAbstraction()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final CWEAbstraction ABSTRACTION_EDEFAULT = CWEAbstraction.STANDARD;
+
+	/**
+	 * The cached value of the '{@link #getAbstraction() <em>Abstraction</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getAbstraction()
+	 * @generated
+	 * @ordered
+	 */
+	protected CWEAbstraction abstraction = ABSTRACTION_EDEFAULT;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -191,6 +213,29 @@ public class InternalFaultImpl extends DependabilityThreatImpl implements Intern
 	 * @generated
 	 */
 	@Override
+	public CWEAbstraction getAbstraction() {
+		return abstraction;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setAbstraction(CWEAbstraction newAbstraction) {
+		CWEAbstraction oldAbstraction = abstraction;
+		abstraction = newAbstraction == null ? ABSTRACTION_EDEFAULT : newAbstraction;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, ThreatsPropagationPackage.INTERNAL_FAULT__ABSTRACTION, oldAbstraction, abstraction));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 			case ThreatsPropagationPackage.INTERNAL_FAULT__OCCURRENCE:
@@ -200,6 +245,8 @@ public class InternalFaultImpl extends DependabilityThreatImpl implements Intern
 				return basicGetBase_Transition();
 			case ThreatsPropagationPackage.INTERNAL_FAULT__WEIGHT:
 				return getWeight();
+			case ThreatsPropagationPackage.INTERNAL_FAULT__ABSTRACTION:
+				return getAbstraction();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -220,6 +267,9 @@ public class InternalFaultImpl extends DependabilityThreatImpl implements Intern
 				return;
 			case ThreatsPropagationPackage.INTERNAL_FAULT__WEIGHT:
 				setWeight((Double)newValue);
+				return;
+			case ThreatsPropagationPackage.INTERNAL_FAULT__ABSTRACTION:
+				setAbstraction((CWEAbstraction)newValue);
 				return;
 		}
 		super.eSet(featureID, newValue);
@@ -242,6 +292,9 @@ public class InternalFaultImpl extends DependabilityThreatImpl implements Intern
 			case ThreatsPropagationPackage.INTERNAL_FAULT__WEIGHT:
 				setWeight(WEIGHT_EDEFAULT);
 				return;
+			case ThreatsPropagationPackage.INTERNAL_FAULT__ABSTRACTION:
+				setAbstraction(ABSTRACTION_EDEFAULT);
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -260,6 +313,8 @@ public class InternalFaultImpl extends DependabilityThreatImpl implements Intern
 				return base_Transition != null;
 			case ThreatsPropagationPackage.INTERNAL_FAULT__WEIGHT:
 				return weight != WEIGHT_EDEFAULT;
+			case ThreatsPropagationPackage.INTERNAL_FAULT__ABSTRACTION:
+				return abstraction != ABSTRACTION_EDEFAULT;
 		}
 		return super.eIsSet(featureID);
 	}
@@ -278,6 +333,8 @@ public class InternalFaultImpl extends DependabilityThreatImpl implements Intern
 		result.append(occurrence);
 		result.append(", weight: ");
 		result.append(weight);
+		result.append(", abstraction: ");
+		result.append(abstraction);
 		result.append(')');
 		return result.toString();
 	}

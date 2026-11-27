@@ -190,6 +190,15 @@ public interface SecurityPackage extends EPackage {
 	int WEAKNESS__WEIGHT = ThreatsPropagationPackage.INTERNAL_FAULT__WEIGHT;
 
 	/**
+	 * The feature id for the '<em><b>Abstraction</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WEAKNESS__ABSTRACTION = ThreatsPropagationPackage.INTERNAL_FAULT__ABSTRACTION;
+
+	/**
 	 * The feature id for the '<em><b>Cwe Id</b></em>' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -403,6 +412,27 @@ public interface SecurityPackage extends EPackage {
 	 * @generated
 	 */
 	int FEASIBILITY_METHOD = 9;
+
+
+	/**
+	 * The meta object id for the '{@link org.polarsys.chess.chessmlprofile.CAFT.Security.RiskLevel <em>Risk Level</em>}' enum.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Security.RiskLevel
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Security.impl.SecurityPackageImpl#getRiskLevel()
+	 * @generated
+	 */
+	int RISK_LEVEL = 10;
+
+	/**
+	 * The meta object id for the '{@link org.polarsys.chess.chessmlprofile.CAFT.Security.CWEAbstraction <em>CWE Abstraction</em>}' enum.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Security.CWEAbstraction
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Security.impl.SecurityPackageImpl#getCWEAbstraction()
+	 * @generated
+	 */
+	int CWE_ABSTRACTION = 11;
 
 
 	/**
@@ -638,6 +668,26 @@ public interface SecurityPackage extends EPackage {
 	EEnum getFeasibilityMethod();
 
 	/**
+	 * Returns the meta object for enum '{@link org.polarsys.chess.chessmlprofile.CAFT.Security.RiskLevel <em>Risk Level</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for enum '<em>Risk Level</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Security.RiskLevel
+	 * @generated
+	 */
+	EEnum getRiskLevel();
+
+	/**
+	 * Returns the meta object for enum '{@link org.polarsys.chess.chessmlprofile.CAFT.Security.CWEAbstraction <em>CWE Abstraction</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for enum '<em>CWE Abstraction</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Security.CWEAbstraction
+	 * @generated
+	 */
+	EEnum getCWEAbstraction();
+
+	/**
 	 * Returns the factory that creates the instances of the model.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -855,6 +905,26 @@ public interface SecurityPackage extends EPackage {
 		 * @generated
 		 */
 		EEnum FEASIBILITY_METHOD = eINSTANCE.getFeasibilityMethod();
+
+		/**
+		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.CAFT.Security.RiskLevel <em>Risk Level</em>}' enum.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see org.polarsys.chess.chessmlprofile.CAFT.Security.RiskLevel
+		 * @see org.polarsys.chess.chessmlprofile.CAFT.Security.impl.SecurityPackageImpl#getRiskLevel()
+		 * @generated
+		 */
+		EEnum RISK_LEVEL = eINSTANCE.getRiskLevel();
+
+		/**
+		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.CAFT.Security.CWEAbstraction <em>CWE Abstraction</em>}' enum.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see org.polarsys.chess.chessmlprofile.CAFT.Security.CWEAbstraction
+		 * @see org.polarsys.chess.chessmlprofile.CAFT.Security.impl.SecurityPackageImpl#getCWEAbstraction()
+		 * @generated
+		 */
+		EEnum CWE_ABSTRACTION = eINSTANCE.getCWEAbstraction();
 
 	}
 

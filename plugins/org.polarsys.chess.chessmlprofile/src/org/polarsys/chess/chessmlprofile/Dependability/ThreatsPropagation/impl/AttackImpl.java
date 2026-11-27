@@ -13,6 +13,7 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
 
 import org.eclipse.emf.ecore.util.EObjectResolvingEList;
 import org.eclipse.uml2.uml.Message;
+import org.polarsys.chess.chessmlprofile.CAFT.Security.CWEAbstraction;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.FeasibilityMethod;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.FeasibilityRating;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.Weakness;
@@ -50,6 +51,7 @@ import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Vulner
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackImpl#getRelatedWeaknesses <em>Related Weaknesses</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackImpl#getFeasibilityMethod <em>Feasibility Method</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackImpl#getFeasibilityRating <em>Feasibility Rating</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackImpl#getAbstraction <em>Abstraction</em>}</li>
  * </ul>
  *
  * @generated
@@ -284,6 +286,26 @@ public class AttackImpl extends InternalPropagationImpl implements Attack {
 	 * @ordered
 	 */
 	protected FeasibilityRating feasibilityRating = FEASIBILITY_RATING_EDEFAULT;
+
+	/**
+	 * The default value of the '{@link #getAbstraction() <em>Abstraction</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getAbstraction()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final CWEAbstraction ABSTRACTION_EDEFAULT = CWEAbstraction.STANDARD;
+
+	/**
+	 * The cached value of the '{@link #getAbstraction() <em>Abstraction</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getAbstraction()
+	 * @generated
+	 * @ordered
+	 */
+	protected CWEAbstraction abstraction = ABSTRACTION_EDEFAULT;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -639,6 +661,29 @@ public class AttackImpl extends InternalPropagationImpl implements Attack {
 	 * @generated
 	 */
 	@Override
+	public CWEAbstraction getAbstraction() {
+		return abstraction;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setAbstraction(CWEAbstraction newAbstraction) {
+		CWEAbstraction oldAbstraction = abstraction;
+		abstraction = newAbstraction == null ? ABSTRACTION_EDEFAULT : newAbstraction;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, ThreatsPropagationPackage.ATTACK__ABSTRACTION, oldAbstraction, abstraction));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 			case ThreatsPropagationPackage.ATTACK__IS_CCE:
@@ -673,6 +718,8 @@ public class AttackImpl extends InternalPropagationImpl implements Attack {
 				return getFeasibilityMethod();
 			case ThreatsPropagationPackage.ATTACK__FEASIBILITY_RATING:
 				return getFeasibilityRating();
+			case ThreatsPropagationPackage.ATTACK__ABSTRACTION:
+				return getAbstraction();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -736,6 +783,9 @@ public class AttackImpl extends InternalPropagationImpl implements Attack {
 			case ThreatsPropagationPackage.ATTACK__FEASIBILITY_RATING:
 				setFeasibilityRating((FeasibilityRating)newValue);
 				return;
+			case ThreatsPropagationPackage.ATTACK__ABSTRACTION:
+				setAbstraction((CWEAbstraction)newValue);
+				return;
 		}
 		super.eSet(featureID, newValue);
 	}
@@ -793,6 +843,9 @@ public class AttackImpl extends InternalPropagationImpl implements Attack {
 			case ThreatsPropagationPackage.ATTACK__FEASIBILITY_RATING:
 				setFeasibilityRating(FEASIBILITY_RATING_EDEFAULT);
 				return;
+			case ThreatsPropagationPackage.ATTACK__ABSTRACTION:
+				setAbstraction(ABSTRACTION_EDEFAULT);
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -835,6 +888,8 @@ public class AttackImpl extends InternalPropagationImpl implements Attack {
 				return feasibilityMethod != FEASIBILITY_METHOD_EDEFAULT;
 			case ThreatsPropagationPackage.ATTACK__FEASIBILITY_RATING:
 				return feasibilityRating != FEASIBILITY_RATING_EDEFAULT;
+			case ThreatsPropagationPackage.ATTACK__ABSTRACTION:
+				return abstraction != ABSTRACTION_EDEFAULT;
 		}
 		return super.eIsSet(featureID);
 	}
@@ -909,6 +964,8 @@ public class AttackImpl extends InternalPropagationImpl implements Attack {
 		result.append(feasibilityMethod);
 		result.append(", feasibilityRating: ");
 		result.append(feasibilityRating);
+		result.append(", abstraction: ");
+		result.append(abstraction);
 		result.append(')');
 		return result.toString();
 	}

@@ -16,6 +16,7 @@ import org.polarsys.chess.chessmlprofile.CAFT.Security.CybersecurityProperty;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.FeasibilityRating;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.ImpactCategory;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.ImpactRating;
+import org.polarsys.chess.chessmlprofile.CAFT.Security.RiskLevel;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.Stride;
 import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.AttackScenario;
 import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage;
@@ -37,6 +38,7 @@ import org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Threat
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackScenarioImpl#getImpactCategory <em>Impact Category</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackScenarioImpl#getImpactRating <em>Impact Rating</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackScenarioImpl#getFeasibilityRating <em>Feasibility Rating</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.impl.AttackScenarioImpl#getRiskLevel <em>Risk Level</em>}</li>
  * </ul>
  *
  * @generated
@@ -211,6 +213,26 @@ public class AttackScenarioImpl extends MinimalEObjectImpl.Container implements 
 	 * @ordered
 	 */
 	protected FeasibilityRating feasibilityRating = FEASIBILITY_RATING_EDEFAULT;
+
+	/**
+	 * The default value of the '{@link #getRiskLevel() <em>Risk Level</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getRiskLevel()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final RiskLevel RISK_LEVEL_EDEFAULT = RiskLevel.NO_EFFECT;
+
+	/**
+	 * The cached value of the '{@link #getRiskLevel() <em>Risk Level</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getRiskLevel()
+	 * @generated
+	 * @ordered
+	 */
+	protected RiskLevel riskLevel = RISK_LEVEL_EDEFAULT;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -461,6 +483,29 @@ public class AttackScenarioImpl extends MinimalEObjectImpl.Container implements 
 	 * @generated
 	 */
 	@Override
+	public RiskLevel getRiskLevel() {
+		return riskLevel;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setRiskLevel(RiskLevel newRiskLevel) {
+		RiskLevel oldRiskLevel = riskLevel;
+		riskLevel = newRiskLevel == null ? RISK_LEVEL_EDEFAULT : newRiskLevel;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, ThreatsPropagationPackage.ATTACK_SCENARIO__RISK_LEVEL, oldRiskLevel, riskLevel));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 			case ThreatsPropagationPackage.ATTACK_SCENARIO__FREQUENCY:
@@ -482,6 +527,8 @@ public class AttackScenarioImpl extends MinimalEObjectImpl.Container implements 
 				return getImpactRating();
 			case ThreatsPropagationPackage.ATTACK_SCENARIO__FEASIBILITY_RATING:
 				return getFeasibilityRating();
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__RISK_LEVEL:
+				return getRiskLevel();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -520,6 +567,9 @@ public class AttackScenarioImpl extends MinimalEObjectImpl.Container implements 
 				return;
 			case ThreatsPropagationPackage.ATTACK_SCENARIO__FEASIBILITY_RATING:
 				setFeasibilityRating((FeasibilityRating)newValue);
+				return;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__RISK_LEVEL:
+				setRiskLevel((RiskLevel)newValue);
 				return;
 		}
 		super.eSet(featureID, newValue);
@@ -560,6 +610,9 @@ public class AttackScenarioImpl extends MinimalEObjectImpl.Container implements 
 			case ThreatsPropagationPackage.ATTACK_SCENARIO__FEASIBILITY_RATING:
 				setFeasibilityRating(FEASIBILITY_RATING_EDEFAULT);
 				return;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__RISK_LEVEL:
+				setRiskLevel(RISK_LEVEL_EDEFAULT);
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -590,6 +643,8 @@ public class AttackScenarioImpl extends MinimalEObjectImpl.Container implements 
 				return impactRating != IMPACT_RATING_EDEFAULT;
 			case ThreatsPropagationPackage.ATTACK_SCENARIO__FEASIBILITY_RATING:
 				return feasibilityRating != FEASIBILITY_RATING_EDEFAULT;
+			case ThreatsPropagationPackage.ATTACK_SCENARIO__RISK_LEVEL:
+				return riskLevel != RISK_LEVEL_EDEFAULT;
 		}
 		return super.eIsSet(featureID);
 	}
@@ -620,6 +675,8 @@ public class AttackScenarioImpl extends MinimalEObjectImpl.Container implements 
 		result.append(impactRating);
 		result.append(", feasibilityRating: ");
 		result.append(feasibilityRating);
+		result.append(", riskLevel: ");
+		result.append(riskLevel);
 		result.append(')');
 		return result.toString();
 	}

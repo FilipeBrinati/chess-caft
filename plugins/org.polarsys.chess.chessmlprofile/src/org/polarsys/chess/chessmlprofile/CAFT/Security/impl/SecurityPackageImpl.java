@@ -41,11 +41,14 @@ import org.polarsys.chess.chessmlprofile.AsyncCommunication.AsyncCommunication.A
 
 import org.polarsys.chess.chessmlprofile.AsyncCommunication.AsyncCommunication.impl.AsyncCommunicationPackageImpl;
 
+import org.polarsys.chess.chessmlprofile.CAFT.Components.ComponentsPackage;
+import org.polarsys.chess.chessmlprofile.CAFT.Components.impl.ComponentsPackageImpl;
 import org.polarsys.chess.chessmlprofile.CAFT.Levels.LevelsPackage;
 
 import org.polarsys.chess.chessmlprofile.CAFT.Levels.impl.LevelsPackageImpl;
 
 import org.polarsys.chess.chessmlprofile.CAFT.Security.Asset;
+import org.polarsys.chess.chessmlprofile.CAFT.Security.CWEAbstraction;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.CybersecurityEvent;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.CybersecurityProperty;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.DamageScenario;
@@ -53,6 +56,7 @@ import org.polarsys.chess.chessmlprofile.CAFT.Security.FeasibilityMethod;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.FeasibilityRating;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.ImpactCategory;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.ImpactRating;
+import org.polarsys.chess.chessmlprofile.CAFT.Security.RiskLevel;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.SecurityFactory;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.SecurityPackage;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.Stride;
@@ -220,6 +224,20 @@ public class SecurityPackageImpl extends EPackageImpl implements SecurityPackage
 	private EEnum feasibilityMethodEEnum = null;
 
 	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EEnum riskLevelEEnum = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EEnum cweAbstractionEEnum = null;
+
+	/**
 	 * Creates an instance of the model <b>Package</b>, registered with
 	 * {@link org.eclipse.emf.ecore.EPackage.Registry EPackage.Registry} by the package
 	 * package URI value.
@@ -327,6 +345,8 @@ public class SecurityPackageImpl extends EPackageImpl implements SecurityPackage
 		StateMachinesPackageImpl theStateMachinesPackage = (StateMachinesPackageImpl)(registeredPackage instanceof StateMachinesPackageImpl ? registeredPackage : StateMachinesPackage.eINSTANCE);
 		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(TreePackage.eNS_URI);
 		TreePackageImpl theTreePackage = (TreePackageImpl)(registeredPackage instanceof TreePackageImpl ? registeredPackage : TreePackage.eINSTANCE);
+		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(ComponentsPackage.eNS_URI);
+		ComponentsPackageImpl theComponentsPackage = (ComponentsPackageImpl)(registeredPackage instanceof ComponentsPackageImpl ? registeredPackage : ComponentsPackage.eINSTANCE);
 		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(LevelsPackage.eNS_URI);
 		LevelsPackageImpl theLevelsPackage = (LevelsPackageImpl)(registeredPackage instanceof LevelsPackageImpl ? registeredPackage : LevelsPackage.eINSTANCE);
 
@@ -354,6 +374,7 @@ public class SecurityPackageImpl extends EPackageImpl implements SecurityPackage
 		theAsyncCommunicationPackage.createPackageContents();
 		theStateMachinesPackage.createPackageContents();
 		theTreePackage.createPackageContents();
+		theComponentsPackage.createPackageContents();
 		theLevelsPackage.createPackageContents();
 
 		// Initialize created meta-data
@@ -380,6 +401,7 @@ public class SecurityPackageImpl extends EPackageImpl implements SecurityPackage
 		theAsyncCommunicationPackage.initializePackageContents();
 		theStateMachinesPackage.initializePackageContents();
 		theTreePackage.initializePackageContents();
+		theComponentsPackage.initializePackageContents();
 		theLevelsPackage.initializePackageContents();
 
 		// Mark meta-data to indicate it can't be changed
@@ -616,6 +638,26 @@ public class SecurityPackageImpl extends EPackageImpl implements SecurityPackage
 	 * @generated
 	 */
 	@Override
+	public EEnum getRiskLevel() {
+		return riskLevelEEnum;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EEnum getCWEAbstraction() {
+		return cweAbstractionEEnum;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public SecurityFactory getSecurityFactory() {
 		return (SecurityFactory)getEFactoryInstance();
 	}
@@ -666,6 +708,8 @@ public class SecurityPackageImpl extends EPackageImpl implements SecurityPackage
 		impactRatingEEnum = createEEnum(IMPACT_RATING);
 		feasibilityRatingEEnum = createEEnum(FEASIBILITY_RATING);
 		feasibilityMethodEEnum = createEEnum(FEASIBILITY_METHOD);
+		riskLevelEEnum = createEEnum(RISK_LEVEL);
+		cweAbstractionEEnum = createEEnum(CWE_ABSTRACTION);
 	}
 
 	/**
@@ -739,6 +783,11 @@ public class SecurityPackageImpl extends EPackageImpl implements SecurityPackage
 		addEEnumLiteral(cybersecurityPropertyEEnum, CybersecurityProperty.CONFIDENTIALITY);
 		addEEnumLiteral(cybersecurityPropertyEEnum, CybersecurityProperty.INTEGRITY);
 		addEEnumLiteral(cybersecurityPropertyEEnum, CybersecurityProperty.AVAILABILITY);
+		addEEnumLiteral(cybersecurityPropertyEEnum, CybersecurityProperty.AUTHENTICITY);
+		addEEnumLiteral(cybersecurityPropertyEEnum, CybersecurityProperty.AUTHORIZATION);
+		addEEnumLiteral(cybersecurityPropertyEEnum, CybersecurityProperty.NON_REPUDIATION);
+		addEEnumLiteral(cybersecurityPropertyEEnum, CybersecurityProperty.FRESHNESS);
+		addEEnumLiteral(cybersecurityPropertyEEnum, CybersecurityProperty.PRIVACY);
 
 		initEEnum(impactCategoryEEnum, ImpactCategory.class, "ImpactCategory");
 		addEEnumLiteral(impactCategoryEEnum, ImpactCategory.SAFETY);
@@ -762,6 +811,18 @@ public class SecurityPackageImpl extends EPackageImpl implements SecurityPackage
 		addEEnumLiteral(feasibilityMethodEEnum, FeasibilityMethod.ATTACK_POTENTIAL);
 		addEEnumLiteral(feasibilityMethodEEnum, FeasibilityMethod.CVSS);
 		addEEnumLiteral(feasibilityMethodEEnum, FeasibilityMethod.ATTACK_VECTOR);
+
+		initEEnum(riskLevelEEnum, RiskLevel.class, "RiskLevel");
+		addEEnumLiteral(riskLevelEEnum, RiskLevel.NO_EFFECT);
+		addEEnumLiteral(riskLevelEEnum, RiskLevel.MINOR);
+		addEEnumLiteral(riskLevelEEnum, RiskLevel.MAJOR);
+		addEEnumLiteral(riskLevelEEnum, RiskLevel.HAZARDOUS);
+		addEEnumLiteral(riskLevelEEnum, RiskLevel.CRITICAL);
+
+		initEEnum(cweAbstractionEEnum, CWEAbstraction.class, "CWEAbstraction");
+		addEEnumLiteral(cweAbstractionEEnum, CWEAbstraction.STANDARD);
+		addEEnumLiteral(cweAbstractionEEnum, CWEAbstraction.DETAILED);
+		addEEnumLiteral(cweAbstractionEEnum, CWEAbstraction.META);
 
 		// Create resource
 		createResource(eNS_URI);

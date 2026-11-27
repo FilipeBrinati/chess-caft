@@ -40,12 +40,21 @@ import org.polarsys.chess.chessmlprofile.AsyncCommunication.AsyncCommunication.A
 
 import org.polarsys.chess.chessmlprofile.AsyncCommunication.AsyncCommunication.impl.AsyncCommunicationPackageImpl;
 
+import org.polarsys.chess.chessmlprofile.CAFT.Components.ComponentsPackage;
+import org.polarsys.chess.chessmlprofile.CAFT.Components.impl.ComponentsPackageImpl;
 import org.polarsys.chess.chessmlprofile.CAFT.Levels.ASILKind;
 import org.polarsys.chess.chessmlprofile.CAFT.Levels.AssuranceLevel;
 import org.polarsys.chess.chessmlprofile.CAFT.Levels.CALKind;
+import org.polarsys.chess.chessmlprofile.CAFT.Levels.ControllabilityKind;
+import org.polarsys.chess.chessmlprofile.CAFT.Levels.DALKind;
+import org.polarsys.chess.chessmlprofile.CAFT.Levels.DO178CLikelihoodKind;
+import org.polarsys.chess.chessmlprofile.CAFT.Levels.DO178CSeverityKind;
+import org.polarsys.chess.chessmlprofile.CAFT.Levels.ExposureKind;
 import org.polarsys.chess.chessmlprofile.CAFT.Levels.LevelsFactory;
 import org.polarsys.chess.chessmlprofile.CAFT.Levels.LevelsPackage;
 
+import org.polarsys.chess.chessmlprofile.CAFT.Levels.SILKind;
+import org.polarsys.chess.chessmlprofile.CAFT.Levels.SeverityKind;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.SecurityPackage;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.impl.SecurityPackageImpl;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.TreePackage;
@@ -163,6 +172,20 @@ public class LevelsPackageImpl extends EPackageImpl implements LevelsPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	private EClass silEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass dalEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	private EEnum asilKindEEnum = null;
 
 	/**
@@ -171,6 +194,55 @@ public class LevelsPackageImpl extends EPackageImpl implements LevelsPackage {
 	 * @generated
 	 */
 	private EEnum calKindEEnum = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EEnum silKindEEnum = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EEnum dalKindEEnum = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EEnum severityKindEEnum = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EEnum exposureKindEEnum = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EEnum controllabilityKindEEnum = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EEnum do178CSeverityKindEEnum = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EEnum do178CLikelihoodKindEEnum = null;
 
 	/**
 	 * Creates an instance of the model <b>Package</b>, registered with
@@ -282,6 +354,8 @@ public class LevelsPackageImpl extends EPackageImpl implements LevelsPackage {
 		TreePackageImpl theTreePackage = (TreePackageImpl)(registeredPackage instanceof TreePackageImpl ? registeredPackage : TreePackage.eINSTANCE);
 		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(SecurityPackage.eNS_URI);
 		SecurityPackageImpl theSecurityPackage = (SecurityPackageImpl)(registeredPackage instanceof SecurityPackageImpl ? registeredPackage : SecurityPackage.eINSTANCE);
+		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(ComponentsPackage.eNS_URI);
+		ComponentsPackageImpl theComponentsPackage = (ComponentsPackageImpl)(registeredPackage instanceof ComponentsPackageImpl ? registeredPackage : ComponentsPackage.eINSTANCE);
 
 		// Create package meta-data objects
 		theLevelsPackage.createPackageContents();
@@ -308,6 +382,7 @@ public class LevelsPackageImpl extends EPackageImpl implements LevelsPackage {
 		theStateMachinesPackage.createPackageContents();
 		theTreePackage.createPackageContents();
 		theSecurityPackage.createPackageContents();
+		theComponentsPackage.createPackageContents();
 
 		// Initialize created meta-data
 		theLevelsPackage.initializePackageContents();
@@ -334,6 +409,7 @@ public class LevelsPackageImpl extends EPackageImpl implements LevelsPackage {
 		theStateMachinesPackage.initializePackageContents();
 		theTreePackage.initializePackageContents();
 		theSecurityPackage.initializePackageContents();
+		theComponentsPackage.initializePackageContents();
 
 		// Mark meta-data to indicate it can't be changed
 		theLevelsPackage.freeze();
@@ -399,6 +475,46 @@ public class LevelsPackageImpl extends EPackageImpl implements LevelsPackage {
 	 * @generated
 	 */
 	@Override
+	public EClass getSIL() {
+		return silEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getSIL_Value() {
+		return (EAttribute)silEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EClass getDAL() {
+		return dalEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getDAL_Value() {
+		return (EAttribute)dalEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public EEnum getASILKind() {
 		return asilKindEEnum;
 	}
@@ -411,6 +527,76 @@ public class LevelsPackageImpl extends EPackageImpl implements LevelsPackage {
 	@Override
 	public EEnum getCALKind() {
 		return calKindEEnum;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EEnum getSILKind() {
+		return silKindEEnum;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EEnum getDALKind() {
+		return dalKindEEnum;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EEnum getSeverityKind() {
+		return severityKindEEnum;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EEnum getExposureKind() {
+		return exposureKindEEnum;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EEnum getControllabilityKind() {
+		return controllabilityKindEEnum;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EEnum getDO178CSeverityKind() {
+		return do178CSeverityKindEEnum;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EEnum getDO178CLikelihoodKind() {
+		return do178CLikelihoodKindEEnum;
 	}
 
 	/**
@@ -450,9 +636,22 @@ public class LevelsPackageImpl extends EPackageImpl implements LevelsPackage {
 		calEClass = createEClass(CAL);
 		createEAttribute(calEClass, CAL__VALUE);
 
+		silEClass = createEClass(SIL);
+		createEAttribute(silEClass, SIL__VALUE);
+
+		dalEClass = createEClass(DAL);
+		createEAttribute(dalEClass, DAL__VALUE);
+
 		// Create enums
 		asilKindEEnum = createEEnum(ASIL_KIND);
 		calKindEEnum = createEEnum(CAL_KIND);
+		silKindEEnum = createEEnum(SIL_KIND);
+		dalKindEEnum = createEEnum(DAL_KIND);
+		severityKindEEnum = createEEnum(SEVERITY_KIND);
+		exposureKindEEnum = createEEnum(EXPOSURE_KIND);
+		controllabilityKindEEnum = createEEnum(CONTROLLABILITY_KIND);
+		do178CSeverityKindEEnum = createEEnum(DO178C_SEVERITY_KIND);
+		do178CLikelihoodKindEEnum = createEEnum(DO178C_LIKELIHOOD_KIND);
 	}
 
 	/**
@@ -485,6 +684,8 @@ public class LevelsPackageImpl extends EPackageImpl implements LevelsPackage {
 		// Add supertypes to classes
 		asilEClass.getESuperTypes().add(this.getAssuranceLevel());
 		calEClass.getESuperTypes().add(this.getAssuranceLevel());
+		silEClass.getESuperTypes().add(this.getAssuranceLevel());
+		dalEClass.getESuperTypes().add(this.getAssuranceLevel());
 
 		// Initialize classes, features, and operations; add parameters
 		initEClass(assuranceLevelEClass, AssuranceLevel.class, "AssuranceLevel", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
@@ -494,6 +695,12 @@ public class LevelsPackageImpl extends EPackageImpl implements LevelsPackage {
 
 		initEClass(calEClass, org.polarsys.chess.chessmlprofile.CAFT.Levels.CAL.class, "CAL", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getCAL_Value(), this.getCALKind(), "value", null, 0, 1, org.polarsys.chess.chessmlprofile.CAFT.Levels.CAL.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+
+		initEClass(silEClass, org.polarsys.chess.chessmlprofile.CAFT.Levels.SIL.class, "SIL", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEAttribute(getSIL_Value(), this.getSILKind(), "value", null, 0, 1, org.polarsys.chess.chessmlprofile.CAFT.Levels.SIL.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+
+		initEClass(dalEClass, org.polarsys.chess.chessmlprofile.CAFT.Levels.DAL.class, "DAL", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEAttribute(getDAL_Value(), this.getDALKind(), "value", null, 0, 1, org.polarsys.chess.chessmlprofile.CAFT.Levels.DAL.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		// Initialize enums and add enum literals
 		initEEnum(asilKindEEnum, ASILKind.class, "ASILKind");
@@ -508,6 +715,48 @@ public class LevelsPackageImpl extends EPackageImpl implements LevelsPackage {
 		addEEnumLiteral(calKindEEnum, CALKind.CAL2);
 		addEEnumLiteral(calKindEEnum, CALKind.CAL3);
 		addEEnumLiteral(calKindEEnum, CALKind.CAL4);
+
+		initEEnum(silKindEEnum, SILKind.class, "SILKind");
+		addEEnumLiteral(silKindEEnum, SILKind.SIL1);
+		addEEnumLiteral(silKindEEnum, SILKind.SIL2);
+		addEEnumLiteral(silKindEEnum, SILKind.SIL3);
+		addEEnumLiteral(silKindEEnum, SILKind.SIL4);
+
+		initEEnum(dalKindEEnum, DALKind.class, "DALKind");
+		addEEnumLiteral(dalKindEEnum, DALKind.A);
+		addEEnumLiteral(dalKindEEnum, DALKind.B);
+		addEEnumLiteral(dalKindEEnum, DALKind.C);
+		addEEnumLiteral(dalKindEEnum, DALKind.D);
+		addEEnumLiteral(dalKindEEnum, DALKind.E);
+
+		initEEnum(severityKindEEnum, SeverityKind.class, "SeverityKind");
+		addEEnumLiteral(severityKindEEnum, SeverityKind.S1);
+		addEEnumLiteral(severityKindEEnum, SeverityKind.S2);
+		addEEnumLiteral(severityKindEEnum, SeverityKind.S3);
+
+		initEEnum(exposureKindEEnum, ExposureKind.class, "ExposureKind");
+		addEEnumLiteral(exposureKindEEnum, ExposureKind.E1);
+		addEEnumLiteral(exposureKindEEnum, ExposureKind.E2);
+		addEEnumLiteral(exposureKindEEnum, ExposureKind.E3);
+		addEEnumLiteral(exposureKindEEnum, ExposureKind.E4);
+
+		initEEnum(controllabilityKindEEnum, ControllabilityKind.class, "ControllabilityKind");
+		addEEnumLiteral(controllabilityKindEEnum, ControllabilityKind.C1);
+		addEEnumLiteral(controllabilityKindEEnum, ControllabilityKind.C2);
+		addEEnumLiteral(controllabilityKindEEnum, ControllabilityKind.C3);
+
+		initEEnum(do178CSeverityKindEEnum, DO178CSeverityKind.class, "DO178CSeverityKind");
+		addEEnumLiteral(do178CSeverityKindEEnum, DO178CSeverityKind.CATASTROPHIC);
+		addEEnumLiteral(do178CSeverityKindEEnum, DO178CSeverityKind.HAZARDOUS);
+		addEEnumLiteral(do178CSeverityKindEEnum, DO178CSeverityKind.MAJOR);
+		addEEnumLiteral(do178CSeverityKindEEnum, DO178CSeverityKind.MINOR);
+		addEEnumLiteral(do178CSeverityKindEEnum, DO178CSeverityKind.NO_EFFECT);
+
+		initEEnum(do178CLikelihoodKindEEnum, DO178CLikelihoodKind.class, "DO178CLikelihoodKind");
+		addEEnumLiteral(do178CLikelihoodKindEEnum, DO178CLikelihoodKind.PROB_1E_9);
+		addEEnumLiteral(do178CLikelihoodKindEEnum, DO178CLikelihoodKind.PROB_1E_7);
+		addEEnumLiteral(do178CLikelihoodKindEEnum, DO178CLikelihoodKind.PROB_1E_5);
+		addEEnumLiteral(do178CLikelihoodKindEEnum, DO178CLikelihoodKind.NO_SAFETY_MEASURE);
 
 		// Create resource
 		createResource(eNS_URI);

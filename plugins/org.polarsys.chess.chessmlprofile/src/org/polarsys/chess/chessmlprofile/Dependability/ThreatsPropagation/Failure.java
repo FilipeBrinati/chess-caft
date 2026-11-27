@@ -5,6 +5,8 @@ package org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation;
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.uml2.uml.Transition;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.DependabilityThreat;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureCause;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureClass;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureOrigin;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.ProbDistribution;
 
@@ -134,6 +136,7 @@ public interface Failure extends DependabilityThreat {
 
 	/**
 	 * Returns the value of the '<em><b>Failure Cause</b></em>' attribute.
+	 * The literals are from the enumeration {@link org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureCause}.
 	 * <!-- begin-user-doc -->
 	 * <p>
 	 * If the meaning of the '<em>Failure Cause</em>' attribute isn't clear,
@@ -141,25 +144,28 @@ public interface Failure extends DependabilityThreat {
 	 * </p>
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Failure Cause</em>' attribute.
-	 * @see #setFailureCause(String)
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureCause
+	 * @see #setFailureCause(FailureCause)
 	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage#getFailure_FailureCause()
-	 * @model dataType="org.eclipse.uml2.types.String" ordered="false"
+	 * @model ordered="false"
 	 * @generated
 	 */
-	String getFailureCause();
+	FailureCause getFailureCause();
 
 	/**
 	 * Sets the value of the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getFailureCause <em>Failure Cause</em>}' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @param value the new value of the '<em>Failure Cause</em>' attribute.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureCause
 	 * @see #getFailureCause()
 	 * @generated
 	 */
-	void setFailureCause(String value);
+	void setFailureCause(FailureCause value);
 
 	/**
 	 * Returns the value of the '<em><b>Failure Class</b></em>' attribute.
+	 * The literals are from the enumeration {@link org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureClass}.
 	 * <!-- begin-user-doc -->
 	 * <p>
 	 * If the meaning of the '<em>Failure Class</em>' attribute isn't clear,
@@ -167,22 +173,24 @@ public interface Failure extends DependabilityThreat {
 	 * </p>
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Failure Class</em>' attribute.
-	 * @see #setFailureClass(String)
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureClass
+	 * @see #setFailureClass(FailureClass)
 	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage#getFailure_FailureClass()
-	 * @model dataType="org.eclipse.uml2.types.String" ordered="false"
+	 * @model ordered="false"
 	 * @generated
 	 */
-	String getFailureClass();
+	FailureClass getFailureClass();
 
 	/**
 	 * Sets the value of the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Failure#getFailureClass <em>Failure Class</em>}' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @param value the new value of the '<em>Failure Class</em>' attribute.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureClass
 	 * @see #getFailureClass()
 	 * @generated
 	 */
-	void setFailureClass(String value);
+	void setFailureClass(FailureClass value);
 
 	/**
 	 * Returns the value of the '<em><b>Failure Rate</b></em>' attribute.

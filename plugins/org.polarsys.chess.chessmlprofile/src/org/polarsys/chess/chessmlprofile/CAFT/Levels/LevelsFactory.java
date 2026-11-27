@@ -40,6 +40,24 @@ public interface LevelsFactory extends EFactory {
 	CAL createCAL();
 
 	/**
+	 * Returns a new object of class '<em>SIL</em>'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return a new object of class '<em>SIL</em>'.
+	 * @generated
+	 */
+	SIL createSIL();
+
+	/**
+	 * Returns a new object of class '<em>DAL</em>'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return a new object of class '<em>DAL</em>'.
+	 * @generated
+	 */
+	DAL createDAL();
+
+	/**
 	 * Returns the package supported by this factory.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
