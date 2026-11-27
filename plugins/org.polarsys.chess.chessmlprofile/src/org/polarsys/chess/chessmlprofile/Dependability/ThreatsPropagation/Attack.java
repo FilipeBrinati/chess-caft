@@ -4,6 +4,7 @@ package org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation;
 
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.uml2.uml.Message;
+import org.polarsys.chess.chessmlprofile.CAFT.Security.CWEAbstraction;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.FeasibilityMethod;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.FeasibilityRating;
 import org.polarsys.chess.chessmlprofile.CAFT.Security.Weakness;
@@ -33,6 +34,7 @@ import org.polarsys.chess.chessmlprofile.Dependability.DependableComponent.Threa
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getRelatedWeaknesses <em>Related Weaknesses</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getFeasibilityMethod <em>Feasibility Method</em>}</li>
  *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getFeasibilityRating <em>Feasibility Rating</em>}</li>
+ *   <li>{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getAbstraction <em>Abstraction</em>}</li>
  * </ul>
  *
  * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage#getAttack()
@@ -349,5 +351,34 @@ public interface Attack extends InternalPropagation, DependabilityThreat {
 	 * @generated
 	 */
 	void setFeasibilityRating(FeasibilityRating value);
+
+	/**
+	 * Returns the value of the '<em><b>Abstraction</b></em>' attribute.
+	 * The literals are from the enumeration {@link org.polarsys.chess.chessmlprofile.CAFT.Security.CWEAbstraction}.
+	 * <!-- begin-user-doc -->
+	 * <p>
+	 * If the meaning of the '<em>Abstraction</em>' attribute isn't clear,
+	 * there really should be more of a description here...
+	 * </p>
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Abstraction</em>' attribute.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Security.CWEAbstraction
+	 * @see #setAbstraction(CWEAbstraction)
+	 * @see org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.ThreatsPropagationPackage#getAttack_Abstraction()
+	 * @model ordered="false"
+	 * @generated
+	 */
+	CWEAbstraction getAbstraction();
+
+	/**
+	 * Sets the value of the '{@link org.polarsys.chess.chessmlprofile.Dependability.ThreatsPropagation.Attack#getAbstraction <em>Abstraction</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Abstraction</em>' attribute.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Security.CWEAbstraction
+	 * @see #getAbstraction()
+	 * @generated
+	 */
+	void setAbstraction(CWEAbstraction value);
 
 } // Attack

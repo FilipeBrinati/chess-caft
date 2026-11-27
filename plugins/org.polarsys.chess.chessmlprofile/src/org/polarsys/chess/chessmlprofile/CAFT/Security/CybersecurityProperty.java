@@ -46,7 +46,47 @@ public enum CybersecurityProperty implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	AVAILABILITY(2, "AVAILABILITY", "AVAILABILITY");
+	AVAILABILITY(2, "AVAILABILITY", "AVAILABILITY"), /**
+	 * The '<em><b>AUTHENTICITY</b></em>' literal object.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #AUTHENTICITY_VALUE
+	 * @generated
+	 * @ordered
+	 */
+	AUTHENTICITY(3, "AUTHENTICITY", "AUTHENTICITY"), /**
+	 * The '<em><b>AUTHORIZATION</b></em>' literal object.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #AUTHORIZATION_VALUE
+	 * @generated
+	 * @ordered
+	 */
+	AUTHORIZATION(4, "AUTHORIZATION", "AUTHORIZATION"), /**
+	 * The '<em><b>NON REPUDIATION</b></em>' literal object.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #NON_REPUDIATION_VALUE
+	 * @generated
+	 * @ordered
+	 */
+	NON_REPUDIATION(5, "NON_REPUDIATION", "NON_REPUDIATION"), /**
+	 * The '<em><b>FRESHNESS</b></em>' literal object.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #FRESHNESS_VALUE
+	 * @generated
+	 * @ordered
+	 */
+	FRESHNESS(6, "FRESHNESS", "FRESHNESS"), /**
+	 * The '<em><b>PRIVACY</b></em>' literal object.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #PRIVACY_VALUE
+	 * @generated
+	 * @ordered
+	 */
+	PRIVACY(7, "PRIVACY", "PRIVACY");
 
 	/**
 	 * The '<em><b>CONFIDENTIALITY</b></em>' literal value.
@@ -82,6 +122,61 @@ public enum CybersecurityProperty implements Enumerator {
 	public static final int AVAILABILITY_VALUE = 2;
 
 	/**
+	 * The '<em><b>AUTHENTICITY</b></em>' literal value.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #AUTHENTICITY
+	 * @model
+	 * @generated
+	 * @ordered
+	 */
+	public static final int AUTHENTICITY_VALUE = 3;
+
+	/**
+	 * The '<em><b>AUTHORIZATION</b></em>' literal value.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #AUTHORIZATION
+	 * @model
+	 * @generated
+	 * @ordered
+	 */
+	public static final int AUTHORIZATION_VALUE = 4;
+
+	/**
+	 * The '<em><b>NON REPUDIATION</b></em>' literal value.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #NON_REPUDIATION
+	 * @model
+	 * @generated
+	 * @ordered
+	 */
+	public static final int NON_REPUDIATION_VALUE = 5;
+
+	/**
+	 * The '<em><b>FRESHNESS</b></em>' literal value.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #FRESHNESS
+	 * @model
+	 * @generated
+	 * @ordered
+	 */
+	public static final int FRESHNESS_VALUE = 6;
+
+	/**
+	 * The '<em><b>PRIVACY</b></em>' literal value.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #PRIVACY
+	 * @model
+	 * @generated
+	 * @ordered
+	 */
+	public static final int PRIVACY_VALUE = 7;
+
+	/**
 	 * An array of all the '<em><b>Cybersecurity Property</b></em>' enumerators.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -92,6 +187,11 @@ public enum CybersecurityProperty implements Enumerator {
 			CONFIDENTIALITY,
 			INTEGRITY,
 			AVAILABILITY,
+			AUTHENTICITY,
+			AUTHORIZATION,
+			NON_REPUDIATION,
+			FRESHNESS,
+			PRIVACY,
 		};
 
 	/**
@@ -151,6 +251,11 @@ public enum CybersecurityProperty implements Enumerator {
 			case CONFIDENTIALITY_VALUE: return CONFIDENTIALITY;
 			case INTEGRITY_VALUE: return INTEGRITY;
 			case AVAILABILITY_VALUE: return AVAILABILITY;
+			case AUTHENTICITY_VALUE: return AUTHENTICITY;
+			case AUTHORIZATION_VALUE: return AUTHORIZATION;
+			case NON_REPUDIATION_VALUE: return NON_REPUDIATION;
+			case FRESHNESS_VALUE: return FRESHNESS;
+			case PRIVACY_VALUE: return PRIVACY;
 		}
 		return null;
 	}

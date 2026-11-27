@@ -80,6 +80,14 @@ public class LevelsAdapterFactory extends AdapterFactoryImpl {
 				return createCALAdapter();
 			}
 			@Override
+			public Adapter caseSIL(SIL object) {
+				return createSILAdapter();
+			}
+			@Override
+			public Adapter caseDAL(DAL object) {
+				return createDALAdapter();
+			}
+			@Override
 			public Adapter defaultCase(EObject object) {
 				return createEObjectAdapter();
 			}
@@ -138,6 +146,34 @@ public class LevelsAdapterFactory extends AdapterFactoryImpl {
 	 * @generated
 	 */
 	public Adapter createCALAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.polarsys.chess.chessmlprofile.CAFT.Levels.SIL <em>SIL</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Levels.SIL
+	 * @generated
+	 */
+	public Adapter createSILAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.polarsys.chess.chessmlprofile.CAFT.Levels.DAL <em>DAL</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Levels.DAL
+	 * @generated
+	 */
+	public Adapter createDALAdapter() {
 		return null;
 	}
 

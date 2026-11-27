@@ -42,6 +42,8 @@ import org.polarsys.chess.chessmlprofile.AsyncCommunication.AsyncCommunication.A
 
 import org.polarsys.chess.chessmlprofile.AsyncCommunication.AsyncCommunication.impl.AsyncCommunicationPackageImpl;
 
+import org.polarsys.chess.chessmlprofile.CAFT.Components.ComponentsPackage;
+import org.polarsys.chess.chessmlprofile.CAFT.Components.impl.ComponentsPackageImpl;
 import org.polarsys.chess.chessmlprofile.CAFT.Levels.LevelsPackage;
 
 import org.polarsys.chess.chessmlprofile.CAFT.Levels.impl.LevelsPackageImpl;
@@ -52,7 +54,10 @@ import org.polarsys.chess.chessmlprofile.CAFT.Tree.Cause;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.CauseType;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.DependabilityThreat;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.Event;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureCause;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureClass;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureOrigin;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.FaultType;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.Gate;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.GateType;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.ProbDistribution;
@@ -203,6 +208,27 @@ public class TreePackageImpl extends EPackageImpl implements TreePackage {
 	private EEnum failureOriginEEnum = null;
 
 	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EEnum failureCauseEEnum = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EEnum failureClassEEnum = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EEnum faultTypeEEnum = null;
+
+	/**
 	 * Creates an instance of the model <b>Package</b>, registered with
 	 * {@link org.eclipse.emf.ecore.EPackage.Registry EPackage.Registry} by the package
 	 * package URI value.
@@ -310,6 +336,8 @@ public class TreePackageImpl extends EPackageImpl implements TreePackage {
 		StateMachinesPackageImpl theStateMachinesPackage = (StateMachinesPackageImpl)(registeredPackage instanceof StateMachinesPackageImpl ? registeredPackage : StateMachinesPackage.eINSTANCE);
 		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(SecurityPackage.eNS_URI);
 		SecurityPackageImpl theSecurityPackage = (SecurityPackageImpl)(registeredPackage instanceof SecurityPackageImpl ? registeredPackage : SecurityPackage.eINSTANCE);
+		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(ComponentsPackage.eNS_URI);
+		ComponentsPackageImpl theComponentsPackage = (ComponentsPackageImpl)(registeredPackage instanceof ComponentsPackageImpl ? registeredPackage : ComponentsPackage.eINSTANCE);
 		registeredPackage = EPackage.Registry.INSTANCE.getEPackage(LevelsPackage.eNS_URI);
 		LevelsPackageImpl theLevelsPackage = (LevelsPackageImpl)(registeredPackage instanceof LevelsPackageImpl ? registeredPackage : LevelsPackage.eINSTANCE);
 
@@ -337,6 +365,7 @@ public class TreePackageImpl extends EPackageImpl implements TreePackage {
 		theAsyncCommunicationPackage.createPackageContents();
 		theStateMachinesPackage.createPackageContents();
 		theSecurityPackage.createPackageContents();
+		theComponentsPackage.createPackageContents();
 		theLevelsPackage.createPackageContents();
 
 		// Initialize created meta-data
@@ -363,6 +392,7 @@ public class TreePackageImpl extends EPackageImpl implements TreePackage {
 		theAsyncCommunicationPackage.initializePackageContents();
 		theStateMachinesPackage.initializePackageContents();
 		theSecurityPackage.initializePackageContents();
+		theComponentsPackage.initializePackageContents();
 		theLevelsPackage.initializePackageContents();
 
 		// Mark meta-data to indicate it can't be changed
@@ -559,6 +589,36 @@ public class TreePackageImpl extends EPackageImpl implements TreePackage {
 	 * @generated
 	 */
 	@Override
+	public EEnum getFailureCause() {
+		return failureCauseEEnum;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EEnum getFailureClass() {
+		return failureClassEEnum;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EEnum getFaultType() {
+		return faultTypeEEnum;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public TreeFactory getTreeFactory() {
 		return (TreeFactory)getEFactoryInstance();
 	}
@@ -606,6 +666,9 @@ public class TreePackageImpl extends EPackageImpl implements TreePackage {
 		causeTypeEEnum = createEEnum(CAUSE_TYPE);
 		gateTypeEEnum = createEEnum(GATE_TYPE);
 		failureOriginEEnum = createEEnum(FAILURE_ORIGIN);
+		failureCauseEEnum = createEEnum(FAILURE_CAUSE);
+		failureClassEEnum = createEEnum(FAILURE_CLASS);
+		faultTypeEEnum = createEEnum(FAULT_TYPE);
 	}
 
 	/**
@@ -687,6 +750,34 @@ public class TreePackageImpl extends EPackageImpl implements TreePackage {
 		addEEnumLiteral(failureOriginEEnum, FailureOrigin.INPUT);
 		addEEnumLiteral(failureOriginEEnum, FailureOrigin.OUTPUT);
 		addEEnumLiteral(failureOriginEEnum, FailureOrigin.INTERNAL);
+
+		initEEnum(failureCauseEEnum, FailureCause.class, "FailureCause");
+		addEEnumLiteral(failureCauseEEnum, FailureCause.HARDWARE);
+		addEEnumLiteral(failureCauseEEnum, FailureCause.SOFTWARE);
+		addEEnumLiteral(failureCauseEEnum, FailureCause.REQUIREMENTS);
+		addEEnumLiteral(failureCauseEEnum, FailureCause.DESIGN);
+		addEEnumLiteral(failureCauseEEnum, FailureCause.INTEGRATION);
+		addEEnumLiteral(failureCauseEEnum, FailureCause.COMMUNICATION);
+		addEEnumLiteral(failureCauseEEnum, FailureCause.HUMAN);
+		addEEnumLiteral(failureCauseEEnum, FailureCause.ENVIRONMENTAL);
+
+		initEEnum(failureClassEEnum, FailureClass.class, "FailureClass");
+		addEEnumLiteral(failureClassEEnum, FailureClass.OMISSION);
+		addEEnumLiteral(failureClassEEnum, FailureClass.COMMISSION);
+		addEEnumLiteral(failureClassEEnum, FailureClass.VALUE);
+		addEEnumLiteral(failureClassEEnum, FailureClass.EARLY);
+		addEEnumLiteral(failureClassEEnum, FailureClass.LATE);
+		addEEnumLiteral(failureClassEEnum, FailureClass.SEQUENCE);
+
+		initEEnum(faultTypeEEnum, FaultType.class, "FaultType");
+		addEEnumLiteral(faultTypeEEnum, FaultType.HARDWARE);
+		addEEnumLiteral(faultTypeEEnum, FaultType.IMPLEMENTATION);
+		addEEnumLiteral(faultTypeEEnum, FaultType.REQUIREMENTS);
+		addEEnumLiteral(faultTypeEEnum, FaultType.DESIGN);
+		addEEnumLiteral(faultTypeEEnum, FaultType.INTEGRATION);
+		addEEnumLiteral(faultTypeEEnum, FaultType.COMMUNICATION);
+		addEEnumLiteral(faultTypeEEnum, FaultType.HUMAN);
+		addEEnumLiteral(faultTypeEEnum, FaultType.ENVIRONMENTAL);
 
 		// Create resource
 		createResource(eNS_URI);

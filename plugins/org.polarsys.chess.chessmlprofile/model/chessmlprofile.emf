@@ -408,8 +408,8 @@ See also FLABehavior and SimpleStochasticBehavior.")
 			!ordered attr types.String[+] mode;
 			!ordered attr types.Real delay;
 			!ordered attr types.Real weight;
-			!ordered attr types.String failureCause;                                // CAFT [fase 1]
-			!ordered attr types.String failureClass;                                // CAFT [fase 1]
+			!ordered attr CAFT.Tree.FailureCause failureCause;                      // CAFT [fase 1]
+			!ordered attr CAFT.Tree.FailureClass failureClass;                      // CAFT [fase 1]
 			!ordered attr types.Real failureRate;                                   // CAFT [fase 1]
 			!ordered attr types.Real diagnosticCoverage;                            // CAFT [fase 1]
 			!ordered attr types.Real mttf;                                          // CAFT [fase 1]
@@ -424,6 +424,7 @@ See also FLABehavior and SimpleStochasticBehavior.")
 			!ordered attr types.Real occurrence;
 			!ordered ref uml.Transition[1] base_Transition;
 			!ordered attr types.Real weight;
+			!ordered attr CAFT.Security.CWEAbstraction abstraction;
 		}
 
 		class InternalPropagation {
@@ -475,6 +476,7 @@ See also FLABehavior and SimpleStochasticBehavior.")
 			!ordered ref CAFT.Security.Weakness[*] relatedWeaknesses;
 			!ordered attr CAFT.Security.FeasibilityMethod feasibilityMethod;
 			!ordered attr CAFT.Security.FeasibilityRating feasibilityRating;
+			!ordered attr CAFT.Security.CWEAbstraction abstraction;
 		}
 
 		class Vulnerability extends InternalFault {
@@ -494,6 +496,7 @@ See also FLABehavior and SimpleStochasticBehavior.")
 			!ordered attr CAFT.Security.ImpactCategory impactCategory;
 			!ordered attr CAFT.Security.ImpactRating impactRating;
 			!ordered attr CAFT.Security.FeasibilityRating feasibilityRating;
+			!ordered attr CAFT.Security.RiskLevel riskLevel;
 		}
 
 		class ErrorModel {
@@ -1027,6 +1030,37 @@ package CAFT {
 			INTERNAL = 2;
 		}
 
+		enum FailureCause {
+			HARDWARE = 0;
+			SOFTWARE = 1;
+			REQUIREMENTS = 2;
+			DESIGN = 3;
+			INTEGRATION = 4;
+			COMMUNICATION = 5;
+			HUMAN = 6;
+			ENVIRONMENTAL = 7;
+		}
+
+		enum FailureClass {
+			OMISSION = 0;
+			COMMISSION = 1;
+			VALUE = 2;
+			EARLY = 3;
+			LATE = 4;
+			SEQUENCE = 5;
+		}
+
+		enum FaultType {
+			HARDWARE = 0;
+			IMPLEMENTATION = 1;
+			REQUIREMENTS = 2;
+			DESIGN = 3;
+			INTEGRATION = 4;
+			COMMUNICATION = 5;
+			HUMAN = 6;
+			ENVIRONMENTAL = 7;
+		}
+
 	}
 
 	@namespace(uri="http://CHESS/CAFT/Security", prefix="Security")
@@ -1068,6 +1102,11 @@ package CAFT {
 			CONFIDENTIALITY = 0;
 			INTEGRITY = 1;
 			AVAILABILITY = 2;
+			AUTHENTICITY = 3;
+			AUTHORIZATION = 4;
+			NON_REPUDIATION = 5;
+			FRESHNESS = 6;
+			PRIVACY = 7;
 		}
 
 		enum ImpactCategory {
@@ -1097,6 +1136,20 @@ package CAFT {
 			ATTACK_VECTOR = 2;
 		}
 
+		enum RiskLevel {
+			NO_EFFECT = 0;
+			MINOR = 1;
+			MAJOR = 2;
+			HAZARDOUS = 3;
+			CRITICAL = 4;
+		}
+
+		enum CWEAbstraction {
+			STANDARD = 0;
+			DETAILED = 1;
+			META = 2;
+		}
+
 	}
 
 	@namespace(uri="http://CHESS/CAFT/Components", prefix="Components")
@@ -1105,10 +1158,13 @@ package CAFT {
 			!ordered ref Dependability.DependableComponent.FailureMode hazard;
 			!ordered val CAFT.Levels.ASIL requiredSafetyLevel;
 			!ordered val CAFT.Levels.CAL requiredSecurityLevel;
+			!ordered ref Core.CHESSViews.CAFTRealizationView[*] realizationViews;
+			!ordered ref Core.CHESSViews.CAFTRealizationView preferredRV;
 		}
 
 		class CAFTPort extends MARTE.MARTE_DesignModel.GCM.FlowPort, CAFT.Tree.Event {
 			!ordered ref uml.Port mappedPort;
+			!ordered attr types.Boolean isBoundary = "false";
 		}
 
 		class Item {
@@ -1145,6 +1201,63 @@ package CAFT {
 			CAL2 = 1;
 			CAL3 = 2;
 			CAL4 = 3;
+		}
+
+		class SIL extends AssuranceLevel {
+			!ordered attr SILKind value;
+		}
+
+		class DAL extends AssuranceLevel {
+			!ordered attr DALKind value;
+		}
+
+		enum SILKind {
+			SIL1 = 0;
+			SIL2 = 1;
+			SIL3 = 2;
+			SIL4 = 3;
+		}
+
+		enum DALKind {
+			A = 0;
+			B = 1;
+			C = 2;
+			D = 3;
+			E = 4;
+		}
+
+		enum SeverityKind {
+			S1 = 0;
+			S2 = 1;
+			S3 = 2;
+		}
+
+		enum ExposureKind {
+			E1 = 0;
+			E2 = 1;
+			E3 = 2;
+			E4 = 3;
+		}
+
+		enum ControllabilityKind {
+			C1 = 0;
+			C2 = 1;
+			C3 = 2;
+		}
+
+		enum DO178CSeverityKind {
+			CATASTROPHIC = 0;
+			HAZARDOUS = 1;
+			MAJOR = 2;
+			MINOR = 3;
+			NO_EFFECT = 4;
+		}
+
+		enum DO178CLikelihoodKind {
+			PROB_1E_9 = 0;
+			PROB_1E_7 = 1;
+			PROB_1E_5 = 2;
+			NO_SAFETY_MEASURE = 3;
 		}
 
 	}

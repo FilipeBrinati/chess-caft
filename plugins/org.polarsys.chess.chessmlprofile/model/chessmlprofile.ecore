@@ -476,9 +476,9 @@
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="weight" ordered="false"
             eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Real"/>
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="failureCause" ordered="false"
-            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//String"/>
+            eType="#//CAFT/Tree/FailureCause"/>
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="failureClass" ordered="false"
-            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//String"/>
+            eType="#//CAFT/Tree/FailureClass"/>
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="failureRate" ordered="false"
             eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Real"/>
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="diagnosticCoverage"
@@ -504,6 +504,8 @@
             lowerBound="1" eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Transition"/>
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="weight" ordered="false"
             eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Real"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="abstraction" ordered="false"
+            eType="#//CAFT/Security/CWEAbstraction"/>
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="InternalPropagation">
         <eStructuralFeatures xsi:type="ecore:EReference" name="base_Transition" ordered="false"
@@ -578,6 +580,8 @@
             ordered="false" eType="#//CAFT/Security/FeasibilityMethod"/>
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="feasibilityRating"
             ordered="false" eType="#//CAFT/Security/FeasibilityRating"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="abstraction" ordered="false"
+            eType="#//CAFT/Security/CWEAbstraction"/>
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="Vulnerability" eSuperTypes="#//Dependability/ThreatsPropagation/InternalFault">
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="kind" ordered="false"
@@ -608,6 +612,8 @@
             eType="#//CAFT/Security/ImpactRating"/>
         <eStructuralFeatures xsi:type="ecore:EAttribute" name="feasibilityRating"
             ordered="false" eType="#//CAFT/Security/FeasibilityRating"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="riskLevel" ordered="false"
+            eType="#//CAFT/Security/RiskLevel"/>
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="ErrorModel">
         <eStructuralFeatures xsi:type="ecore:EReference" name="base_StateMachine"
@@ -1183,6 +1189,34 @@
         <eLiterals name="OUTPUT" value="1"/>
         <eLiterals name="INTERNAL" value="2"/>
       </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="FailureCause">
+        <eLiterals name="HARDWARE"/>
+        <eLiterals name="SOFTWARE" value="1"/>
+        <eLiterals name="REQUIREMENTS" value="2"/>
+        <eLiterals name="DESIGN" value="3"/>
+        <eLiterals name="INTEGRATION" value="4"/>
+        <eLiterals name="COMMUNICATION" value="5"/>
+        <eLiterals name="HUMAN" value="6"/>
+        <eLiterals name="ENVIRONMENTAL" value="7"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="FailureClass">
+        <eLiterals name="OMISSION"/>
+        <eLiterals name="COMMISSION" value="1"/>
+        <eLiterals name="VALUE" value="2"/>
+        <eLiterals name="EARLY" value="3"/>
+        <eLiterals name="LATE" value="4"/>
+        <eLiterals name="SEQUENCE" value="5"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="FaultType">
+        <eLiterals name="HARDWARE"/>
+        <eLiterals name="IMPLEMENTATION" value="1"/>
+        <eLiterals name="REQUIREMENTS" value="2"/>
+        <eLiterals name="DESIGN" value="3"/>
+        <eLiterals name="INTEGRATION" value="4"/>
+        <eLiterals name="COMMUNICATION" value="5"/>
+        <eLiterals name="HUMAN" value="6"/>
+        <eLiterals name="ENVIRONMENTAL" value="7"/>
+      </eClassifiers>
     </eSubpackages>
     <eSubpackages name="Security" nsURI="http://CHESS/CAFT/Security" nsPrefix="Security">
       <eClassifiers xsi:type="ecore:EClass" name="CybersecurityEvent" eSuperTypes="#//CAFT/Tree/Event">
@@ -1229,6 +1263,11 @@
         <eLiterals name="CONFIDENTIALITY"/>
         <eLiterals name="INTEGRITY" value="1"/>
         <eLiterals name="AVAILABILITY" value="2"/>
+        <eLiterals name="AUTHENTICITY" value="3"/>
+        <eLiterals name="AUTHORIZATION" value="4"/>
+        <eLiterals name="NON_REPUDIATION" value="5"/>
+        <eLiterals name="FRESHNESS" value="6"/>
+        <eLiterals name="PRIVACY" value="7"/>
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EEnum" name="ImpactCategory">
         <eLiterals name="SAFETY"/>
@@ -1253,6 +1292,18 @@
         <eLiterals name="CVSS" value="1"/>
         <eLiterals name="ATTACK_VECTOR" value="2"/>
       </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="RiskLevel">
+        <eLiterals name="NO_EFFECT"/>
+        <eLiterals name="MINOR" value="1"/>
+        <eLiterals name="MAJOR" value="2"/>
+        <eLiterals name="HAZARDOUS" value="3"/>
+        <eLiterals name="CRITICAL" value="4"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="CWEAbstraction">
+        <eLiterals name="STANDARD"/>
+        <eLiterals name="DETAILED" value="1"/>
+        <eLiterals name="META" value="2"/>
+      </eClassifiers>
     </eSubpackages>
     <eSubpackages name="Components" nsURI="http://CHESS/CAFT/Components" nsPrefix="Components">
       <eClassifiers xsi:type="ecore:EClass" name="CAFTComponent" eSuperTypes="#//ComponentModel/ComponentImplementation">
@@ -1262,10 +1313,17 @@
             ordered="false" eType="#//CAFT/Levels/ASIL" containment="true"/>
         <eStructuralFeatures xsi:type="ecore:EReference" name="requiredSecurityLevel"
             ordered="false" eType="#//CAFT/Levels/CAL" containment="true"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="realizationViews" ordered="false"
+            upperBound="-1" eType="#//Core/CHESSViews/CAFTRealizationView"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="preferredRV" ordered="false"
+            eType="#//Core/CHESSViews/CAFTRealizationView"/>
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="CAFTPort" eSuperTypes="../../org.eclipse.papyrus.marte.static.profile/resources/MARTE.ecore#//MARTE_DesignModel/GCM/FlowPort #//CAFT/Tree/Event">
         <eStructuralFeatures xsi:type="ecore:EReference" name="mappedPort" ordered="false"
             eType="ecore:EClass ../../org.eclipse.uml2.uml/model/UML.ecore#//Port"/>
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="isBoundary" ordered="false"
+            eType="ecore:EDataType ../../org.eclipse.uml2.types/model/Types.ecore#//Boolean"
+            defaultValueLiteral="false"/>
       </eClassifiers>
       <eClassifiers xsi:type="ecore:EClass" name="Item">
         <eStructuralFeatures xsi:type="ecore:EReference" name="base_Component" ordered="false"
@@ -1298,6 +1356,56 @@
         <eLiterals name="CAL2" value="1"/>
         <eLiterals name="CAL3" value="2"/>
         <eLiterals name="CAL4" value="3"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EClass" name="SIL" eSuperTypes="#//CAFT/Levels/AssuranceLevel">
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="value" ordered="false"
+            eType="#//CAFT/Levels/SILKind"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EClass" name="DAL" eSuperTypes="#//CAFT/Levels/AssuranceLevel">
+        <eStructuralFeatures xsi:type="ecore:EAttribute" name="value" ordered="false"
+            eType="#//CAFT/Levels/DALKind"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="SILKind">
+        <eLiterals name="SIL1"/>
+        <eLiterals name="SIL2" value="1"/>
+        <eLiterals name="SIL3" value="2"/>
+        <eLiterals name="SIL4" value="3"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="DALKind">
+        <eLiterals name="A"/>
+        <eLiterals name="B" value="1"/>
+        <eLiterals name="C" value="2"/>
+        <eLiterals name="D" value="3"/>
+        <eLiterals name="E" value="4"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="SeverityKind">
+        <eLiterals name="S1"/>
+        <eLiterals name="S2" value="1"/>
+        <eLiterals name="S3" value="2"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="ExposureKind">
+        <eLiterals name="E1"/>
+        <eLiterals name="E2" value="1"/>
+        <eLiterals name="E3" value="2"/>
+        <eLiterals name="E4" value="3"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="ControllabilityKind">
+        <eLiterals name="C1"/>
+        <eLiterals name="C2" value="1"/>
+        <eLiterals name="C3" value="2"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="DO178CSeverityKind">
+        <eLiterals name="CATASTROPHIC"/>
+        <eLiterals name="HAZARDOUS" value="1"/>
+        <eLiterals name="MAJOR" value="2"/>
+        <eLiterals name="MINOR" value="3"/>
+        <eLiterals name="NO_EFFECT" value="4"/>
+      </eClassifiers>
+      <eClassifiers xsi:type="ecore:EEnum" name="DO178CLikelihoodKind">
+        <eLiterals name="PROB_1E_9"/>
+        <eLiterals name="PROB_1E_7" value="1"/>
+        <eLiterals name="PROB_1E_5" value="2"/>
+        <eLiterals name="NO_SAFETY_MEASURE" value="3"/>
       </eClassifiers>
     </eSubpackages>
   </eSubpackages>

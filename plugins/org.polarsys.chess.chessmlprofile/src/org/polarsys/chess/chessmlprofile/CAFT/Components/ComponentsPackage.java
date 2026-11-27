@@ -2,6 +2,7 @@
  */
 package org.polarsys.chess.chessmlprofile.CAFT.Components;
 
+import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
@@ -133,13 +134,31 @@ public interface ComponentsPackage extends EPackage {
 	int CAFT_COMPONENT__REQUIRED_SECURITY_LEVEL = ComponentModelPackage.COMPONENT_IMPLEMENTATION_FEATURE_COUNT + 2;
 
 	/**
+	 * The feature id for the '<em><b>Realization Views</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CAFT_COMPONENT__REALIZATION_VIEWS = ComponentModelPackage.COMPONENT_IMPLEMENTATION_FEATURE_COUNT + 3;
+
+	/**
+	 * The feature id for the '<em><b>Preferred RV</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CAFT_COMPONENT__PREFERRED_RV = ComponentModelPackage.COMPONENT_IMPLEMENTATION_FEATURE_COUNT + 4;
+
+	/**
 	 * The number of structural features of the '<em>CAFT Component</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CAFT_COMPONENT_FEATURE_COUNT = ComponentModelPackage.COMPONENT_IMPLEMENTATION_FEATURE_COUNT + 3;
+	int CAFT_COMPONENT_FEATURE_COUNT = ComponentModelPackage.COMPONENT_IMPLEMENTATION_FEATURE_COUNT + 5;
 
 	/**
 	 * The number of operations of the '<em>CAFT Component</em>' class.
@@ -215,13 +234,22 @@ public interface ComponentsPackage extends EPackage {
 	int CAFT_PORT__MAPPED_PORT = GCMPackage.FLOW_PORT_FEATURE_COUNT + 2;
 
 	/**
+	 * The feature id for the '<em><b>Is Boundary</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CAFT_PORT__IS_BOUNDARY = GCMPackage.FLOW_PORT_FEATURE_COUNT + 3;
+
+	/**
 	 * The number of structural features of the '<em>CAFT Port</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CAFT_PORT_FEATURE_COUNT = GCMPackage.FLOW_PORT_FEATURE_COUNT + 3;
+	int CAFT_PORT_FEATURE_COUNT = GCMPackage.FLOW_PORT_FEATURE_COUNT + 4;
 
 	/**
 	 * The number of operations of the '<em>CAFT Port</em>' class.
@@ -332,6 +360,28 @@ public interface ComponentsPackage extends EPackage {
 	EReference getCAFTComponent_RequiredSecurityLevel();
 
 	/**
+	 * Returns the meta object for the reference list '{@link org.polarsys.chess.chessmlprofile.CAFT.Components.CAFTComponent#getRealizationViews <em>Realization Views</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference list '<em>Realization Views</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Components.CAFTComponent#getRealizationViews()
+	 * @see #getCAFTComponent()
+	 * @generated
+	 */
+	EReference getCAFTComponent_RealizationViews();
+
+	/**
+	 * Returns the meta object for the reference '{@link org.polarsys.chess.chessmlprofile.CAFT.Components.CAFTComponent#getPreferredRV <em>Preferred RV</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference '<em>Preferred RV</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Components.CAFTComponent#getPreferredRV()
+	 * @see #getCAFTComponent()
+	 * @generated
+	 */
+	EReference getCAFTComponent_PreferredRV();
+
+	/**
 	 * Returns the meta object for class '{@link org.polarsys.chess.chessmlprofile.CAFT.Components.CAFTPort <em>CAFT Port</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -351,6 +401,17 @@ public interface ComponentsPackage extends EPackage {
 	 * @generated
 	 */
 	EReference getCAFTPort_MappedPort();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.polarsys.chess.chessmlprofile.CAFT.Components.CAFTPort#isBoundary <em>Is Boundary</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Is Boundary</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Components.CAFTPort#isBoundary()
+	 * @see #getCAFTPort()
+	 * @generated
+	 */
+	EAttribute getCAFTPort_IsBoundary();
 
 	/**
 	 * Returns the meta object for class '{@link org.polarsys.chess.chessmlprofile.CAFT.Components.Item <em>Item</em>}'.
@@ -453,6 +514,22 @@ public interface ComponentsPackage extends EPackage {
 		EReference CAFT_COMPONENT__REQUIRED_SECURITY_LEVEL = eINSTANCE.getCAFTComponent_RequiredSecurityLevel();
 
 		/**
+		 * The meta object literal for the '<em><b>Realization Views</b></em>' reference list feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference CAFT_COMPONENT__REALIZATION_VIEWS = eINSTANCE.getCAFTComponent_RealizationViews();
+
+		/**
+		 * The meta object literal for the '<em><b>Preferred RV</b></em>' reference feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference CAFT_COMPONENT__PREFERRED_RV = eINSTANCE.getCAFTComponent_PreferredRV();
+
+		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.CAFT.Components.impl.CAFTPortImpl <em>CAFT Port</em>}' class.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
@@ -469,6 +546,14 @@ public interface ComponentsPackage extends EPackage {
 		 * @generated
 		 */
 		EReference CAFT_PORT__MAPPED_PORT = eINSTANCE.getCAFTPort_MappedPort();
+
+		/**
+		 * The meta object literal for the '<em><b>Is Boundary</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute CAFT_PORT__IS_BOUNDARY = eINSTANCE.getCAFTPort_IsBoundary();
 
 		/**
 		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.CAFT.Components.impl.ItemImpl <em>Item</em>}' class.

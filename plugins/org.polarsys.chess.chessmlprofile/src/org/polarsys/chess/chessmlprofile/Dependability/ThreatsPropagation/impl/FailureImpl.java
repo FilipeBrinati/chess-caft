@@ -15,6 +15,8 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
 import org.eclipse.emf.ecore.util.EDataTypeUniqueEList;
 import org.eclipse.uml2.uml.Transition;
 
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureCause;
+import org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureClass;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureOrigin;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.ProbDistribution;
 import org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.DependabilityThreatImpl;
@@ -116,7 +118,7 @@ public class FailureImpl extends DependabilityThreatImpl implements Failure {
 	 * @generated
 	 * @ordered
 	 */
-	protected static final String FAILURE_CAUSE_EDEFAULT = null;
+	protected static final FailureCause FAILURE_CAUSE_EDEFAULT = FailureCause.HARDWARE;
 
 	/**
 	 * The cached value of the '{@link #getFailureCause() <em>Failure Cause</em>}' attribute.
@@ -126,7 +128,7 @@ public class FailureImpl extends DependabilityThreatImpl implements Failure {
 	 * @generated
 	 * @ordered
 	 */
-	protected String failureCause = FAILURE_CAUSE_EDEFAULT;
+	protected FailureCause failureCause = FAILURE_CAUSE_EDEFAULT;
 
 	/**
 	 * The default value of the '{@link #getFailureClass() <em>Failure Class</em>}' attribute.
@@ -136,7 +138,7 @@ public class FailureImpl extends DependabilityThreatImpl implements Failure {
 	 * @generated
 	 * @ordered
 	 */
-	protected static final String FAILURE_CLASS_EDEFAULT = null;
+	protected static final FailureClass FAILURE_CLASS_EDEFAULT = FailureClass.OMISSION;
 
 	/**
 	 * The cached value of the '{@link #getFailureClass() <em>Failure Class</em>}' attribute.
@@ -146,7 +148,7 @@ public class FailureImpl extends DependabilityThreatImpl implements Failure {
 	 * @generated
 	 * @ordered
 	 */
-	protected String failureClass = FAILURE_CLASS_EDEFAULT;
+	protected FailureClass failureClass = FAILURE_CLASS_EDEFAULT;
 
 	/**
 	 * The default value of the '{@link #getFailureRate() <em>Failure Rate</em>}' attribute.
@@ -402,7 +404,7 @@ public class FailureImpl extends DependabilityThreatImpl implements Failure {
 	 * @generated
 	 */
 	@Override
-	public String getFailureCause() {
+	public FailureCause getFailureCause() {
 		return failureCause;
 	}
 
@@ -412,9 +414,9 @@ public class FailureImpl extends DependabilityThreatImpl implements Failure {
 	 * @generated
 	 */
 	@Override
-	public void setFailureCause(String newFailureCause) {
-		String oldFailureCause = failureCause;
-		failureCause = newFailureCause;
+	public void setFailureCause(FailureCause newFailureCause) {
+		FailureCause oldFailureCause = failureCause;
+		failureCause = newFailureCause == null ? FAILURE_CAUSE_EDEFAULT : newFailureCause;
 		if (eNotificationRequired())
 			eNotify(new ENotificationImpl(this, Notification.SET, ThreatsPropagationPackage.FAILURE__FAILURE_CAUSE, oldFailureCause, failureCause));
 	}
@@ -425,7 +427,7 @@ public class FailureImpl extends DependabilityThreatImpl implements Failure {
 	 * @generated
 	 */
 	@Override
-	public String getFailureClass() {
+	public FailureClass getFailureClass() {
 		return failureClass;
 	}
 
@@ -435,9 +437,9 @@ public class FailureImpl extends DependabilityThreatImpl implements Failure {
 	 * @generated
 	 */
 	@Override
-	public void setFailureClass(String newFailureClass) {
-		String oldFailureClass = failureClass;
-		failureClass = newFailureClass;
+	public void setFailureClass(FailureClass newFailureClass) {
+		FailureClass oldFailureClass = failureClass;
+		failureClass = newFailureClass == null ? FAILURE_CLASS_EDEFAULT : newFailureClass;
 		if (eNotificationRequired())
 			eNotify(new ENotificationImpl(this, Notification.SET, ThreatsPropagationPackage.FAILURE__FAILURE_CLASS, oldFailureClass, failureClass));
 	}
@@ -715,10 +717,10 @@ public class FailureImpl extends DependabilityThreatImpl implements Failure {
 				setWeight((Double)newValue);
 				return;
 			case ThreatsPropagationPackage.FAILURE__FAILURE_CAUSE:
-				setFailureCause((String)newValue);
+				setFailureCause((FailureCause)newValue);
 				return;
 			case ThreatsPropagationPackage.FAILURE__FAILURE_CLASS:
-				setFailureClass((String)newValue);
+				setFailureClass((FailureClass)newValue);
 				return;
 			case ThreatsPropagationPackage.FAILURE__FAILURE_RATE:
 				setFailureRate((Double)newValue);
@@ -813,9 +815,9 @@ public class FailureImpl extends DependabilityThreatImpl implements Failure {
 			case ThreatsPropagationPackage.FAILURE__WEIGHT:
 				return weight != WEIGHT_EDEFAULT;
 			case ThreatsPropagationPackage.FAILURE__FAILURE_CAUSE:
-				return FAILURE_CAUSE_EDEFAULT == null ? failureCause != null : !FAILURE_CAUSE_EDEFAULT.equals(failureCause);
+				return failureCause != FAILURE_CAUSE_EDEFAULT;
 			case ThreatsPropagationPackage.FAILURE__FAILURE_CLASS:
-				return FAILURE_CLASS_EDEFAULT == null ? failureClass != null : !FAILURE_CLASS_EDEFAULT.equals(failureClass);
+				return failureClass != FAILURE_CLASS_EDEFAULT;
 			case ThreatsPropagationPackage.FAILURE__FAILURE_RATE:
 				return failureRate != FAILURE_RATE_EDEFAULT;
 			case ThreatsPropagationPackage.FAILURE__DIAGNOSTIC_COVERAGE:

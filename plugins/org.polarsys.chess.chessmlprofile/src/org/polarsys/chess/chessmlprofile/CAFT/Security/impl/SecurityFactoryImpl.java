@@ -86,6 +86,10 @@ public class SecurityFactoryImpl extends EFactoryImpl implements SecurityFactory
 				return createFeasibilityRatingFromString(eDataType, initialValue);
 			case SecurityPackage.FEASIBILITY_METHOD:
 				return createFeasibilityMethodFromString(eDataType, initialValue);
+			case SecurityPackage.RISK_LEVEL:
+				return createRiskLevelFromString(eDataType, initialValue);
+			case SecurityPackage.CWE_ABSTRACTION:
+				return createCWEAbstractionFromString(eDataType, initialValue);
 			default:
 				throw new IllegalArgumentException("The datatype '" + eDataType.getName() + "' is not a valid classifier");
 		}
@@ -111,6 +115,10 @@ public class SecurityFactoryImpl extends EFactoryImpl implements SecurityFactory
 				return convertFeasibilityRatingToString(eDataType, instanceValue);
 			case SecurityPackage.FEASIBILITY_METHOD:
 				return convertFeasibilityMethodToString(eDataType, instanceValue);
+			case SecurityPackage.RISK_LEVEL:
+				return convertRiskLevelToString(eDataType, instanceValue);
+			case SecurityPackage.CWE_ABSTRACTION:
+				return convertCWEAbstractionToString(eDataType, instanceValue);
 			default:
 				throw new IllegalArgumentException("The datatype '" + eDataType.getName() + "' is not a valid classifier");
 		}
@@ -277,6 +285,46 @@ public class SecurityFactoryImpl extends EFactoryImpl implements SecurityFactory
 	 * @generated
 	 */
 	public String convertFeasibilityMethodToString(EDataType eDataType, Object instanceValue) {
+		return instanceValue == null ? null : instanceValue.toString();
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public RiskLevel createRiskLevelFromString(EDataType eDataType, String initialValue) {
+		RiskLevel result = RiskLevel.get(initialValue);
+		if (result == null) throw new IllegalArgumentException("The value '" + initialValue + "' is not a valid enumerator of '" + eDataType.getName() + "'");
+		return result;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public String convertRiskLevelToString(EDataType eDataType, Object instanceValue) {
+		return instanceValue == null ? null : instanceValue.toString();
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public CWEAbstraction createCWEAbstractionFromString(EDataType eDataType, String initialValue) {
+		CWEAbstraction result = CWEAbstraction.get(initialValue);
+		if (result == null) throw new IllegalArgumentException("The value '" + initialValue + "' is not a valid enumerator of '" + eDataType.getName() + "'");
+		return result;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public String convertCWEAbstractionToString(EDataType eDataType, Object instanceValue) {
 		return instanceValue == null ? null : instanceValue.toString();
 	}
 

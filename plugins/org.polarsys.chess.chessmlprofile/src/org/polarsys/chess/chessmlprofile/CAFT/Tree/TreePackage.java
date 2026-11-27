@@ -374,6 +374,37 @@ public interface TreePackage extends EPackage {
 
 
 	/**
+	 * The meta object id for the '{@link org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureCause <em>Failure Cause</em>}' enum.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureCause
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.TreePackageImpl#getFailureCause()
+	 * @generated
+	 */
+	int FAILURE_CAUSE = 8;
+
+	/**
+	 * The meta object id for the '{@link org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureClass <em>Failure Class</em>}' enum.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureClass
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.TreePackageImpl#getFailureClass()
+	 * @generated
+	 */
+	int FAILURE_CLASS = 9;
+
+	/**
+	 * The meta object id for the '{@link org.polarsys.chess.chessmlprofile.CAFT.Tree.FaultType <em>Fault Type</em>}' enum.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.FaultType
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.TreePackageImpl#getFaultType()
+	 * @generated
+	 */
+	int FAULT_TYPE = 10;
+
+
+	/**
 	 * Returns the meta object for class '{@link org.polarsys.chess.chessmlprofile.CAFT.Tree.Event <em>Event</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -564,6 +595,36 @@ public interface TreePackage extends EPackage {
 	EEnum getFailureOrigin();
 
 	/**
+	 * Returns the meta object for enum '{@link org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureCause <em>Failure Cause</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for enum '<em>Failure Cause</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureCause
+	 * @generated
+	 */
+	EEnum getFailureCause();
+
+	/**
+	 * Returns the meta object for enum '{@link org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureClass <em>Failure Class</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for enum '<em>Failure Class</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureClass
+	 * @generated
+	 */
+	EEnum getFailureClass();
+
+	/**
+	 * Returns the meta object for enum '{@link org.polarsys.chess.chessmlprofile.CAFT.Tree.FaultType <em>Fault Type</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for enum '<em>Fault Type</em>'.
+	 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.FaultType
+	 * @generated
+	 */
+	EEnum getFaultType();
+
+	/**
 	 * Returns the factory that creates the instances of the model.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -745,6 +806,36 @@ public interface TreePackage extends EPackage {
 		 * @generated
 		 */
 		EEnum FAILURE_ORIGIN = eINSTANCE.getFailureOrigin();
+
+		/**
+		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureCause <em>Failure Cause</em>}' enum.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureCause
+		 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.TreePackageImpl#getFailureCause()
+		 * @generated
+		 */
+		EEnum FAILURE_CAUSE = eINSTANCE.getFailureCause();
+
+		/**
+		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureClass <em>Failure Class</em>}' enum.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.FailureClass
+		 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.TreePackageImpl#getFailureClass()
+		 * @generated
+		 */
+		EEnum FAILURE_CLASS = eINSTANCE.getFailureClass();
+
+		/**
+		 * The meta object literal for the '{@link org.polarsys.chess.chessmlprofile.CAFT.Tree.FaultType <em>Fault Type</em>}' enum.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.FaultType
+		 * @see org.polarsys.chess.chessmlprofile.CAFT.Tree.impl.TreePackageImpl#getFaultType()
+		 * @generated
+		 */
+		EEnum FAULT_TYPE = eINSTANCE.getFaultType();
 
 	}
 

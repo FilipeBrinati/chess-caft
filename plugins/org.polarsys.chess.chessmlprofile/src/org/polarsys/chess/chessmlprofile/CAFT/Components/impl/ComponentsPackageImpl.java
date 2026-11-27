@@ -2,6 +2,7 @@
  */
 package org.polarsys.chess.chessmlprofile.CAFT.Components.impl;
 
+import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
@@ -388,6 +389,26 @@ public class ComponentsPackageImpl extends EPackageImpl implements ComponentsPac
 	 * @generated
 	 */
 	@Override
+	public EReference getCAFTComponent_RealizationViews() {
+		return (EReference)caftComponentEClass.getEStructuralFeatures().get(3);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EReference getCAFTComponent_PreferredRV() {
+		return (EReference)caftComponentEClass.getEStructuralFeatures().get(4);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public EClass getCAFTPort() {
 		return caftPortEClass;
 	}
@@ -400,6 +421,16 @@ public class ComponentsPackageImpl extends EPackageImpl implements ComponentsPac
 	@Override
 	public EReference getCAFTPort_MappedPort() {
 		return (EReference)caftPortEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getCAFTPort_IsBoundary() {
+		return (EAttribute)caftPortEClass.getEStructuralFeatures().get(1);
 	}
 
 	/**
@@ -475,9 +506,12 @@ public class ComponentsPackageImpl extends EPackageImpl implements ComponentsPac
 		createEReference(caftComponentEClass, CAFT_COMPONENT__HAZARD);
 		createEReference(caftComponentEClass, CAFT_COMPONENT__REQUIRED_SAFETY_LEVEL);
 		createEReference(caftComponentEClass, CAFT_COMPONENT__REQUIRED_SECURITY_LEVEL);
+		createEReference(caftComponentEClass, CAFT_COMPONENT__REALIZATION_VIEWS);
+		createEReference(caftComponentEClass, CAFT_COMPONENT__PREFERRED_RV);
 
 		caftPortEClass = createEClass(CAFT_PORT);
 		createEReference(caftPortEClass, CAFT_PORT__MAPPED_PORT);
+		createEAttribute(caftPortEClass, CAFT_PORT__IS_BOUNDARY);
 
 		itemEClass = createEClass(ITEM);
 		createEReference(itemEClass, ITEM__BASE_COMPONENT);
@@ -512,9 +546,11 @@ public class ComponentsPackageImpl extends EPackageImpl implements ComponentsPac
 		ComponentModelPackage theComponentModelPackage = (ComponentModelPackage)EPackage.Registry.INSTANCE.getEPackage(ComponentModelPackage.eNS_URI);
 		DependableComponentPackage theDependableComponentPackage = (DependableComponentPackage)EPackage.Registry.INSTANCE.getEPackage(DependableComponentPackage.eNS_URI);
 		LevelsPackage theLevelsPackage = (LevelsPackage)EPackage.Registry.INSTANCE.getEPackage(LevelsPackage.eNS_URI);
+		CHESSViewsPackage theCHESSViewsPackage = (CHESSViewsPackage)EPackage.Registry.INSTANCE.getEPackage(CHESSViewsPackage.eNS_URI);
 		GCMPackage theGCMPackage = (GCMPackage)EPackage.Registry.INSTANCE.getEPackage(GCMPackage.eNS_URI);
 		TreePackage theTreePackage = (TreePackage)EPackage.Registry.INSTANCE.getEPackage(TreePackage.eNS_URI);
 		UMLPackage theUMLPackage = (UMLPackage)EPackage.Registry.INSTANCE.getEPackage(UMLPackage.eNS_URI);
+		TypesPackage theTypesPackage = (TypesPackage)EPackage.Registry.INSTANCE.getEPackage(TypesPackage.eNS_URI);
 		SecurityPackage theSecurityPackage = (SecurityPackage)EPackage.Registry.INSTANCE.getEPackage(SecurityPackage.eNS_URI);
 
 		// Create type parameters
@@ -531,9 +567,12 @@ public class ComponentsPackageImpl extends EPackageImpl implements ComponentsPac
 		initEReference(getCAFTComponent_Hazard(), theDependableComponentPackage.getFailureMode(), null, "hazard", null, 0, 1, CAFTComponent.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEReference(getCAFTComponent_RequiredSafetyLevel(), theLevelsPackage.getASIL(), null, "requiredSafetyLevel", null, 0, 1, CAFTComponent.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEReference(getCAFTComponent_RequiredSecurityLevel(), theLevelsPackage.getCAL(), null, "requiredSecurityLevel", null, 0, 1, CAFTComponent.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEReference(getCAFTComponent_RealizationViews(), theCHESSViewsPackage.getCAFTRealizationView(), null, "realizationViews", null, 0, -1, CAFTComponent.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEReference(getCAFTComponent_PreferredRV(), theCHESSViewsPackage.getCAFTRealizationView(), null, "preferredRV", null, 0, 1, CAFTComponent.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		initEClass(caftPortEClass, CAFTPort.class, "CAFTPort", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getCAFTPort_MappedPort(), theUMLPackage.getPort(), null, "mappedPort", null, 0, 1, CAFTPort.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getCAFTPort_IsBoundary(), theTypesPackage.getBoolean(), "isBoundary", "false", 0, 1, CAFTPort.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		initEClass(itemEClass, Item.class, "Item", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getItem_Base_Component(), theUMLPackage.getComponent(), null, "base_Component", null, 1, 1, Item.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
